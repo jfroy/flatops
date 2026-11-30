@@ -19,7 +19,7 @@ spec:
           scryarr:
             image:
               repository: ghcr.io/jfroy/scryarr
-              tag: 0.2.4@sha256:8794173fc1cfb4db17aec101be7bf2da04e4c34b0b1dc8afeeb093cbc2fbb9c9
+              tag: 0.2.5@sha256:1d6e9c6c5f656e9ac95747153a8d5ed48070a2d824ec6bb1c99dfe84b7adb46e
             env:
               SCRYARR_DATA_DIR: /data
               SCRYER_URL: http://scryer.default.svc.cluster.local:8080
