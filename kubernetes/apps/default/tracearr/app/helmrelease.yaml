@@ -108,7 +108,7 @@ spec:
         advancedMounts:
           tracearr:
             tracearr:
-              - path: /app/data/image-cache
+              - path: /data/tracearr/image-cache
       tmp:
         type: emptyDir
         sizeLimit: 5Gi
