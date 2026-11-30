@@ -45,9 +45,8 @@ spec:
           - system
       - name: timescaledb
         image:
-          # NOTE: Personal extension image with the TimescaleDB license extension
-          # TODO: Move to containers or a new cnpg extensions repo
-          reference: registry.kantai.xyz/jfroy/timescaledb:2.24.0-18-trixie
+          # renovate: datasource=docker depName=ghcr.io/jfroy/timescaledb-extension-18
+          reference: ghcr.io/jfroy/timescaledb-extension-18:2.32.1
       - name: timescaledb-toolkit
         image:
           # TODO: Move to containers or a new cnpg extensions repo
