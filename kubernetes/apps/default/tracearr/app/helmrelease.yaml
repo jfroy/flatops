@@ -49,12 +49,18 @@ spec:
               DATABASE_URL: "postgres://tracearr@pg18vc-rw.database.svc.cluster.local:5432/tracearr?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               HOST: "0.0.0.0"
               NODE_ENV: production
+              OIDC_CLIENT_ID: acfad4d8-1217-4257-87b9-a4a3a5d05f87
+              OIDC_ISSUER_URL: https://pid.kantai.xyz
+              OIDC_PROVIDER_NAME: Pocket ID
               PORT: &port 3000
               REDIS_URL: redis://localhost:6379
+              TRUST_PROXY: 10.11.0.0/16
               TZ: America/Los_Angeles
             envFrom:
               - secretRef:
                   name: tracearr-keys
+              - secretRef:
+                  name: tracearr-secret
             probes:
               liveness: &probe
                 enabled: true
@@ -94,16 +100,22 @@ spec:
             tracearr:
               - path: /etc/postgresql/client
                 readOnly: true
+      image-cache:
+        type: persistentVolumeClaim
+        accessMode: ReadWriteOnce
+        storageClass: ceph-block
+        size: 10Gi
+        advancedMounts:
+          tracearr:
+            tracearr:
+              - path: /app/data/image-cache
       tmp:
         type: emptyDir
         sizeLimit: 5Gi
         advancedMounts:
           tracearr:
             tracearr:
-            - path: /app/data/image-cache
-              subPath: image-cache
-            - path: /tmp
-              subPath: tmp
+              - path: /tmp
       valkey-data:
         type: emptyDir
         sizeLimit: 1Mi
