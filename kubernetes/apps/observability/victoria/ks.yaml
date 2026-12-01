@@ -17,8 +17,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: observability-victoria
-    namespace: flux-system
+    name: victoria
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -45,8 +44,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: observability-victoria
-    namespace: flux-system
+    name: victoria
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -68,8 +66,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: observability-victoria
-    namespace: flux-system
+    name: victoria
   wait: true
   interval: 1h
   retryInterval: 2m

@@ -9,8 +9,7 @@ spec:
   prune: false  # don't GC coredns to avoid unwanted DR
   sourceRef:
     kind: ExternalArtifact
-    name: kube-system-coredns
-    namespace: flux-system
+    name: coredns
   interval: 1h
   retryInterval: 2m
   timeout: 5m

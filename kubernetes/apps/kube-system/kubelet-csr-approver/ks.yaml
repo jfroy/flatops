@@ -9,8 +9,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: kube-system-kubelet-csr-approver
-    namespace: flux-system
+    name: kubelet-csr-approver
   interval: 1h
   retryInterval: 2m
   timeout: 5m

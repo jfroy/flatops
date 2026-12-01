@@ -9,8 +9,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: storage-storage-pv
-    namespace: flux-system
+    name: storage-pv
   wait: true
   interval: 1h
   retryInterval: 2m

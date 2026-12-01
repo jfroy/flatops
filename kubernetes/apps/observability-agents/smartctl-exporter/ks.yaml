@@ -9,8 +9,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: observability-agents-smartctl-exporter
-    namespace: flux-system
+    name: smartctl-exporter
   interval: 1h
   retryInterval: 2m
   timeout: 5m

@@ -16,8 +16,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: nvidia-system-dra-driver-nvidia-gpu
-    namespace: flux-system
+    name: dra-driver-nvidia-gpu
   interval: 1h
   retryInterval: 2m
   timeout: 5m

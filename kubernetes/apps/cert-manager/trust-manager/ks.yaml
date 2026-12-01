@@ -11,8 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: cert-manager-trust-manager
-    namespace: flux-system
+    name: trust-manager
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -30,8 +29,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: cert-manager-trust-manager
-    namespace: flux-system
+    name: trust-manager
   interval: 1h
   retryInterval: 2m
   timeout: 5m

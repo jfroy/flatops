@@ -9,8 +9,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: nvidia-system-gpu-operator
-    namespace: flux-system
+    name: gpu-operator
   wait: true
   interval: 1h
   retryInterval: 2m

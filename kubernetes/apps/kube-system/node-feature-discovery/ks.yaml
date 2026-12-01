@@ -9,8 +9,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: kube-system-node-feature-discovery
-    namespace: flux-system
+    name: node-feature-discovery
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -28,8 +27,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: kube-system-node-feature-discovery
-    namespace: flux-system
+    name: node-feature-discovery
   interval: 1h
   retryInterval: 2m
   timeout: 5m

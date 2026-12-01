@@ -11,8 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-browserr
-    namespace: flux-system
+    name: browserr
   interval: 1h
   retryInterval: 2m
   timeout: 5m

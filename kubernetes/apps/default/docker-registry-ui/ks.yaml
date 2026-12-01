@@ -11,8 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-docker-registry-ui
-    namespace: flux-system
+    name: docker-registry-ui
   interval: 1h
   retryInterval: 2m
   timeout: 5m

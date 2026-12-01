@@ -12,8 +12,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-immich
-    namespace: flux-system
+    name: immich
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -59,8 +58,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-immich
-    namespace: flux-system
+    name: immich
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -82,8 +80,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-immich
-    namespace: flux-system
+    name: immich
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -102,8 +99,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-immich
-    namespace: flux-system
+    name: immich
   interval: 1h
   retryInterval: 2m
   timeout: 5m

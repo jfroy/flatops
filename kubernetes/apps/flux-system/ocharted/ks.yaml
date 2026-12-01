@@ -14,8 +14,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: flux-system-ocharted
-    namespace: flux-system
+    name: ocharted
   interval: 1h
   retryInterval: 2m
   timeout: 5m

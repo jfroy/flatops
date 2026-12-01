@@ -9,8 +9,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: talos-admin-etcd-defrag
-    namespace: flux-system
+    name: etcd-defrag
   interval: 1h
   retryInterval: 2m
   timeout: 5m

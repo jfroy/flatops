@@ -10,8 +10,7 @@ spec:
   prune: false  # don't GC CRDs
   sourceRef:
     kind: ExternalArtifact
-    name: observability-prometheus-operator-crds
-    namespace: flux-system
+    name: prometheus-operator-crds
   interval: 1h
   retryInterval: 2m
   timeout: 5m

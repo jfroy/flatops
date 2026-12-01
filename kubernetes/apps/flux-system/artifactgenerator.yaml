@@ -11,7 +11,8 @@ spec:
       name: flux-system
   pathPattern: "@repo/kubernetes/apps/{namespace}/{app}"
   artifacts:
-    - name: "{namespace}-{app}"
+    - name: "{app}"
+      namespace: "{namespace}"
       originRevision: "@repo"
       copy:
         - from: "@repo/kubernetes/apps/{namespace}/{app}/**"
@@ -31,7 +32,8 @@ spec:
       name: flux-system
   pathPattern: "@repo/kubernetes/apps/database/cnpg/tenants/{tenant}"
   artifacts:
-    - name: "database-cnpg-{tenant}"
+    - name: "cnpg-{tenant}"
+      namespace: database
       originRevision: "@repo"
       copy:
         - from: "@repo/kubernetes/apps/database/cnpg/tenants/{tenant}/**"

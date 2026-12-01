@@ -14,8 +14,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-sonarr
-    namespace: flux-system
+    name: sonarr
   interval: 1h
   retryInterval: 2m
   timeout: 5m

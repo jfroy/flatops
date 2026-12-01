@@ -14,8 +14,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: database-influxdb
-    namespace: flux-system
+    name: influxdb
   interval: 1h
   retryInterval: 2m
   timeout: 5m

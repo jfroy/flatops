@@ -38,8 +38,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: database-cnpg-scryer
-    namespace: flux-system
+    name: cnpg-scryer
   interval: 1h
   retryInterval: 2m
   timeout: 5m

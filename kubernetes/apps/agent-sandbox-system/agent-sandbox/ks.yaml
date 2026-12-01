@@ -10,8 +10,7 @@ spec:
   wait: true
   sourceRef:
     kind: ExternalArtifact
-    name: agent-sandbox-system-agent-sandbox
-    namespace: flux-system
+    name: agent-sandbox
   interval: 1h
   retryInterval: 2m
   timeout: 5m

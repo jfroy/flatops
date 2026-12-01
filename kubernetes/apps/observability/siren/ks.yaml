@@ -8,8 +8,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: observability-siren
-    namespace: flux-system
+    name: siren
   interval: 1h
   retryInterval: 2m
   timeout: 5m

@@ -11,8 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-scryarr
-    namespace: flux-system
+    name: scryarr
   interval: 1h
   retryInterval: 2m
   timeout: 5m
