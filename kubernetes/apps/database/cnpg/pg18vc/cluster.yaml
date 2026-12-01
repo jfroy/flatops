@@ -46,7 +46,7 @@ spec:
       - name: timescaledb
         image:
           # renovate: datasource=docker depName=ghcr.io/jfroy/timescaledb-extension-18
-          reference: ghcr.io/jfroy/timescaledb-extension-18:2.32.1
+          reference: ghcr.io/jfroy/timescaledb-extension-18:2.32.2
       - name: timescaledb-toolkit
         image:
           # TODO: Move to containers or a new cnpg extensions repo
