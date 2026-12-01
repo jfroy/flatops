@@ -38,8 +38,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: database-cnpg-weaver
-    namespace: flux-system
+    name: cnpg-weaver
   interval: 1h
   retryInterval: 2m
   timeout: 5m

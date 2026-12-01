@@ -14,8 +14,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: talos-admin-tuppr
-    namespace: flux-system
+    name: tuppr
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -32,8 +31,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: talos-admin-tuppr
-    namespace: flux-system
+    name: tuppr
   interval: 1h
   retryInterval: 2m
   timeout: 5m

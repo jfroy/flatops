@@ -19,8 +19,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: kopiur-system-kopiur
-    namespace: flux-system
+    name: kopiur
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -37,8 +36,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: kopiur-system-kopiur
-    namespace: flux-system
+    name: kopiur
   interval: 1h
   retryInterval: 2m
   timeout: 5m

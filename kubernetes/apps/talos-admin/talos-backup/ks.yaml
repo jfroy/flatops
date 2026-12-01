@@ -11,8 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: talos-admin-talos-backup
-    namespace: flux-system
+    name: talos-backup
   interval: 1h
   retryInterval: 2m
   timeout: 5m

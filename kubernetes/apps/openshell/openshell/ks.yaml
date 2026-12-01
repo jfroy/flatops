@@ -14,8 +14,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: openshell-openshell
-    namespace: flux-system
+    name: openshell
   interval: 1h
   retryInterval: 2m
   timeout: 10m

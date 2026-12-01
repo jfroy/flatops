@@ -18,12 +18,12 @@ This is **kantai**, a Kubernetes cluster running Talos Linux, with a mix of bare
 
 ## Flux Sources
 
-Only `flux-system` (the FluxInstance sync), `cluster-vap` and `cluster-apps` read the `flux-system` `GitRepository`. Every other `Kustomization` reads an `ExternalArtifact` that `source-watcher` builds from that `GitRepository`. The `ArtifactGenerators` in `kubernetes/apps/flux-system/artifactgenerator.yaml` publish one artifact per directory, all in `flux-system`:
+Only `flux-system` (the FluxInstance sync), `cluster-vap` and `cluster-apps` read the `flux-system` `GitRepository`. Every other `Kustomization` reads an `ExternalArtifact` that `source-watcher` builds from that `GitRepository`. The `ArtifactGenerators` in `kubernetes/apps/flux-system/artifactgenerator.yaml` publish one artifact per directory, in the namespace whose directory it comes from:
 
-- `apps` matches `kubernetes/apps/{namespace}/{app}` and names the artifact `{namespace}-{app}`. It copies the app directory plus all of `kubernetes/components` to their repository paths, so `spec.path` and the `../../../../components/...` references are unchanged. The namespace prefix is required: directory names such as `operator` and every namespace's `transformers` repeat across namespaces, and the artifact names share one namespace.
-- `cnpg-tenants` matches `kubernetes/apps/database/cnpg/tenants/{tenant}` and names the artifact `database-cnpg-{tenant}`, so a change to one tenant reconciles only that tenant.
+- `apps` matches `kubernetes/apps/{namespace}/{app}` and publishes the artifact `{app}` in namespace `{namespace}`. It copies the app directory plus all of `kubernetes/components` to their repository paths, so `spec.path` and the `../../../../components/...` references are unchanged. Artifact names only have to be unique within a namespace: if two directories render the same name in one namespace, source-watcher stops the generator for every app.
+- `cnpg-tenants` matches `kubernetes/apps/database/cnpg/tenants/{tenant}` and publishes `cnpg-{tenant}` in `database`, so a change to one tenant reconciles only that tenant.
 
-An artifact's revision is a digest of its content, so a commit reconciles only the `Kustomizations` whose directory or shared components changed. Anything an app reads from outside its own directory and `kubernetes/components` is missing from its artifact. Konflate renders `ExternalArtifacts` only in the generator's namespace, which is why `artifacts[].namespace` is unused.
+An artifact's revision is a digest of its content, so a commit reconciles only the `Kustomizations` whose directory or shared components changed. Anything an app reads from outside its own directory and `kubernetes/components` is missing from its artifact. Rendering this layout needs flate 0.8.1 or later, the first release that honours `artifacts[].namespace`; Konflate must bundle at least that version.
 
 Flux makes a dependent wait for the new revision of its dependency only when both read the same source. With one artifact per app, a commit that changes a CRD in one app and uses it in another can fail the dependent's dry run once. `retryInterval: 2m` clears it on the next retry. Kustomizations that must apply in order within one commit belong in the same app directory, so they share an artifact: `flux-instance` lives in `flux-system/operator/instance` so that a grouped Renovate bump applies `flux-operator` before it.
 
@@ -113,7 +113,7 @@ App-template apps follow the same four-file layout:
 
 **`ks.yaml` key points:**
 
-- `sourceRef` is `{kind: ExternalArtifact, name: <namespace>-<appdir>, namespace: flux-system}`, not the `flux-system` `GitRepository`; see Flux Sources. Every `Kustomization` in one `ks.yaml` shares its directory's artifact.
+- `sourceRef` is `{kind: ExternalArtifact, name: <appdir>}`, the artifact in the app's own namespace, not the `flux-system` `GitRepository`; see Flux Sources. CNPG tenants use `cnpg-<tenant>`. Every `Kustomization` in one `ks.yaml` shares its directory's artifact.
 - Use `components/kopiur/backup` to wire up Kopia backups to Cloudflare R2.
   - Set `postBuild.substitute` with `APP: *app` at minimum when using this component.
   - Override `KOPIUR_UID` / `KOPIUR_GID` when the app's PVC is owned by something other than 1000, or the mover cannot read it. The uid must not be 0: the `kopiur-r2` `ClusterRepository` runs in `execution.mode: Central`, so backup and populator-restore movers run in `kopiur-system` (PSA `restricted`), not in the app's namespace. The app's namespace needs no repository secret.

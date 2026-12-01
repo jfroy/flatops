@@ -9,8 +9,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: cnpg-system-cloudnative-pg
-    namespace: flux-system
+    name: cloudnative-pg
   wait: true
   interval: 1h
   retryInterval: 2m

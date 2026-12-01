@@ -9,8 +9,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: kube-system-k8s-digester
-    namespace: flux-system
+    name: k8s-digester
   interval: 1h
   retryInterval: 2m
   timeout: 5m

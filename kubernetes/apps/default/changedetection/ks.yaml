@@ -11,8 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-changedetection
-    namespace: flux-system
+    name: changedetection
   interval: 1h
   retryInterval: 2m
   timeout: 5m

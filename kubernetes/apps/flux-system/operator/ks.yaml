@@ -15,8 +15,7 @@ spec:
   # If source-watcher is down, point this and flux-instance at the flux-system GitRepository to apply a fix from Git
   sourceRef:
     kind: ExternalArtifact
-    name: flux-system-operator
-    namespace: flux-system
+    name: operator
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -34,8 +33,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: flux-system-operator
-    namespace: flux-system
+    name: operator
   interval: 1h
   retryInterval: 2m
   timeout: 5m

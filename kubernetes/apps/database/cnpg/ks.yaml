@@ -26,8 +26,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: database-cnpg
-    namespace: flux-system
+    name: cnpg
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -49,8 +48,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: database-cnpg
-    namespace: flux-system
+    name: cnpg
   wait: true
   interval: 1h
   retryInterval: 2m

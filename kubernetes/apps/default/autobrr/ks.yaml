@@ -12,8 +12,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-autobrr
-    namespace: flux-system
+    name: autobrr
   interval: 1h
   retryInterval: 2m
   timeout: 5m

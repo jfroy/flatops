@@ -38,8 +38,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: database-cnpg-openshell
-    namespace: flux-system
+    name: cnpg-openshell
   interval: 1h
   retryInterval: 2m
   timeout: 5m
