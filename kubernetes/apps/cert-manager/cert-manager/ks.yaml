@@ -17,8 +17,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: cert-manager-cert-manager
-    namespace: flux-system
+    name: cert-manager
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -44,8 +43,7 @@ spec:
   prune: false  # don't delete issued certificates
   sourceRef:
     kind: ExternalArtifact
-    name: cert-manager-cert-manager
-    namespace: flux-system
+    name: cert-manager
   interval: 1h
   retryInterval: 2m
   timeout: 5m

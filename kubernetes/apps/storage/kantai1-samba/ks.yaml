@@ -11,8 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: storage-kantai1-samba
-    namespace: flux-system
+    name: kantai1-samba
   interval: 1h
   retryInterval: 2m
   timeout: 5m

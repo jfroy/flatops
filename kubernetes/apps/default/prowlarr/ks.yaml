@@ -14,8 +14,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-prowlarr
-    namespace: flux-system
+    name: prowlarr
   interval: 1h
   retryInterval: 2m
   timeout: 5m

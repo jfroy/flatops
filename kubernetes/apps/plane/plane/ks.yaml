@@ -12,8 +12,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: plane-plane
-    namespace: flux-system
+    name: plane
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

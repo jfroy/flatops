@@ -8,8 +8,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: observability-exportarr
-    namespace: flux-system
+    name: exportarr
   interval: 1h
   retryInterval: 2m
   timeout: 5m

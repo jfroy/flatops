@@ -9,8 +9,7 @@ spec:
   prune: false  # don't GC CRDs
   sourceRef:
     kind: ExternalArtifact
-    name: kube-system-gateway-crd
-    namespace: flux-system
+    name: gateway-crd
   interval: 1h
   retryInterval: 2m
   timeout: 5m

@@ -11,8 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: default-ytptube
-    namespace: flux-system
+    name: ytptube
   interval: 1h
   retryInterval: 2m
   timeout: 5m

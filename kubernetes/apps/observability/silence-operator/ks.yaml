@@ -14,8 +14,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: observability-silence-operator
-    namespace: flux-system
+    name: silence-operator
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -32,8 +31,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: observability-silence-operator
-    namespace: flux-system
+    name: silence-operator
   interval: 1h
   retryInterval: 2m
   timeout: 5m

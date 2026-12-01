@@ -9,8 +9,7 @@ spec:
   prune: false  # don't GC local ZFS volumes
   sourceRef:
     kind: ExternalArtifact
-    name: default-media-pv
-    namespace: flux-system
+    name: media-pv
   interval: 1h
   retryInterval: 2m
   timeout: 5m
