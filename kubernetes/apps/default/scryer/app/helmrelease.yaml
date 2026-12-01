@@ -19,7 +19,7 @@ spec:
           scryer:
             image:
               repository: ghcr.io/scryer-media/scryer
-              tag: 0.23.1@sha256:fbb07992431246b9ff431cf08dd3617c185060f82d2d734e19aa16aad8dad391
+              tag: 0.23.2@sha256:e1a71afcedb1783a76a5f4c9c6db4b7fbacd0075dce32387d3c46d14b51b01e9
             env:
               SCRYER_ADMIN_PASSWORD:
                 valueFrom:
