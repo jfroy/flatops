@@ -19,7 +19,7 @@ spec:
           docling:
             image:
               repository: ghcr.io/docling-project/docling-serve-cu128
-              tag: v1.40.0@sha256:81f73335d2ab19a9c63627e71b742596698b5448e8eee21a00b815f5b399da18
+              tag: v1.41.0@sha256:fbd03d5fe6a7a6ee2660a8c967610673ad9728fb9c454ced1743415a48c7138d
             env:
               DOCLING_DEVICE: cuda
               DOCLING_SERVE_MAX_SYNC_WAIT: 600
