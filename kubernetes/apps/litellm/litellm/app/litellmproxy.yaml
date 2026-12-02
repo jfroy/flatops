@@ -6,7 +6,7 @@ metadata:
   name: litellm
 spec:
   # renovate: datasource=docker depName=ghcr.io/berriai/litellm versioning=loose
-  image: ghcr.io/berriai/litellm:v1.113.0-dev.2@sha256:c6115e9402ffc8240c00634f3b5d45a8a548560feb03425ec5dc532213a0d36c
+  image: ghcr.io/berriai/litellm:1.113.0-rc.1@sha256:5e87f49054d9184044967fdc1602e506895bf2cd6455f15e174aa1fe01835cf7
   replicas: 1
   applyMode: api
   podAnnotations:
