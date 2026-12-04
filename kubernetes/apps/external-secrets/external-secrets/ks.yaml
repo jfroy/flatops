@@ -16,9 +16,8 @@ spec:
   path: ./kubernetes/apps/external-secrets/external-secrets/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: external-secrets
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -43,9 +42,8 @@ spec:
   path: ./kubernetes/apps/external-secrets/external-secrets/stores
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: external-secrets
   interval: 1h
   retryInterval: 2m
   timeout: 5m

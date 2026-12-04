@@ -10,9 +10,8 @@ spec:
   path: ./kubernetes/apps/default/karakeep/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: karakeep
   interval: 1h
   retryInterval: 2m
   timeout: 5m

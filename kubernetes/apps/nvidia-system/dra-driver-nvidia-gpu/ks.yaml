@@ -15,9 +15,8 @@ spec:
   path: ./kubernetes/apps/nvidia-system/dra-driver-nvidia-gpu/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: dra-driver-nvidia-gpu
   interval: 1h
   retryInterval: 2m
   timeout: 5m

@@ -8,9 +8,8 @@ spec:
   path: ./kubernetes/apps/observability/grafana/dashboards
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: grafana
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -28,9 +27,8 @@ spec:
   path: ./kubernetes/apps/observability/grafana/instance
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: grafana
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -48,9 +46,8 @@ spec:
   path: ./kubernetes/apps/observability/grafana/operator
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: grafana
   wait: true
   interval: 1h
   retryInterval: 2m

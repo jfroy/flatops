@@ -8,9 +8,8 @@ spec:
   path: ./kubernetes/apps/kube-system/runtimes/ks
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: runtimes
   interval: 1h
   retryInterval: 2m
   timeout: 5m

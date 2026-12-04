@@ -10,9 +10,8 @@ spec:
   path: ./kubernetes/apps/talos-admin/talos-backup/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: talos-backup
   interval: 1h
   retryInterval: 2m
   timeout: 5m

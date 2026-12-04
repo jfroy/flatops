@@ -13,9 +13,8 @@ spec:
   path: ./kubernetes/apps/default/tofa/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: tofa
   interval: 1h
   retryInterval: 2m
   timeout: 5m

@@ -9,9 +9,8 @@ spec:
   path: ./kubernetes/apps/observability/prometheus-operator-crds/app
   prune: false  # don't GC CRDs
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: prometheus-operator-crds
   interval: 1h
   retryInterval: 2m
   timeout: 5m

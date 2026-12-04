@@ -8,9 +8,8 @@ spec:
   path: ./kubernetes/apps/kube-system/gateway-crd/experimental
   prune: false  # don't GC CRDs
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: gateway-crd
   interval: 1h
   retryInterval: 2m
   timeout: 5m

@@ -11,9 +11,8 @@ spec:
   path: ./kubernetes/apps/default/immich/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: immich
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -58,9 +57,8 @@ spec:
   path: ./kubernetes/apps/default/immich/pet-tagger
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: immich
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -81,9 +79,8 @@ spec:
   path: ./kubernetes/apps/default/immich/valkey
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: immich
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -101,9 +98,8 @@ spec:
   path: ./kubernetes/apps/default/immich/skylight
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: immich
   interval: 1h
   retryInterval: 2m
   timeout: 5m

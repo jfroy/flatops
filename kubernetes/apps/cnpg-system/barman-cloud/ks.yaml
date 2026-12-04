@@ -8,9 +8,8 @@ spec:
   path: ./kubernetes/apps/cnpg-system/barman-cloud/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: barman-cloud
   interval: 1h
   retryInterval: 2m
   timeout: 5m

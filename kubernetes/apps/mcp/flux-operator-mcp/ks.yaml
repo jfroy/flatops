@@ -18,9 +18,8 @@ spec:
   path: ./kubernetes/apps/mcp/flux-operator-mcp/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: flux-operator-mcp
   interval: 1h
   retryInterval: 2m
   timeout: 5m

@@ -8,9 +8,8 @@ spec:
   path: ./kubernetes/apps/kube-system/coredns/app
   prune: false  # don't GC coredns to avoid unwanted DR
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: coredns
   interval: 1h
   retryInterval: 2m
   timeout: 5m

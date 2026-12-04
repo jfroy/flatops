@@ -10,9 +10,8 @@ spec:
   path: ./kubernetes/apps/storage/kantai1-samba/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kantai1-samba
   interval: 1h
   retryInterval: 2m
   timeout: 5m

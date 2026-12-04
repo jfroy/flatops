@@ -25,9 +25,8 @@ spec:
   path: ./kubernetes/apps/database/cnpg/pg18vc
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cnpg
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -48,9 +47,8 @@ spec:
   path: ./kubernetes/apps/database/cnpg/tenants/common
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cnpg
   wait: true
   interval: 1h
   retryInterval: 2m

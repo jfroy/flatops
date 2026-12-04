@@ -8,9 +8,8 @@ spec:
   path: ./kubernetes/apps/network/external-dns/common
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: external-dns
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -24,9 +23,8 @@ spec:
   path: ./kubernetes/apps/network/external-dns/cf-gatewayroutes
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: external-dns
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -40,9 +38,8 @@ spec:
   path: ./kubernetes/apps/network/external-dns/cf-httproute-proxied
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: external-dns
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -56,9 +53,8 @@ spec:
   path: ./kubernetes/apps/network/external-dns/cf-crd
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: external-dns
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -72,9 +68,8 @@ spec:
   path: ./kubernetes/apps/network/external-dns/cf-crd-proxied
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: external-dns
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -88,9 +83,8 @@ spec:
   path: ./kubernetes/apps/network/external-dns/unifi
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: external-dns
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -104,9 +98,8 @@ spec:
   path: ./kubernetes/apps/network/external-dns/unifi-crd
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: external-dns
   interval: 1h
   retryInterval: 2m
   timeout: 5m

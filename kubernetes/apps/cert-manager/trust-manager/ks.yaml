@@ -10,9 +10,8 @@ spec:
   path: ./kubernetes/apps/cert-manager/trust-manager/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: trust-manager
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -29,9 +28,8 @@ spec:
   path: ./kubernetes/apps/cert-manager/trust-manager/cluster-ca-bundle
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: trust-manager
   interval: 1h
   retryInterval: 2m
   timeout: 5m

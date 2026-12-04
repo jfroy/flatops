@@ -8,9 +8,8 @@ spec:
   path: ./kubernetes/apps/observability-agents/smartctl-exporter/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: smartctl-exporter
   interval: 1h
   retryInterval: 2m
   timeout: 5m

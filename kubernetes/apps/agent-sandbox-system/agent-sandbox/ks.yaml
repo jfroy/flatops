@@ -9,9 +9,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: agent-sandbox
   interval: 1h
   retryInterval: 2m
   timeout: 5m

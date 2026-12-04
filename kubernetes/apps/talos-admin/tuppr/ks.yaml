@@ -13,9 +13,8 @@ spec:
   path: ./kubernetes/apps/talos-admin/tuppr/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: tuppr
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -31,9 +30,8 @@ spec:
   path: ./kubernetes/apps/talos-admin/tuppr/upgrades
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: tuppr
   interval: 1h
   retryInterval: 2m
   timeout: 5m

@@ -8,9 +8,8 @@ spec:
   path: ./kubernetes/apps/kube-system/csi-driver-smb/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: csi-driver-smb
   interval: 1h
   retryInterval: 2m
   timeout: 5m

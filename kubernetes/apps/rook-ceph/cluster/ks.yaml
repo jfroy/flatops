@@ -26,9 +26,8 @@ spec:
   path: ./kubernetes/apps/rook-ceph/cluster/app
   prune: false  # don't GC ceph cluster to avoid unwanted DR
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cluster
   interval: 1h
   retryInterval: 2m
   timeout: 20m
