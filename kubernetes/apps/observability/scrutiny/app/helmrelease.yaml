@@ -19,7 +19,7 @@ spec:
           web:
             image:
               repository: ghcr.io/starosdev/scrutiny
-              tag: 1.80.5-web@sha256:917fe0ce6ad0d7e0b454476c0e14743f53c4ec064f2aab25bdf420316959d458
+              tag: 1.80.6-web@sha256:ea74e1cc9817249fbd41f485a672e69e996575d6082dca41aa277e3c1252c3cd
             env:
               SCRUTINY_WEB_INFLUXDB_BUCKET: scrutiny
               SCRUTINY_WEB_INFLUXDB_HOST: localhost
