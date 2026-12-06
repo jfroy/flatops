@@ -1,0 +1,14 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/monitoring.giantswarm.io/silence_v1alpha1.json
+apiVersion: monitoring.giantswarm.io/v1alpha1
+kind: Silence
+metadata:
+  name: gatus-suspended-apps
+spec:
+  matchers:
+    - name: alertname
+      value: GatusEndpointDown
+      isRegex: false
+    - name: key
+      value: internal_(bookorbit|houndarr|radarr|seerr|sonarr)
+      isRegex: true

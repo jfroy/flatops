@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ./ceph-packet-drops.yaml
   - ./cnpg-cluster-instances-on-same-node.yaml
+  - ./gatus-suspended-apps.yaml
   - ./kube-overcommit.yaml
   - ./zfs-reservoir-degraded.yaml
   - ./zfs-scrub.yaml
