@@ -27,6 +27,7 @@ spec:
               MEMINI_LLM_BASE_URL: http://litellm.litellm.svc.cluster.local:4000/v1
               MEMINI_LLM_MODEL: gpt-5.6-luna
               MEMINI_LLM_MAX_TOKENS: "16384"
+              MEMINI_LLM_EXTRA_BODY: '{"reasoning_effort":"none"}'
               MEMINI_LOG_FORMAT: json
             envFrom:
               - secretRef:
