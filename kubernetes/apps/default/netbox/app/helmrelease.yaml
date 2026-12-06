@@ -79,6 +79,10 @@ spec:
         mountPath: /etc/postgresql/client
         readOnly: true
     resourcesPreset: none
+    extraEnvs:
+      # granian binds its metrics exporter to 127.0.0.1 by default, out of the scraper's reach
+      - name: GRANIAN_METRICS_ADDRESS
+        value: 0.0.0.0
     metrics:
       enabled: true
       granian:
