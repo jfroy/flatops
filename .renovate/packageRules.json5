@@ -105,5 +105,15 @@
       ],
       changelogUrl: "https://www.postgresql.org/docs/release/{{newMajor}}.{{newMinor}}/"
     },
+    // TODO: drop once https://github.com/spegel-org/spegel/issues/1618 ships; the 0.8.2 chart is unsigned and fails cosign verification
+    {
+      matchDatasources: [
+        "docker"
+      ],
+      matchPackageNames: [
+        "ghcr.io/spegel-org/helm-charts/spegel"
+      ],
+      allowedVersions: "!/^0\\.8\\.2$/"
+    },
   ]
 }
