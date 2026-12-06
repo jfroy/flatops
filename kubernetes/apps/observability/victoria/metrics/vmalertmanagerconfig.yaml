@@ -16,6 +16,13 @@ spec:
         group_wait: 0s
         repeat_interval: 5m
         matchers: [alertname=Watchdog]
+      - receiver: home-assistant
+        group_by: ["cooling"]
+        group_wait: 0s
+        group_interval: 1m
+        repeat_interval: 30m
+        matchers: [cooling=server-room]
+        continue: true
       - receiver: pushover
         matchers: [severity=critical]
         continue: true
@@ -33,6 +40,12 @@ spec:
       - url_secret:
           name: alertmanager-secrets
           key: healthchecks-io-url
+  - name: home-assistant
+    webhook_configs:
+      - url_secret:
+          name: alertmanager-secrets
+          key: home-assistant-webhook-url
+        send_resolved: true
   - name: pushover
     pushover_configs:
       - send_resolved: true

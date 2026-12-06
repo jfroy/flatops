@@ -16,6 +16,7 @@ spec:
           for: 15m
           labels:
             severity: critical
+            cooling: server-room
         - alert: SmartDeviceTestFailed
           annotations:
             summary: Mounted drive {{ $labels.device }} on device {{ $labels.instance }}

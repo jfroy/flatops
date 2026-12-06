@@ -23,6 +23,16 @@ spec:
           for: 15m
           labels:
             severity: critical
+    - name: hwmon
+      rules:
+        - alert: NodeHighTemperature
+          annotations:
+            summary: Sensor {{ $labels.chip }}/{{ $labels.sensor }} on {{ $labels.instance }} is at {{ $value }}°C, at or above its high threshold.
+          expr: node_hwmon_temp_celsius >= on(instance, chip, sensor) (node_hwmon_temp_max_celsius > 0)
+          for: 5m
+          labels:
+            severity: warning
+            cooling: server-room
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
