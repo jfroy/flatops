@@ -6,4 +6,5 @@ resources:
   - ./ceph-packet-drops.yaml
   - ./cnpg-cluster-instances-on-same-node.yaml
   - ./kube-overcommit.yaml
+  - ./zfs-reservoir-degraded.yaml
   - ./zfs-scrub.yaml

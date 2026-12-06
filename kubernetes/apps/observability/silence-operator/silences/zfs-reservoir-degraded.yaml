@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/monitoring.giantswarm.io/silence_v1alpha1.json
+apiVersion: monitoring.giantswarm.io/v1alpha1
+kind: Silence
+metadata:
+  name: zfs-reservoir-degraded
+spec:
+  matchers:
+    - name: alertname
+      value: ZfsUnexpectedPoolState
+      isRegex: false
+    - name: zpool
+      value: reservoir
+      isRegex: false
+    - name: state
+      value: degraded
+      isRegex: false

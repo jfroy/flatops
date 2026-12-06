@@ -64,6 +64,9 @@ spec:
     route:
       main:
         enabled: true
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            path: /healthz
         hostnames: ["memini.kantai.xyz"]
         parentRefs:
           - name: envoy-internal
