@@ -106,7 +106,7 @@ spec:
         # TODO: drop once https://tracker.ceph.com/issues/82489 ships; mgr leaks until then.
         mgr:
           limits:
-            memory: 2Gi
+            memory: 4Gi
         osd:
           limits:
             memory: 16Gi
@@ -258,6 +258,10 @@ spec:
     monitoring:
       enabled: true
       createPrometheusRules: true
+      prometheusRuleOverrides:
+        # TODO: drop once https://tracker.ceph.com/issues/82489 ships; a restarted mgr reports every PG inactive for one 600s scrape_interval.
+        CephPGsInactive:
+          for: 15m
     route:
       dashboard:
         host:
