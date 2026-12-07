@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/monitoring.giantswarm.io/silence_v1alpha1.json
+# TODO: drop once https://tracker.ceph.com/issues/82489 ships; the active mgr leaks until its memory limit kills it.
+apiVersion: monitoring.giantswarm.io/v1alpha1
+kind: Silence
+metadata:
+  name: ceph-mgr-oomkilled
+spec:
+  matchers:
+    - name: alertname
+      value: OOMKilled
+      isRegex: false
+    - name: namespace
+      value: rook-ceph
+      isRegex: false
+    - name: container
+      value: mgr
+      isRegex: false
