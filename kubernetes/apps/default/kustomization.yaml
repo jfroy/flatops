@@ -67,6 +67,7 @@ resources:
   - ./zot/ks.yaml
 components:
   - ../../components/common
+  - ../../components/litellm-key-push
   - ../../components/pg18vc-push
 transformers:
   - ./transformers

@@ -106,3 +106,19 @@ spec:
       key: OPENAI_API_KEY
   info:
     mode: embedding
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: gemini-embedding-001
+spec:
+  proxyRef: litellm
+  modelName: gemini-embedding-001
+  params:
+    model: gemini/gemini-embedding-001
+    apiKeyRef:
+      name: litellm
+      key: GEMINI_API_KEY
+  info:
+    mode: embedding

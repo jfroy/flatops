@@ -54,3 +54,18 @@ spec:
     - gpt-5.6-sol
     - gpt-5.6-terra
     - gpt-5.6-luna
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmvirtualkey_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMVirtualKey
+metadata:
+  name: silo
+spec:
+  proxyRef: litellm
+  secretName: litellm-vk-silo
+  secretKey: LITELLM_API_KEY
+  keyAlias: silo
+  metadata:
+    consumer_namespace: default
+  models:
+    - gemini-embedding-001
