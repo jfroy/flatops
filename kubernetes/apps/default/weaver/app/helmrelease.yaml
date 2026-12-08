@@ -19,7 +19,7 @@ spec:
           weaver:
             image:
               repository: ghcr.io/scryer-media/weaver
-              tag: 0.17.8@sha256:d8e29bdf91b1105aa01654b82ea1d88fc08e7e3f6681e9eba93df2e15f3fdd1b
+              tag: 0.17.9@sha256:bbc0d3a428bff7b1fac298fe1038b3825c3f02d5ce7a8b26df29e9d4fd78a200
             env:
               TZ: America/Los_Angeles
               WEAVER_BOOTSTRAP_LOGIN_PASSWORD:
