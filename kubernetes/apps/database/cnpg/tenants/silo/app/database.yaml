@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: silo
+spec:
+  cluster:
+    name: pg18vc
+  name: silo
+  owner: silo
+  extensions:
+    - name: citext
+    - name: pg_trgm
+    - name: vector

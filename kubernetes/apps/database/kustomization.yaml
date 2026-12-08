@@ -27,6 +27,7 @@ resources:
   - ./cnpg/tenants/readur/ks.yaml
   - ./cnpg/tenants/scryer/ks.yaml
   - ./cnpg/tenants/seerr/ks.yaml
+  - ./cnpg/tenants/silo/ks.yaml
   - ./cnpg/tenants/sonarr/ks.yaml
   - ./cnpg/tenants/spoolman/ks.yaml
   - ./cnpg/tenants/tofa/ks.yaml

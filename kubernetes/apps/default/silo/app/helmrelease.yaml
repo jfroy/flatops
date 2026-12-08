@@ -1,0 +1,144 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: silo
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      silo:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          silo:
+            image:
+              repository: ghcr.io/silo-server/silo-server
+              tag: build-3349@sha256:18b784ff13acd7401d51a82dc3d6eaf76bc6d2e42bdad0df2d5568f7f55269f4
+            # The image's /init supervisor needs root; the bare binary runs without it.
+            command: ["silo"]
+            env:
+              DATABASE_URL: "postgres://silo@pg18vc-rw.database.svc.cluster.local:5432/silo?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              SILO_JELLYFIN_PUBLIC_URL: https://${APP}-jf.kantai.xyz
+              SILO_PUBLIC_URL: https://${APP_SUBDOMAIN:-${APP}}.kantai.xyz
+              TZ: America/Los_Angeles
+            envFrom:
+              - secretRef:
+                  name: silo
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: &port 8080
+              readiness: *probe
+              # Migrations run before the listener starts and may take up to SILO_MIGRATE_TIMEOUT (20m).
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  failureThreshold: 120
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+              readOnlyRootFilesystem: true
+            resources:
+              claims:
+                - name: gpu
+        pod:
+          resourceClaims:
+            - name: gpu
+              resourceClaimTemplateName: any-nvidia-gpu
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        supplementalGroups: [44, 4000]
+    persistence:
+      config:
+        existingClaim: ${APP}
+        advancedMounts:
+          silo:
+            silo:
+              - path: /config/silo
+      local:
+        existingClaim: silo-local
+        advancedMounts:
+          silo:
+            silo:
+              - path: /config/silo/artwork
+                subPath: artwork
+      media2:
+        type: persistentVolumeClaim
+        existingClaim: media2
+        advancedMounts:
+          silo:
+            silo:
+              - path: /media2/library
+                subPath: library
+                readOnly: true
+      pg-ca:
+        type: configMap
+        name: cluster-ca.crt
+        advancedMounts:
+          silo:
+            silo:
+              - path: /etc/postgresql/ca
+                readOnly: true
+      pg-client:
+        type: secret
+        name: silo-pg
+        defaultMode: 0440
+        advancedMounts:
+          silo:
+            silo:
+              - path: /etc/postgresql/client
+                readOnly: true
+      tmp:
+        type: emptyDir
+        advancedMounts:
+          silo:
+            silo:
+              - path: /tmp
+    route:
+      silo:
+        hostnames:
+          - "${APP_SUBDOMAIN:-${APP}}.kantai.xyz"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: silo
+                port: *port
+      jellyfin:
+        hostnames:
+          - "${APP}-jf.kantai.xyz"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: silo
+                port: &jfport 8096
+    service:
+      silo:
+        controller: silo
+        ports:
+          http:
+            port: *port
+          jellyfin:
+            port: *jfport
