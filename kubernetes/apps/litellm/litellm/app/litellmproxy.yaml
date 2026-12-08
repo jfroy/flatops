@@ -33,6 +33,7 @@ spec:
     callbacks: ["prometheus", "s3_v2"]
   generalSettings:
     master_key: os.environ/PROXY_MASTER_KEY
+    disable_env_credential_login: true
     database_connection_pool_limit: 10
     proxy_batch_write_at: 60
   litellmSettings:
