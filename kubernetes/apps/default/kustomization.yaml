@@ -55,6 +55,7 @@ resources:
   - ./scryer/ks.yaml
   - ./seerr/ks.yaml
   # - ./shelfmark/ks.yaml
+  - ./silo/ks.yaml
   - ./sonarr/ks.yaml
   - ./spoolman/ks.yaml
   - ./stash/ks.yaml
