@@ -2,10 +2,10 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: silo-local
+  name: silo-config
 spec:
   accessModes: ["ReadWriteOnce"]
   resources:
     requests:
-      storage: 200Gi
+      storage: 5Gi
   storageClassName: ceph-block

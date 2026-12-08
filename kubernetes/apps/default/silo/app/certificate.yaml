@@ -1,0 +1,19 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: silo-valkey
+spec:
+  secretName: silo-valkey-tls
+  duration: 168h
+  renewBefore: 24h
+  subject:
+    organizations:
+      - silo-valkey
+  issuerRef:
+    name: cluster-ca
+    kind: ClusterIssuer
+    group: cert-manager.io
+  commonName: silo-valkey.default.svc.cluster.local
+  dnsNames:
+    - silo-valkey.default.svc.cluster.local

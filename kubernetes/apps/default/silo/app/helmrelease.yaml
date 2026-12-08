@@ -24,8 +24,56 @@ spec:
             command: ["silo"]
             env:
               DATABASE_URL: "postgres://silo@pg18vc-rw.database.svc.cluster.local:5432/silo?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              LITELLM_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-litellm
+                    key: LITELLM_API_KEY
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-valkey
+                    key: REDIS_URL
+              SILO_ARTWORK_STORAGE: s3
+              SILO_CONFIG: >-
+                {"apiVersion":1,"ai_providers":{"litellm":{"type":"custom","name":"LiteLLM",
+                "base_url":"http://litellm.litellm.svc.cluster.local:4000/v1",
+                "capabilities":["embeddings"],"api_key":{"fromEnv":"LITELLM_API_KEY"}}}}
               SILO_JELLYFIN_PUBLIC_URL: https://${APP}-jf.kantai.xyz
               SILO_PUBLIC_URL: https://${APP_SUBDOMAIN:-${APP}}.kantai.xyz
+              SILO_RECOMMENDATIONS_ENABLED: "true"
+              SILO_RECOMMENDATIONS_MODEL: gemini-embedding-001
+              SILO_RECOMMENDATIONS_PROVIDER: litellm
+              SILO_S3_PRIVATE_ACCESS_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-private-obc
+                    key: AWS_ACCESS_KEY_ID
+              SILO_S3_PRIVATE_BUCKET: silo-private
+              SILO_S3_PRIVATE_ENDPOINT: https://s3.kantai.xyz
+              SILO_S3_PRIVATE_PATH_STYLE: "false"
+              SILO_S3_PRIVATE_REGION: us-west-1
+              SILO_S3_PRIVATE_SECRET_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-private-obc
+                    key: AWS_SECRET_ACCESS_KEY
+              SILO_S3_PUBLIC_ACCESS_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-public-obc
+                    key: AWS_ACCESS_KEY_ID
+              SILO_S3_PUBLIC_BUCKET: silo-public
+              SILO_S3_PUBLIC_ENDPOINT: https://s3.kantai.xyz
+              SILO_S3_PUBLIC_PATH_STYLE: "false"
+              SILO_S3_PUBLIC_REGION: us-west-1
+              SILO_S3_PUBLIC_SECRET_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-public-obc
+                    key: AWS_SECRET_ACCESS_KEY
+              SILO_TRUSTED_PROXIES: 10.11.0.0/16
+              SSL_CERT_FILE: /certs/ca-certificates.crt
               TZ: America/Los_Angeles
             envFrom:
               - secretRef:
@@ -68,8 +116,16 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
         supplementalGroups: [44, 4000]
     persistence:
+      ca-certificates:
+        type: configMap
+        name: cluster-ca-certificates.crt
+        advancedMounts:
+          silo:
+            silo:
+              - path: /certs
+                readOnly: true
       config:
-        existingClaim: silo-local
+        existingClaim: silo-config
         advancedMounts:
           silo:
             silo:
