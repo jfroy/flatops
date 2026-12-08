@@ -40,6 +40,7 @@ spec:
                 "base_url":"http://litellm.litellm.svc.cluster.local:4000/v1",
                 "capabilities":["embeddings"],"api_key":{"fromEnv":"LITELLM_API_KEY"}}}}
               SILO_JELLYFIN_PUBLIC_URL: https://${APP}-jf.kantai.xyz
+              SILO_LAN_DISCOVERY: "false"
               SILO_PUBLIC_URL: https://${APP_SUBDOMAIN:-${APP}}.kantai.xyz
               SILO_RECOMMENDATIONS_ENABLED: "true"
               SILO_RECOMMENDATIONS_MODEL: gemini-embedding-001
