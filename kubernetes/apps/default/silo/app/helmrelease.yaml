@@ -69,18 +69,11 @@ spec:
         supplementalGroups: [44, 4000]
     persistence:
       config:
-        existingClaim: ${APP}
-        advancedMounts:
-          silo:
-            silo:
-              - path: /config/silo
-      local:
         existingClaim: silo-local
         advancedMounts:
           silo:
             silo:
-              - path: /config/silo/artwork
-                subPath: artwork
+              - path: /config/silo
       media2:
         type: persistentVolumeClaim
         existingClaim: media2
