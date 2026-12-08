@@ -3,12 +3,12 @@
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMModel
 metadata:
-  name: claude-sonnet-5
+  name: claude-sonnet-5-5
 spec:
   proxyRef: litellm
-  modelName: claude-sonnet-5
+  modelName: claude-sonnet-5-5
   params:
-    model: anthropic/claude-sonnet-5
+    model: anthropic/claude-sonnet-5-5
     apiKeyRef:
       name: litellm
       key: ANTHROPIC_API_KEY
@@ -19,12 +19,12 @@ spec:
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMModel
 metadata:
-  name: claude-opus-5
+  name: claude-opus-5-5
 spec:
   proxyRef: litellm
-  modelName: claude-opus-5
+  modelName: claude-opus-5-5
   params:
-    model: anthropic/claude-opus-5
+    model: anthropic/claude-opus-5-5
     apiKeyRef:
       name: litellm
       key: ANTHROPIC_API_KEY
@@ -35,12 +35,12 @@ spec:
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMModel
 metadata:
-  name: claude-fable-5
+  name: claude-fable-5-2
 spec:
   proxyRef: litellm
-  modelName: claude-fable-5
+  modelName: claude-fable-5-2
   params:
-    model: anthropic/claude-fable-5
+    model: anthropic/claude-fable-5-2
     apiKeyRef:
       name: litellm
       key: ANTHROPIC_API_KEY
@@ -53,12 +53,12 @@ kind: LiteLLMModel
 metadata:
   # Kubernetes object names can't contain dots — spec.modelName (below) keeps the real
   # dotted name clients call.
-  name: gpt-5-6-sol
+  name: gpt-6-2-sol
 spec:
   proxyRef: litellm
-  modelName: gpt-5.6-sol
+  modelName: gpt-6.2-sol
   params:
-    model: openai/gpt-5.6-sol
+    model: openai/gpt-6.2-sol
     apiKeyRef:
       name: litellm
       key: OPENAI_API_KEY
@@ -67,12 +67,12 @@ spec:
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMModel
 metadata:
-  name: gpt-5-6-terra
+  name: gpt-6-2-astra
 spec:
   proxyRef: litellm
-  modelName: gpt-5.6-terra
+  modelName: gpt-6.2-astra
   params:
-    model: openai/gpt-5.6-terra
+    model: openai/gpt-6.2-astra
     apiKeyRef:
       name: litellm
       key: OPENAI_API_KEY
@@ -81,12 +81,26 @@ spec:
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMModel
 metadata:
-  name: gpt-5-6-luna
+  name: gpt-6-1-terra
 spec:
   proxyRef: litellm
-  modelName: gpt-5.6-luna
+  modelName: gpt-6.1-terra
   params:
-    model: openai/gpt-5.6-luna
+    model: openai/gpt-6.1-terra
+    apiKeyRef:
+      name: litellm
+      key: OPENAI_API_KEY
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: gpt-6-luna
+spec:
+  proxyRef: litellm
+  modelName: gpt-6-luna
+  params:
+    model: openai/gpt-6-luna
     apiKeyRef:
       name: litellm
       key: OPENAI_API_KEY
