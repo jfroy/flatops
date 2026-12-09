@@ -175,6 +175,11 @@ spec:
               - identifier: silo
                 port: *port
       jellyfin:
+        annotations:
+          # The Jellyfin-compatible API redirects / to /web/, which Silo does not serve.
+          gatus.home-operations.com/endpoint: |-
+            path: /System/Info/Public
+            conditions: ["[STATUS] == 200", "[BODY].StartupWizardCompleted == true"]
         hostnames:
           - "${APP}-jf.kantai.xyz"
         parentRefs:

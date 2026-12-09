@@ -10,5 +10,5 @@ spec:
       value: GatusEndpointDown
       isRegex: false
     - name: key
-      value: internal_(bookorbit|houndarr|radarr|seerr|sonarr)
+      value: internal_(bookorbit|houndarr|radarr|scryer|seerr|sonarr)
       isRegex: true
