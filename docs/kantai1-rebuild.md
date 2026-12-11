@@ -199,8 +199,9 @@ and wait for the `pg_basebackup` re-clone. Reasoning in
 **Still take a fresh offsite copy.** A replica protects against losing the node, not
 against losing the data logically, and WAL archiving stops for the duration by design.
 Trigger a CNPG backup, let the WAL archive catch up, run the `pg18vc-backup` CronJob
-manually, then verify the R2 side independently — list `kantai-pg18vc` and check the
-newest base backup is the one you just took. Confirm the latest kopiur snapshots are
+manually, then verify the R2 side independently — list `kantai-pg18vc-crypt` through an
+rclone `crypt` remote holding the `pg18vc-backup-crypt` passwords (the object names are
+encrypted too) and check the newest base backup is the one you just took. Confirm the latest kopiur snapshots are
 green too.
 
 ## Boot media
