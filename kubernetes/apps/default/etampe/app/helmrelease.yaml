@@ -20,6 +20,9 @@ spec:
             image:
               repository: ghcr.io/jfroy/etampe
               tag: 0.3.7@sha256:cc3eef4108ca7c9f82bd9d703a10a334c769d3f77737396c91e417b3d17463dd
+            env:
+              # A kubectl edit co-owns this entry on the live Deployment; Helm can override its value but never remove it
+              LOG_LEVEL: INFO
             envFrom:
               - secretRef:
                   name: etampe

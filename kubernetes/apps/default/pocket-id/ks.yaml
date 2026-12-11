@@ -5,8 +5,6 @@ kind: Kustomization
 metadata:
   name: &app pocket-id
 spec:
-  components:
-    - ../../../../components/kopiur/backup
   dependsOn:
     - name: pg18vc-pocket-id
       namespace: database
@@ -22,4 +20,3 @@ spec:
     substitute:
       APP: *app
       APP_SUBDOMAIN: pid
-      KOPIUR_CAPACITY: 1Gi
