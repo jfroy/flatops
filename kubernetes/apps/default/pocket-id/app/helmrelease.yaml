@@ -15,6 +15,42 @@ spec:
       pocket-id:
         annotations:
           reloader.stakater.com/auto: "true"
+        initContainers:
+          # One-shot copy of the v2 uploads into the bucket, so the v3 upgrade tool migrates them there; drop with the PVC
+          migrate-uploads:
+            image:
+              repository: docker.io/rclone/rclone
+              tag: 1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
+            command: ["/bin/sh", "-c"]
+            args:
+              - |
+                set -eu
+                if [ -n "$(rclone lsf --max-depth 1 --files-only --include /.v2-uploads-copied ceph:pocket-id)" ]; then
+                  echo "The v2 uploads were already copied"
+                  exit 0
+                fi
+                rclone copy --verbose /app/data/uploads ceph:pocket-id
+                rclone touch ceph:pocket-id/.v2-uploads-copied
+            env:
+              RCLONE_CONFIG_CEPH_TYPE: s3
+              RCLONE_CONFIG_CEPH_PROVIDER: Ceph
+              RCLONE_CONFIG_CEPH_ENV_AUTH: "false"
+              RCLONE_CONFIG_CEPH_ENDPOINT: &s3endpoint https://s3.kantai.xyz
+              RCLONE_CONFIG_CEPH_NO_CHECK_BUCKET: "true"
+              RCLONE_CONFIG_CEPH_ACCESS_KEY_ID: &s3accesskey
+                valueFrom:
+                  secretKeyRef:
+                    name: pocket-id-obc
+                    key: AWS_ACCESS_KEY_ID
+              RCLONE_CONFIG_CEPH_SECRET_ACCESS_KEY: &s3secretkey
+                valueFrom:
+                  secretKeyRef:
+                    name: pocket-id-obc
+                    key: AWS_SECRET_ACCESS_KEY
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+              readOnlyRootFilesystem: true
         containers:
           pocket-id:
             image:
@@ -24,10 +60,18 @@ spec:
               ANALYTICS_DISABLED: "true"
               APP_URL: https://${APP_SUBDOMAIN:-${APP}}.kantai.xyz
               DB_CONNECTION_STRING: "postgres://pocket_id@pg18vc-rw.database.svc.cluster.local:5432/pocket_id?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              FILE_BACKEND: s3
+              # A kubectl edit co-owns this entry on the live Deployment; Helm can override its value but never remove it
+              LOG_LEVEL: info
               OTEL_EXPORTER_OTLP_METRICS_COMPRESSION: gzip
               OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: http://vmagent-kantai.observability.svc.cluster.local:8429/opentelemetry/v1/metrics
               OTEL_EXPORTER_OTLP_METRICS_PROTOCOL: http/protobuf
               OTEL_METRICS_EXPORTER: otlp
+              S3_ACCESS_KEY_ID: *s3accesskey
+              S3_BUCKET: pocket-id
+              S3_ENDPOINT: *s3endpoint
+              S3_REGION: us-west-1
+              S3_SECRET_ACCESS_KEY: *s3secretkey
               TRUST_PROXY: 10.11.0.0/16
               TZ: America/Los_Angeles
               VERSION_CHECK_DISABLED: true
@@ -70,8 +114,11 @@ spec:
           - path: /app/cache
       data:
         existingClaim: ${APP}
-        globalMounts:
-          - path: /app/data
+        advancedMounts:
+          pocket-id:
+            migrate-uploads:
+              - path: /app/data
+                readOnly: true
       pg-ca:
         type: configMap
         name: cluster-ca.crt
