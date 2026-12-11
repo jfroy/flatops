@@ -17,7 +17,7 @@
       matchPackageNames: [
         "ghcr.io/silo-server/silo-server"
       ],
-      versioning: "regex:^build-(?<major>\\d+)$"
+      versioning: "regex:^build-(?<minor>\\d+)$"
     },
     {
       matchDatasources: [
