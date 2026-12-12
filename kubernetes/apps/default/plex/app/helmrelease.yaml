@@ -30,6 +30,14 @@ spec:
               PLEX_PREFERENCE_2: LanNetworksBandwidth=10.1.0.0/16,10.10.0.0/16,10.11.0.0/16,10.12.0.0/16
               PLEX_PREFERENCE_3: GdmEnabled=0
               PLEX_PREFERENCE_4: EnableIPv6=0
+              PLEX_PREFERENCE_5: LoudnessAnalysisBehavior=scheduled
+              PLEX_PREFERENCE_6: GenerateVADBehavior=scheduled
+              PLEX_PREFERENCE_7: GenerateIntroMarkerBehavior=scheduled
+              PLEX_PREFERENCE_8: GenerateCreditsMarkerBehavior=scheduled
+              PLEX_PREFERENCE_9: GenerateAdMarkerBehavior=scheduled
+              PLEX_PREFERENCE_10: GenerateBIFBehavior=scheduled
+              PLEX_PREFERENCE_11: GenerateChapterThumbBehavior=scheduled
+              PLEX_PREFERENCE_12: MusicAnalysisBehavior=scheduled
               TZ: America/Los_Angeles
             envFrom:
               - secretRef:
