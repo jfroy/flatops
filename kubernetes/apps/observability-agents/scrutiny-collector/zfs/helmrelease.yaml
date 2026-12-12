@@ -18,7 +18,7 @@ spec:
           collector:
             image:
               repository: ghcr.io/starosdev/scrutiny
-              tag: 1.80.6-collector-zfs@sha256:439c22a8691b7632375a30b91953ead43a047e39f316e515cc9991fcc6be7003
+              tag: 1.80.7-collector-zfs@sha256:28ced7f86fce70830f7f83ea8c7f237b54cfd09f736db76a3a5304c6c414e7cf
             env:
               COLLECTOR_ZFS_API_ENDPOINT: http://scrutiny.observability.svc.cluster.local:8080
               COLLECTOR_ZFS_CRON_SCHEDULE: "0 * * * *"
