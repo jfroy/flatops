@@ -13,7 +13,7 @@ spec:
           workingDir: /data
           args:
             - sync
-            - "cloudflare:kantai-pg18vc"
+            - "r2crypt:"
             - "ceph:pg18vc"
           env:
             - name: RCLONE_VERBOSE
@@ -43,6 +43,20 @@ spec:
               value: "private"
             - name: RCLONE_CONFIG_CLOUDFLARE_NO_CHECK_BUCKET
               value: "true"
+            - name: RCLONE_CONFIG_R2CRYPT_TYPE
+              value: "crypt"
+            - name: RCLONE_CONFIG_R2CRYPT_REMOTE
+              value: "cloudflare:kantai-pg18vc-crypt"
+            - name: RCLONE_CONFIG_R2CRYPT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg18vc-backup-crypt
+                  key: PASSWORD
+            - name: RCLONE_CONFIG_R2CRYPT_PASSWORD2
+              valueFrom:
+                secretKeyRef:
+                  name: pg18vc-backup-crypt
+                  key: PASSWORD2
             - name: RCLONE_CONFIG_CEPH_TYPE
               value: "s3"
             - name: RCLONE_CONFIG_CEPH_PROVIDER
