@@ -1,0 +1,26 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/gate.kantai.xyz/playbackgate_v1alpha1.json
+apiVersion: gate.kantai.xyz/v1alpha1
+kind: PlaybackGate
+metadata:
+  name: silo
+spec:
+  helmRelease: { name: silo, namespace: default }
+  workload: { name: silo, namespace: default }
+  tracearr:
+    url: http://tracearr.default.svc:3000
+    serverId: SILO_TRACEARR_SERVER_ID
+    tokenSecretRef: { name: intermission-tracearr, key: TRACEARR_TOKEN }
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/gate.kantai.xyz/playbackgate_v1alpha1.json
+apiVersion: gate.kantai.xyz/v1alpha1
+kind: PlaybackGate
+metadata:
+  name: plex
+spec:
+  helmRelease: { name: plex, namespace: default }
+  workload: { name: plex, namespace: default }
+  tracearr:
+    url: http://tracearr.default.svc:3000
+    serverId: PLEX_TRACEARR_SERVER_ID
+    tokenSecretRef: { name: intermission-tracearr, key: TRACEARR_TOKEN }

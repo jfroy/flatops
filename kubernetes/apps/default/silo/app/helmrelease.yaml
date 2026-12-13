@@ -12,9 +12,8 @@ spec:
     namespace: flux-system
   values:
     controllers:
+      # intermission restarts silo for Secret and ConfigMap changes, only while nobody is watching.
       silo:
-        annotations:
-          reloader.stakater.com/auto: "true"
         containers:
           silo:
             image:

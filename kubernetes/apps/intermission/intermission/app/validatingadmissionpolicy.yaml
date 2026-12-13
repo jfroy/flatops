@@ -1,0 +1,62 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: intermission
+spec:
+  failurePolicy: Ignore
+  paramKind:
+    apiVersion: v1
+    kind: ConfigMap
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["UPDATE"]
+        resources: ["deployments"]
+  validations:
+    - expression: >-
+        object.spec.template == oldObject.spec.template ||
+        !has(params.data) ||
+        params.data[?'held'].orValue('') != 'true' ||
+        request.userInfo.username == 'system:serviceaccount:intermission:intermission'
+      message: playback in progress; rollout held by intermission
+      reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: intermission-silo
+spec:
+  policyName: intermission
+  validationActions: ["Deny"]
+  paramRef:
+    name: intermission-silo
+    namespace: intermission
+    parameterNotFoundAction: Allow
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: default
+    objectSelector:
+      matchLabels:
+        app.kubernetes.io/name: silo
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: intermission-plex
+spec:
+  policyName: intermission
+  validationActions: ["Deny"]
+  paramRef:
+    name: intermission-plex
+    namespace: intermission
+    parameterNotFoundAction: Allow
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: default
+    objectSelector:
+      matchLabels:
+        app.kubernetes.io/name: plex
