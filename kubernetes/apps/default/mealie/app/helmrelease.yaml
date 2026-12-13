@@ -33,7 +33,7 @@ spec:
               OIDC_PROVIDER_NAME: Pocket ID
               OIDC_REMEMBER_ME: "true"
               OIDC_SIGNUP_ENABLED: "true"
-              POSTGRES_URL_OVERRIDE: "postgresql://mealie@pg18vc-rw.database.svc.cluster.local:5432/mealie?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              POSTGRES_URL_OVERRIDE: "postgresql://mealie@pg19vc-rw.database.svc.cluster.local:5432/mealie?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               SMTP_AUTH_STRATEGY: NONE
               SMTP_FROM_EMAIL: mealie@kantai.xyz
               SMTP_FROM_NAME: Mealie

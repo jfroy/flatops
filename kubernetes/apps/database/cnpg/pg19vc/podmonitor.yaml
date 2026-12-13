@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/monitoring.coreos.com/podmonitor_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  labels:
+    cnpg.io/cluster: pg19vc
+  name: pg19vc-podmonitor
+spec:
+  podMetricsEndpoints:
+  - metricRelabelings:
+    - action: replace
+      sourceLabels:
+      - cluster
+      targetLabel: cnpg_cluster
+    - action: labeldrop
+      regex: cluster
+    port: metrics
+  selector:
+    matchLabels:
+      cnpg.io/cluster: pg19vc
+      cnpg.io/podRole: instance

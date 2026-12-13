@@ -29,7 +29,7 @@ spec:
                     key: WEAVER_BOOTSTRAP_LOGIN_PASSWORD
               WEAVER_BOOTSTRAP_LOGIN_USERNAME: admin
               WEAVER_COMPLETE_DIR: /media2/weaver/complete
-              WEAVER_DATABASE_URL: "postgres://weaver@pg18vc-rw.database.svc.cluster.local:5432/weaver?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              WEAVER_DATABASE_URL: "postgres://weaver@pg19vc-rw.database.svc.cluster.local:5432/weaver?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               WEAVER_DISABLE_SELF_UPGRADE: "true"
               WEAVER_HTTP_ALLOWED_HOSTS: "weaver.kantai.xyz,weaver,weaver.default,weaver.default.svc,weaver.default.svc.cluster.local"
               WEAVER_INTERMEDIATE_DIR: /media2/weaver/intermediate

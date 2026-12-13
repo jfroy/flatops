@@ -26,7 +26,7 @@ spec:
               PROWLARR__AUTH__METHOD: External
               PROWLARR__AUTH__REQUIRED: DisabledForLocalAddresses
               PROWLARR__LOG__DBENABLED: "False"
-              PROWLARR__POSTGRES__MAINDBCONNECTIONSTRING: "Host=pg18vc-rw.database.svc.cluster.local;Port=5432;Database=prowlarr-main;Username=prowlarr;SSL Mode=VerifyFull;Root Certificate=/etc/postgresql/ca/ca.crt;SSL Certificate=/etc/postgresql/client/tls.crt;SSL Key=/etc/postgresql/client/tls.key"
+              PROWLARR__POSTGRES__MAINDBCONNECTIONSTRING: "Host=pg19vc-rw.database.svc.cluster.local;Port=5432;Database=prowlarr-main;Username=prowlarr;SSL Mode=VerifyFull;Root Certificate=/etc/postgresql/ca/ca.crt;SSL Certificate=/etc/postgresql/client/tls.crt;SSL Key=/etc/postgresql/client/tls.key"
               PROWLARR__SERVER__ALLOWEDHOSTS: "prowlarr.kantai.xyz,prowlarr,prowlarr.default,prowlarr.default.svc,prowlarr.default.svc.cluster.local"
               PROWLARR__SERVER__PORT: &port 80
               PROWLARR__UPDATE__BRANCH: develop

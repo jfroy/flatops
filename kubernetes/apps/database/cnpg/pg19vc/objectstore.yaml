@@ -1,0 +1,26 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/barmancloud.cnpg.io/objectstore_v1.json
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: pg19vc-local-ceph
+spec:
+  configuration:
+    data:
+      compression: bzip2
+    destinationPath: s3://pg19vc/
+    endpointURL: https://s3.kantai.xyz
+    endpointCA:
+      name: cluster-ca-secret
+      key: ca.crt
+    s3Credentials:
+      accessKeyId:
+        name: pg19vc-obc
+        key: AWS_ACCESS_KEY_ID
+      secretAccessKey:
+        name: pg19vc-obc
+        key: AWS_SECRET_ACCESS_KEY
+    wal:
+      compression: zstd
+      maxParallel: 4
+  retentionPolicy: 30d

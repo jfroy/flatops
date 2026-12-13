@@ -6,7 +6,7 @@ metadata:
   name: silo
 spec:
   cluster:
-    name: pg18vc
+    name: pg19vc
   name: silo
   owner: silo
   extensions:

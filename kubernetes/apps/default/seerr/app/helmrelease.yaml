@@ -17,7 +17,7 @@ spec:
       readOnlyRootFilesystem: true
     extraEnv:
       - name: DB_HOST
-        value: pg18vc-rw.database.svc.cluster.local
+        value: pg19vc-rw.database.svc.cluster.local
       - name: DB_NAME
         value: seerr
       - name: DB_PORT

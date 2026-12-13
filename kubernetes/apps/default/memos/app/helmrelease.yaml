@@ -29,7 +29,7 @@ spec:
               tag: 26.11.3@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274
             env:
               MEMOS_DRIVER: postgres
-              MEMOS_DSN: "postgres://memos@pg18vc-rw.database.svc.cluster.local:5432/memos?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              MEMOS_DSN: "postgres://memos@pg19vc-rw.database.svc.cluster.local:5432/memos?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               MEMOS_PORT: "5230"
               MEMOS_PUBLIC: false
               TZ: America/Los_Angeles

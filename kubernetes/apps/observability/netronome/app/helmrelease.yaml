@@ -28,7 +28,7 @@ spec:
               repository: ghcr.io/autobrr/netronome
               tag: v0.17.0@sha256:6fca12258fd3290e532c49d6853f8078db4af8fd9602fe085168b812fffb14f5
             env:
-              NETRONOME__DB_HOST: pg18vc-rw.database.svc.cluster.local
+              NETRONOME__DB_HOST: pg19vc-rw.database.svc.cluster.local
               NETRONOME__DB_NAME: netronome
               # Never sent under cert auth; netronome's keyword DSN breaks on an empty password.
               NETRONOME__DB_PASSWORD: unused

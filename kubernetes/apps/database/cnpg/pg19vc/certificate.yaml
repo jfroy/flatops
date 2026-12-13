@@ -1,0 +1,19 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/cert-manager.io/certificate_v1.json
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: pg19vc
+spec:
+  secretName: pg19vc-tls
+  duration: 168h
+  renewBefore: 24h
+  issuerRef:
+    name: cluster-ca
+    kind: ClusterIssuer
+    group: cert-manager.io
+  commonName: pg19vc-r.database.svc.cluster.local
+  dnsNames:
+    - pg19vc-r.database.svc.cluster.local
+    - pg19vc-ro.database.svc.cluster.local
+    - pg19vc-rw.database.svc.cluster.local

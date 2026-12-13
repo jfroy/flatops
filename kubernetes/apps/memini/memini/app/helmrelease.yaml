@@ -18,7 +18,7 @@ spec:
         containers:
           main:
             env:
-              MEMINI_POSTGRES_DSN: "postgresql://memini@pg18vc-rw.database.svc.cluster.local:5432/memini?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              MEMINI_POSTGRES_DSN: "postgresql://memini@pg19vc-rw.database.svc.cluster.local:5432/memini?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               TZ: America/Los_Angeles
               MEMINI_BACKEND: postgres
               MEMINI_EMBED_BASE_URL: http://litellm.litellm.svc.cluster.local:4000/v1
