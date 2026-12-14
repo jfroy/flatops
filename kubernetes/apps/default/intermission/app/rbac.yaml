@@ -13,13 +13,28 @@ rules:
   - apiGroups: ["gate.kantai.xyz"]
     resources: ["playbackgates/finalizers"]
     verbs: ["update"]
+  # Suspend/resume the gated releases and restart their workloads.
+  - apiGroups: ["helm.toolkit.fluxcd.io"]
+    resources: ["helmreleases"]
+    resourceNames: ["silo", "plex"]
+    verbs: ["get", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["silo", "plex"]
+    verbs: ["get", "patch"]
+  # Read the Tracearr token and the gated workloads' Secrets and ConfigMaps
+  # (config-change restarts).
+  - apiGroups: [""]
+    resources: ["secrets", "configmaps"]
+    verbs: ["get"]
+  # Backstop params: intermission-<gate name>.
   - apiGroups: [""]
     resources: ["configmaps"]
-    verbs: ["get", "create", "patch", "delete"]
+    verbs: ["create"]
   - apiGroups: [""]
-    resources: ["secrets"]
-    resourceNames: ["intermission-tracearr"]
-    verbs: ["get"]
+    resources: ["configmaps"]
+    resourceNames: ["intermission-silo", "intermission-plex"]
+    verbs: ["patch", "delete"]
   # Core events: leader election still records through the legacy API.
   - apiGroups: ["", "events.k8s.io"]
     resources: ["events"]

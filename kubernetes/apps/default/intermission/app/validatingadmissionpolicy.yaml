@@ -19,7 +19,7 @@ spec:
         object.spec.template == oldObject.spec.template ||
         !has(params.data) ||
         params.data[?'held'].orValue('') != 'true' ||
-        request.userInfo.username == 'system:serviceaccount:intermission:intermission'
+        request.userInfo.username == 'system:serviceaccount:default:intermission'
       message: playback in progress; rollout held by intermission
       reason: Forbidden
 ---
@@ -32,7 +32,7 @@ spec:
   validationActions: ["Deny"]
   paramRef:
     name: intermission-silo
-    namespace: intermission
+    namespace: default
     parameterNotFoundAction: Allow
   matchResources:
     namespaceSelector:
@@ -51,7 +51,7 @@ spec:
   validationActions: ["Deny"]
   paramRef:
     name: intermission-plex
-    namespace: intermission
+    namespace: default
     parameterNotFoundAction: Allow
   matchResources:
     namespaceSelector:

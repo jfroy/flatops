@@ -23,6 +23,7 @@ resources:
   - ./homebox/ks.yaml
   - ./houndarr/ks.yaml
   - ./immich/ks.yaml
+  - ./intermission/ks.yaml
   # - ./jellyfin/ks.yaml
   - ./karakeep/ks.yaml
   - ./komga/ks.yaml
@@ -67,7 +68,6 @@ resources:
   - ./zot/ks.yaml
 components:
   - ../../components/common
-  - ../../components/intermission
   - ../../components/litellm-key-push
   - ../../components/pg18vc-push
 transformers:

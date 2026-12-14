@@ -8,4 +8,5 @@ resources:
   - ./externalsecret.yaml
   - ./helmrelease.yaml
   - ./validatingadmissionpolicy.yaml
+  - ./playbackgates.yaml
   - ./vmrule.yaml
