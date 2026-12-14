@@ -9,7 +9,7 @@ spec:
   workload: { name: silo, namespace: default }
   tracearr:
     url: http://tracearr.default.svc:3000
-    serverId: SILO_TRACEARR_SERVER_ID
+    serverId: 7803ed98-5023-40cb-ab7a-65a7124eca3b
     tokenSecretRef: { name: intermission-tracearr, key: TRACEARR_TOKEN }
 ---
 # yaml-language-server: $schema=https://crd.kantai.xyz/gate.kantai.xyz/playbackgate_v1alpha1.json
@@ -22,5 +22,5 @@ spec:
   workload: { name: plex, namespace: default }
   tracearr:
     url: http://tracearr.default.svc:3000
-    serverId: PLEX_TRACEARR_SERVER_ID
+    serverId: 34fd2eeb-ef56-4000-a0d2-ea488e0a6656
     tokenSecretRef: { name: intermission-tracearr, key: TRACEARR_TOKEN }
