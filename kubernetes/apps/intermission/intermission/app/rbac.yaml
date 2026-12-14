@@ -20,7 +20,8 @@ rules:
     resources: ["secrets"]
     resourceNames: ["intermission-tracearr"]
     verbs: ["get"]
-  - apiGroups: ["events.k8s.io"]
+  # Core events: leader election still records through the legacy API.
+  - apiGroups: ["", "events.k8s.io"]
     resources: ["events"]
     verbs: ["create", "patch"]
   - apiGroups: ["coordination.k8s.io"]

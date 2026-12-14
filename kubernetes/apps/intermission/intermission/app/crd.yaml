@@ -4,6 +4,8 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.21.0
+    # Never prune: deleting the CRD deletes every PlaybackGate.
+    kustomize.toolkit.fluxcd.io/prune: disabled
   name: playbackgates.gate.kantai.xyz
 spec:
   group: gate.kantai.xyz
