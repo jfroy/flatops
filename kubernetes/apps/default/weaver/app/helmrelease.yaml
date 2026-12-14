@@ -33,6 +33,8 @@ spec:
               WEAVER_DISABLE_SELF_UPGRADE: "true"
               WEAVER_HTTP_ALLOWED_HOSTS: "weaver.kantai.xyz,weaver,weaver.default,weaver.default.svc,weaver.default.svc.cluster.local"
               WEAVER_INTERMEDIATE_DIR: /media2/weaver/intermediate
+              # Unauthenticated for in-cluster scraping; the route answers /metrics itself.
+              WEAVER_METRICS_AUTH_REQUIRED: "false"
               WEAVER_SECURE_COOKIES: "true"
             probes:
               liveness:
@@ -194,6 +196,16 @@ spec:
           - name: envoy-internal
             namespace: network
         rules:
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /metrics
+            filters:
+              - type: ExtensionRef
+                extensionRef:
+                  group: gateway.envoyproxy.io
+                  kind: HTTPRouteFilter
+                  name: weaver-metrics-deny
           - backendRefs:
               - port: *port
                 name: weaver
@@ -203,3 +215,11 @@ spec:
         ports:
           http:
             port: *port
+    serviceMonitor:
+      weaver:
+        service:
+          identifier: weaver
+        endpoints:
+          - port: http
+            scheme: http
+            path: /metrics

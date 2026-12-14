@@ -1,0 +1,9 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/gateway.envoyproxy.io/httproutefilter_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: HTTPRouteFilter
+metadata:
+  name: weaver-metrics-deny
+spec:
+  directResponse:
+    statusCode: 404
