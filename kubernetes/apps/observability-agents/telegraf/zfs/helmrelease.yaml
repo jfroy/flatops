@@ -29,7 +29,7 @@ spec:
           telegraf:
             image:
               repository: ghcr.io/jfroy/telegraf-zfs
-              tag: 1.40.4@sha256:a4d2a0fb9b9bb92ef160ca64e022f8035900ddcaef2ca65600f8ac8bbf3f7705
+              tag: 1.41.0@sha256:4e4b288bf935c61c4cad7a4153bcf2567e3c9c435459b0af0faa48490ff2447a
             env:
               NODE_NAME:
                 valueFrom:
