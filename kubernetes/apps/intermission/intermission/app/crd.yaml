@@ -1,0 +1,396 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.21.0
+  name: playbackgates.gate.kantai.xyz
+spec:
+  group: gate.kantai.xyz
+  names:
+    kind: PlaybackGate
+    listKind: PlaybackGateList
+    plural: playbackgates
+    shortNames:
+    - pbg
+    singular: playbackgate
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.signal
+      name: Signal
+      type: string
+    - jsonPath: .status.phase
+      name: Phase
+      type: string
+    - jsonPath: .status.pending
+      name: Pending
+      type: string
+    - jsonPath: .status.reason
+      name: Reason
+      priority: 1
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: PlaybackGate holds a HelmRelease while Tracearr shows playback
+          on its media server.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: PlaybackGateSpec defines one gated app.
+            properties:
+              bypassUntil:
+                description: |-
+                  BypassUntil opens the gate until this time. The annotation
+                  gate.kantai.xyz/bypass-until (RFC 3339) does the same.
+                format: date-time
+                type: string
+              configRestart:
+                description: |-
+                  ConfigRestartSpec controls the gate-owned restarts on Secret and ConfigMap changes.
+
+                  The gate hashes every Secret and ConfigMap the workload's pod template references
+                  (volumes, projected volumes, envFrom, env valueFrom), plus the extra names below,
+                  and restarts the pod only while playback is idle.
+                properties:
+                  enabled:
+                    default: true
+                    type: boolean
+                  excludeConfigMaps:
+                    items:
+                      type: string
+                    type: array
+                  excludeSecrets:
+                    items:
+                      type: string
+                    type: array
+                  extraConfigMaps:
+                    items:
+                      type: string
+                    type: array
+                  extraSecrets:
+                    items:
+                      type: string
+                    type: array
+                type: object
+              helmRelease:
+                description: HelmRelease to suspend while playback is active.
+                properties:
+                  name:
+                    minLength: 1
+                    type: string
+                  namespace:
+                    minLength: 1
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+              policy:
+                description: PolicySpec holds the gate's knobs.
+                properties:
+                  countPaused:
+                    default: true
+                    description: CountPaused makes a paused stream count as playing.
+                    type: boolean
+                  forceWindow:
+                    description: ForceWindow is the daily window in which a hold past
+                      maxHold is released.
+                    properties:
+                      end:
+                        default: "06:00"
+                        pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+                        type: string
+                      start:
+                        default: "03:00"
+                        pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+                        type: string
+                      timeZone:
+                        default: America/Los_Angeles
+                        type: string
+                    required:
+                    - end
+                    - start
+                    - timeZone
+                    type: object
+                  maxHold:
+                    default: 24h
+                    description: |-
+                      MaxHold is the longest a change may wait, from the first pending change.
+                      Past it, the gate releases in the next force window, even during playback.
+                    type: string
+                  openWhenWorkloadUnready:
+                    default: 2m
+                    description: |-
+                      OpenWhenWorkloadUnready releases the hold once the workload has not been
+                      available for this long: nobody can be watching a pod that is down.
+                    type: string
+                  pausedStaleAfter:
+                    default: 30m
+                    description: PausedStaleAfter is how long a stream may stay paused
+                      and still count.
+                    type: string
+                  pollInterval:
+                    default: 30s
+                    description: PollInterval is how often the gate polls Tracearr.
+                    type: string
+                  quietPeriod:
+                    default: 10m
+                    description: QuietPeriod is how long the signal must stay Idle
+                      before the gate releases.
+                    type: string
+                  rolloutTimeout:
+                    default: 30m
+                    description: RolloutTimeout is how long the gate waits for a released
+                      rollout before it may hold again.
+                    type: string
+                  unknownSignal:
+                    default: hold
+                    description: UnknownSignal says whether an Unknown signal holds
+                      (fail closed) or releases (fail open).
+                    enum:
+                    - hold
+                    - release
+                    type: string
+                type: object
+              tracearr:
+                description: TracearrSpec says how to reach Tracearr and which media
+                  server to watch.
+                properties:
+                  serverId:
+                    description: |-
+                      ServerID is the Tracearr server id (a UUID) of the media server to watch,
+                      as GET /api/v2/public/servers lists it.
+                    pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$
+                    type: string
+                  timeout:
+                    default: 10s
+                    description: Timeout for each call to Tracearr. A slower answer
+                      reads as Unknown.
+                    type: string
+                  tokenSecretRef:
+                    description: TokenSecretRef holds a Tracearr public API token
+                      (trr_pub_...).
+                    properties:
+                      key:
+                        minLength: 1
+                        type: string
+                      name:
+                        minLength: 1
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  url:
+                    description: URL of Tracearr, e.g. the in-cluster Service http://tracearr.default.svc:3000.
+                    pattern: ^https?://
+                    type: string
+                required:
+                - serverId
+                - tokenSecretRef
+                - url
+                type: object
+              workload:
+                description: Workload is the app's Deployment.
+                properties:
+                  name:
+                    minLength: 1
+                    type: string
+                  namespace:
+                    minLength: 1
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - helmRelease
+            - tracearr
+            - workload
+            type: object
+          status:
+            description: PlaybackGateStatus is the gate's observed state.
+            properties:
+              baseline:
+                description: HoldBaseline is the HelmRelease as the gate found it
+                  when it took the hold.
+                properties:
+                  inSync:
+                    description: InSync is whether helm-controller had reconciled
+                      the HelmRelease's generation.
+                    type: boolean
+                  specHash:
+                    description: SpecHash is a hash of the HelmRelease spec without
+                      spec.suspend.
+                    type: string
+                required:
+                - inSync
+                - specHash
+                type: object
+              conditions:
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              held:
+                description: Held mirrors the held key of the gate's ConfigMap.
+                type: boolean
+              heldSince:
+                format: date-time
+                type: string
+              idleSince:
+                format: date-time
+                type: string
+              observedGeneration:
+                format: int64
+                type: integer
+              pausedStreams:
+                items:
+                  description: PausedStream records when the gate first saw a stream
+                    paused.
+                  properties:
+                    id:
+                      type: string
+                    since:
+                      format: date-time
+                      type: string
+                  required:
+                  - id
+                  - since
+                  type: object
+                type: array
+              pending:
+                items:
+                  type: string
+                type: array
+              pendingSince:
+                format: date-time
+                type: string
+              phase:
+                description: Phase is what the gate is doing to the HelmRelease.
+                enum:
+                - Open
+                - Held
+                - Releasing
+                - ManualSuspend
+                type: string
+              reason:
+                type: string
+              releaseStartedAt:
+                format: date-time
+                type: string
+              releaseTemplateHash:
+                description: |-
+                  ReleaseTemplateHash is a hash of the Deployment's pod template when the
+                  release started; a different template afterwards means the pod was replaced.
+                type: string
+              signal:
+                description: Signal is what Tracearr says about playback on one media
+                  server.
+                enum:
+                - Active
+                - Idle
+                - Unknown
+                type: string
+              tracearr:
+                description: TracearrStatus is the last poll's result.
+                properties:
+                  countingStreams:
+                    description: CountingStreams is the number of streams that count
+                      as playing under the policy.
+                    type: integer
+                  error:
+                    type: string
+                  healthy:
+                    type: boolean
+                  lastPoll:
+                    format: date-time
+                    type: string
+                  serverStatus:
+                    description: 'ServerStatus is Tracearr''s view of the media server:
+                      up, down or unknown.'
+                    type: string
+                  streams:
+                    type: integer
+                type: object
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -1,0 +1,40 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: intermission
+rules:
+  - apiGroups: ["gate.kantai.xyz"]
+    resources: ["playbackgates"]
+    verbs: ["get", "list", "watch", "update", "patch"]
+  - apiGroups: ["gate.kantai.xyz"]
+    resources: ["playbackgates/status"]
+    verbs: ["get", "update", "patch"]
+  - apiGroups: ["gate.kantai.xyz"]
+    resources: ["playbackgates/finalizers"]
+    verbs: ["update"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "create", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["intermission-tracearr"]
+    verbs: ["get"]
+  - apiGroups: ["events.k8s.io"]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get", "create", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: intermission
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: intermission
+subjects:
+  - kind: ServiceAccount
+    name: intermission

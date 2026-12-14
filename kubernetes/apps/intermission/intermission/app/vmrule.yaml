@@ -1,0 +1,49 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/operator.victoriametrics.com/vmrule_v1beta1.json
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: intermission
+spec:
+  groups:
+    - name: intermission
+      rules:
+        - alert: HelmReleaseSuspendedTooLong
+          expr: flux_resource_info{kind="HelmRelease", suspended="True"} == 1
+          for: 25h
+          labels:
+            severity: warning
+          annotations:
+            summary: "HelmRelease {{ $labels.exported_namespace }}/{{ $labels.name }} suspended for over 25h"
+            description: >-
+              Longer than intermission's 24h max hold. A dead gate or a forgotten
+              flux suspend leaves it there; resume with flux resume helmrelease.
+
+        - alert: IntermissionAbsent
+          expr: absent_over_time(intermission_last_poll_timestamp_seconds[15m])
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: intermission is not reporting
+            description: No intermission poll metric for 15 minutes; the controller is down or not scraped.
+
+        - alert: PlaybackGateStalled
+          expr: time() - intermission_last_poll_timestamp_seconds > 300
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "PlaybackGate {{ $labels.name }} has not polled for 5 minutes"
+            description: The controller is running but not reconciling this gate.
+
+        - alert: PlaybackGateSignalUnknown
+          expr: intermission_signal{signal="Unknown"} == 1
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: "PlaybackGate {{ $labels.name }} cannot read playback from Tracearr"
+            description: >-
+              The gate holds {{ $labels.name }} while the signal is Unknown. Check Tracearr,
+              its token, and its link to the media server.

@@ -11,5 +11,6 @@ resources:
   - ./operator/ks.yaml
 components:
   - ../../components/common
+  - ../../components/intermission-chart
 transformers:
   - ./transformers

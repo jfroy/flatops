@@ -1,0 +1,72 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: intermission
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      intermission:
+        containers:
+          intermission:
+            image:
+              repository: ghcr.io/jfroy/intermission
+              tag: 0.1.0@sha256:e41f8bfe4a0fdf0898ada5fc7b166b07dbf6eed85414e91494331c2d53255b0c
+            args:
+              - --metrics-bind-address=:8080
+              - --health-probe-bind-address=:8081
+            env:
+              POD_NAMESPACE:
+                valueFrom:
+                  fieldRef:
+                    fieldPath: metadata.namespace
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: &probePort 8081
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: *probePort
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+              readOnlyRootFilesystem: true
+        pod:
+          automountServiceAccountToken: true
+        # The backstop policy exempts this exact ServiceAccount; renaming it breaks gate restarts.
+        serviceAccount:
+          name: intermission
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: { type: RuntimeDefault }
+    service:
+      intermission:
+        controller: intermission
+        ports:
+          metrics:
+            port: 8080
+    serviceMonitor:
+      intermission:
+        service:
+          identifier: intermission
+        endpoints:
+          - port: metrics
+            scheme: http
+            path: /metrics
