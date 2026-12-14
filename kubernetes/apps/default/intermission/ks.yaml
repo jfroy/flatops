@@ -9,8 +9,8 @@ spec:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: intermission
-      namespace: intermission
-  path: ./kubernetes/apps/intermission/intermission/app
+      namespace: default
+  path: ./kubernetes/apps/default/intermission/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
