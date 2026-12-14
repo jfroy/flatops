@@ -17,7 +17,7 @@ spec:
           intermission:
             image:
               repository: ghcr.io/jfroy/intermission
-              tag: 0.1.0@sha256:e41f8bfe4a0fdf0898ada5fc7b166b07dbf6eed85414e91494331c2d53255b0c
+              tag: 0.1.1@sha256:106c6e09e1aa6cd7fe8ec626290cec487d94d0447c2f173595ea30194bda109b
             args:
               - --metrics-bind-address=:8080
               - --health-probe-bind-address=:8081
