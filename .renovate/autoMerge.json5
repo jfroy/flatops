@@ -103,6 +103,20 @@
       ],
       automerge: false,
     },
+    // - Don't automerge holyarrs minor releases; they are basically major releases
+    {
+      matchDatasources: [
+        "docker"
+      ],
+      matchPackageNames: [
+        "docker.io/holyarrs/holyarrs"
+      ],
+      matchUpdateTypes: [
+        "major",
+        "minor"
+      ],
+      automerge: false,
+    },
     // - Don't automerge Samba; updates are disruptive
     {
       matchDatasources: [
