@@ -30,8 +30,8 @@ spec:
             args: ["--config", "/etc/vector/vector.yaml"]
             env:
               # Vector sizes its worker pool to the node's CPUs (~270 MiB idle on 32 cores);
-              # 2 threads idle at ~55 MiB and handle 10k lines/s.
-              VECTOR_THREADS: "2"
+              # 1 thread idles at ~49 MiB and handles ~200k lines/s.
+              VECTOR_THREADS: "1"
             probes:
               liveness: &probe
                 enabled: true
