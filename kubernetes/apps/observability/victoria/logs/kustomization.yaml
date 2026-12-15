@@ -5,4 +5,5 @@ kind: Kustomization
 resources:
   - ./grafanadashboard.yaml
   - ./httproute.yaml
+  - ./service-talos.yaml
   - ./vlsingle.yaml

@@ -14,3 +14,9 @@ spec:
     storageClassName: ceph-block
   useDefaultResources: false
   useStrictSecurity: true
+  # Talos machine.logging and KmsgLogConfig send JSON lines over raw TCP.
+  # VictoriaLogs has no raw-TCP JSON listener, but its syslog parser stores a
+  # non-syslog line whole in _msg; unpack at query time with `| unpack_json`.
+  syslogSpec:
+    tcpListeners:
+      - listenPort: 5140
