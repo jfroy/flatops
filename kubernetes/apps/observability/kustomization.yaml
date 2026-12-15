@@ -23,6 +23,7 @@ resources:
   - ./speedtest-exporter/ks.yaml
   - ./trove/ks.yaml
   - ./unpoller/ks.yaml
+  - ./vector/ks.yaml
   - ./victoria/ks.yaml
 components:
   - ../../components/common
