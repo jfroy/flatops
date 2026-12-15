@@ -1,0 +1,42 @@
+# Relay Talos service logs (machine.logging, json_lines over raw TCP) to
+# VictoriaLogs, which has no raw-TCP JSON-lines listener of its own.
+# Talos side: talos/all/80-logging.yaml.tpl.
+data_dir: /var/lib/vector
+
+sources:
+  talos:
+    type: socket
+    mode: tcp
+    address: 0.0.0.0:5140
+    decoding:
+      codec: json
+  internal:
+    type: internal_metrics
+
+transforms:
+  talos_clean:
+    type: remap
+    inputs: [talos]
+    # Drop Vector's own envelope fields; Talos supplies node, service and time.
+    source: |
+      del(.source_type)
+      del(.host)
+      del(.port)
+      del(.timestamp)
+
+sinks:
+  victorialogs:
+    type: http
+    inputs: [talos_clean]
+    uri: http://vlsingle-kantai.observability.svc.cluster.local:9428/insert/jsonline?_stream_fields=node,talos-service&_msg_field=msg&_time_field=talos-time
+    encoding:
+      codec: json
+    framing:
+      method: newline_delimited
+    compression: gzip
+    healthcheck:
+      enabled: false
+  metrics:
+    type: prometheus_exporter
+    inputs: [internal]
+    address: 0.0.0.0:9598
