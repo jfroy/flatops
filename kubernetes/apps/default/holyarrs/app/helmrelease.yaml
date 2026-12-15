@@ -19,7 +19,7 @@ spec:
           holyarrs:
             image:
               repository: docker.io/holyarrs/holyarrs
-              tag: 1.4.0@sha256:0cf46541d03eaac74b71efae46da74221ceb7e849ce58ff50d6a946dfb70727e
+              tag: 1.4.1@sha256:1c88350d473885bf7a5f48a1e8bfa547baafd364ec6dea13ed6189791088a53b
             env:
               HOLYARRS_ALLOWED_HOSTS: "holyarrs.kantai.xyz,holyarrs,holyarrs.default,holyarrs.default.svc,holyarrs.default.svc.cluster.local"
               HOLYARRS_MASTER_KEY_FILE: /run/secrets/holyarrs.key
