@@ -14,6 +14,16 @@ content: |-
   [plugins."io.containerd.cri.v1.runtime"]
     enable_cdi = true
 ---
+# Split layers into ranged chunks on parallel connections; max_concurrent_downloads is node-wide.
+# https://github.com/containerd/containerd/pull/10177
+apiVersion: v1alpha1
+kind: CRICustomizationConfig
+name: 30-parallel-fetch
+content: |-
+  [plugins.'io.containerd.cri.v1.images']
+    concurrent_layer_fetch_buffer = 16777216
+    max_concurrent_downloads = 6
+---
 # https://spegel.dev/docs/getting-started/#talos
 apiVersion: v1alpha1
 kind: CRICustomizationConfig
