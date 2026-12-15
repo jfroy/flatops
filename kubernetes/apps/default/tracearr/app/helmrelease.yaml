@@ -43,7 +43,7 @@ spec:
           tracearr:
             image:
               repository: ghcr.io/connorgallopo/tracearr
-              tag: 3.3.1@sha256:caa85876e05973e5bd7e57d55c47166744ae1cae1bd43f3932a8df5855621436
+              tag: 3.3.2@sha256:24867d9309da7660e04c9beabbc19f740b3a85ca1b79cb6171b71b0b493cd976
             env:
               CORS_ORIGIN: "https://tracearr.kantai.xyz"
               DATABASE_URL: "postgres://tracearr@pg18vc-rw.database.svc.cluster.local:5432/tracearr?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
