@@ -38,7 +38,7 @@ spec:
   renovateConfig:
     inline: |
       module.exports = {
-        allowedCommands: ['^helm-docs( .*)?$', '^helm-schema( .*)?$'],
+        allowedCommands: ['^helm-docs( .*)?$', '^helm-schema( .*)?$', '^make manifests$'],
         allowedUnsafeExecutions: ['mise'],
         platformCommit: 'enabled',
         internalHostAccess: 'block',
