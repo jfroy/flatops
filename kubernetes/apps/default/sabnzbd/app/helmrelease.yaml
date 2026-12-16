@@ -19,7 +19,7 @@ spec:
           sabnzbd:
             image:
               repository: ghcr.io/home-operations/sabnzbd
-              tag: 5.2.0@sha256:94da7f63d4b60f7a7641494dc6f0d7a90468f4235dbc061e2dd4d1097c3a2619
+              tag: 5.2.0@sha256:a106407913a5dd3a9660ff11ea5b3c621db1ad9f5b2508ffe8a780c49d61c0bf
             env:
               SABNZBD__HOST_WHITELIST_ENTRIES: >-
                 sabnzbd,
