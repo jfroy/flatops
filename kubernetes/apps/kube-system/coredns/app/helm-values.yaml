@@ -3,6 +3,14 @@ fullnameOverride: coredns
 image:
   repository: mirror.gcr.io/coredns/coredns
 replicaCount: 2
+priorityClassName: system-cluster-critical
+tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+    effect: NoSchedule
+  - key: node.kantai.xyz/low-memory
+    operator: Exists
+    effect: NoSchedule
 k8sAppLabelOverride: kube-dns
 serviceAccount:
   create: true
@@ -72,6 +80,14 @@ servers:
         configBlock: |-
           class error
 affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          topologyKey: kubernetes.io/hostname
+          labelSelector:
+            matchLabels:
+              k8s-app: kube-dns
   nodeAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
       nodeSelectorTerms:
