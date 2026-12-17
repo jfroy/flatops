@@ -190,6 +190,9 @@ spec:
               - path: /tmp
     route:
       weaver:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            path: /readyz
         hostnames:
           - "${APP_SUBDOMAIN:-${APP}}.kantai.xyz"
         parentRefs:
