@@ -12,6 +12,9 @@ spec:
   values:
     kind: Deployment
     replicas: 2
+    resources:
+      requests:
+        cpu: 100m
     leaderElection:
       enabled: true
     cmdOptions:
