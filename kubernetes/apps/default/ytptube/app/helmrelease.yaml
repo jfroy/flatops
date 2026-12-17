@@ -19,7 +19,7 @@ spec:
           ytptube:
             image:
               repository: ghcr.io/arabcoders/ytptube
-              tag: v2.8.5@sha256:7dc43e637ba1bc514a6b38646e1bfe681e9d631beef0a0ac991032acbd5c9ff6
+              tag: v2.8.6@sha256:5ac3c572b5c84511cee15a9b7a0d6dddcfc375e09196be5b4b679839d0a8dd85
             env:
               TZ: America/Los_Angeles
               XDG_CACHE_HOME: /tmp
