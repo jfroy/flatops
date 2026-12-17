@@ -1414,7 +1414,7 @@
       },
       "id": 40,
       "panels": [],
-      "title": "Scans",
+      "title": "Scrubs and resilvers",
       "type": "row"
     },
     {
@@ -1422,255 +1422,350 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Start"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "dateTimeAsLocal"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "End"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "dateTimeAsLocal"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Scanned"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "bytes"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Reconstructed"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "bytes"
-              }
-            ]
-          }
-        ]
-      },
+      "description": "Progress follows zpool status. Time left uses the last 10 minutes of issued I/O. It is omitted during pauses, after a restart, below 10 MiB/s or before repairs begin on a resilver. Repaired includes bytes rebuilt during a resilver. Errors are scan errors, separate from device counters.",
       "gridPos": {
         "h": 6,
         "w": 24,
         "x": 0,
         "y": 56
       },
-      "id": 4,
-      "interval": "$interval",
-      "options": {
-        "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "fields": "",
-          "reducer": [
-            "sum"
-          ],
-          "show": false
-        },
-        "showHeader": true
-      },
-      "pluginVersion": "11.3.0",
+      "id": 6,
+      "title": "Active scans",
+      "type": "table",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_end_ts{state=~\"finished|canceled\", instance=~\"$instance\"} * 1000",
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_start_ts{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} * 1000)",
           "format": "table",
-          "fullMetaSearch": false,
-          "includeNullMetadata": true,
           "instant": true,
-          "legendFormat": "__auto",
           "range": false,
-          "refId": "A",
-          "useBackend": false
+          "refId": "A"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_start_ts{state=~\"finished|canceled\", instance=~\"$instance\"} * 1000",
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (100 * zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} / ((zpool_scan_stats_to_examine{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} - zpool_scan_stats_skipped{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}) > 0))",
           "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
           "instant": true,
-          "legendFormat": "__auto",
           "range": false,
-          "refId": "B",
-          "useBackend": false
+          "refId": "B"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_examined{state=~\"finished|canceled\", instance=~\"$instance\"}",
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (clamp_min((zpool_scan_stats_to_examine{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} - zpool_scan_stats_skipped{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}) - zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}, 0))",
           "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
           "instant": true,
-          "legendFormat": "__auto",
           "range": false,
-          "refId": "C",
-          "useBackend": false
+          "refId": "C"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_errors{state=~\"finished|canceled\", instance=~\"$instance\"}",
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) ((clamp_min((zpool_scan_stats_to_examine{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} - zpool_scan_stats_skipped{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}) - zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}, 0) > 0) / (rate(zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}[10m]) >= 10485760) and (zpool_scan_stats_paused_ts{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} == 0) and ((zpool_scan_stats_processed{instance=~\"$instance\",name=~\"$pool\",function=~\"resilver\",state=~\"scanning\"} > 0) or (zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub\",state=~\"scanning\"} > 0)) unless (changes(zpool_scan_stats_start_ts{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}[10m]) > 0))",
           "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
           "instant": true,
-          "legendFormat": "__auto",
           "range": false,
-          "refId": "D",
-          "useBackend": false
+          "refId": "D"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_processed{state=~\"finished|canceled\", instance=~\"$instance\"}",
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_processed{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"})",
           "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
           "instant": true,
-          "legendFormat": "__auto",
           "range": false,
-          "refId": "E",
-          "useBackend": false
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_errors{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) ((zpool_scan_stats_paused_ts{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} > 0) * 1000)",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "G"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "H"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_skipped{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "I"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (timestamp(zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}) * 1000)",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "J"
         }
       ],
-      "title": "Pools Scans Finished",
-      "transformations": [
-        {
-          "id": "groupBy",
-          "options": {
-            "fields": {
-              "Value #A": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #B": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #C": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #D": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #E": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "function": {
-                "aggregations": [],
-                "operation": "groupby"
-              },
-              "host": {
-                "aggregations": []
-              },
-              "name": {
-                "aggregations": [],
-                "operation": "groupby"
-              },
-              "state": {
-                "aggregations": [],
-                "operation": "groupby"
-              }
-            }
-          }
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—"
         },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Started"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Progress"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Remaining"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time left (10m)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dtdurations"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Repaired"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Errors"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Paused since"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Issued"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Skipped"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sampled"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "transformations": [
         {
           "id": "merge",
           "options": {}
@@ -1678,440 +1773,499 @@
         {
           "id": "organize",
           "options": {
-            "excludeByName": {},
+            "excludeByName": {
+              "Time": true,
+              "__name__": true
+            },
             "indexByName": {
-              "Value #A (last)": 4,
-              "Value #B (last)": 3,
-              "Value #C (last)": 5,
-              "Value #D (last)": 6,
-              "Value #E (last)": 7,
-              "function": 1,
-              "name": 0,
-              "state": 2
+              "instance": 0,
+              "name": 1,
+              "function": 2,
+              "state": 3,
+              "Value #A": 4,
+              "Value #B": 5,
+              "Value #C": 6,
+              "Value #D": 7,
+              "Value #E": 8,
+              "Value #F": 9,
+              "Value #G": 10,
+              "Value #H": 11,
+              "Value #I": 12,
+              "Value #J": 13
             },
             "renameByName": {
-              "Value #A (last)": "End",
-              "Value #B (last)": "Start",
-              "Value #C (last)": "Scanned",
-              "Value #D (last)": "Errors",
-              "Value #E (last)": "Reconstructed",
-              "function": "Function",
+              "instance": "Host",
               "name": "Pool",
-              "state": "State"
+              "function": "Operation",
+              "state": "State",
+              "Value #A": "Started",
+              "Value #B": "Progress",
+              "Value #C": "Remaining",
+              "Value #D": "Time left (10m)",
+              "Value #E": "Repaired",
+              "Value #F": "Errors",
+              "Value #G": "Paused since",
+              "Value #H": "Issued",
+              "Value #I": "Skipped",
+              "Value #J": "Sampled"
             }
           }
         }
-      ],
-      "type": "table"
+      ]
     },
     {
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false,
-            "minWidth": 50
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bytes"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Start"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "dateTimeAsLocal"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Rate"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "binBps"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "EST"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "s"
-              }
-            ]
-          }
-        ]
-      },
+      "description": "Issued counts work sent to disk against the total after skipped bytes. Examined tracks block discovery, which can run ahead of disk I/O or pause while queued work drains.",
       "gridPos": {
-        "h": 5,
-        "w": 24,
+        "h": 9,
+        "w": 12,
         "x": 0,
         "y": 62
       },
-      "id": 6,
-      "interval": "$interval",
-      "options": {
-        "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "fields": "",
-          "reducer": [
-            "sum"
-          ],
-          "show": false
-        },
-        "showHeader": true,
-        "sortBy": []
-      },
-      "pluginVersion": "11.3.0",
+      "id": 560,
+      "title": "Scan progress",
+      "type": "timeseries",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_start_ts{instance=~\"$instance\", state!~\"finished|canceled\"} * 1000",
-          "format": "table",
-          "fullMetaSearch": false,
-          "includeNullMetadata": true,
-          "instant": true,
-          "legendFormat": "__auto",
-          "range": false,
+          "editorMode": "code",
+          "expr": "100 * zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} / ((zpool_scan_stats_to_examine{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} - zpool_scan_stats_skipped{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}) > 0)",
+          "format": "time_series",
+          "instant": false,
+          "range": true,
           "refId": "A",
-          "useBackend": false
+          "legendFormat": "{{instance}} / {{name}} · {{function}} · Issued"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_remaining_t{state!~\"finished|canceled\", instance=~\"$instance\"}",
-          "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": true,
-          "legendFormat": "__auto",
-          "range": false,
+          "editorMode": "code",
+          "expr": "100 * zpool_scan_stats_examined{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} / (zpool_scan_stats_to_examine{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"} > 0)",
+          "format": "time_series",
+          "instant": false,
+          "range": true,
           "refId": "B",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_errors{instance=~\"$instance\", state!~\"finished|canceled\"}",
-          "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": true,
-          "legendFormat": "__auto",
-          "range": false,
-          "refId": "C",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_issued{instance=~\"$instance\", state!~\"finished|canceled\"}",
-          "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": true,
-          "legendFormat": "__auto",
-          "range": false,
-          "refId": "D",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_pass_issued{instance=~\"$instance\", state!~\"finished|canceled\"}",
-          "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": true,
-          "legendFormat": "__auto",
-          "range": false,
-          "refId": "E",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_processed{instance=~\"$instance\", state!~\"finished|canceled\"}",
-          "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": true,
-          "legendFormat": "__auto",
-          "range": false,
-          "refId": "F",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_to_process{instance=~\"$instance\", state!~\"finished|canceled\"}",
-          "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": true,
-          "legendFormat": "__auto",
-          "range": false,
-          "refId": "G",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "exemplar": false,
-          "expr": "zpool_scan_stats_rate{instance=~\"$instance\", state!~\"finished|canceled\"}",
-          "format": "table",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": true,
-          "legendFormat": "__auto",
-          "range": false,
-          "refId": "H",
-          "useBackend": false
+          "legendFormat": "{{instance}} / {{name}} · {{function}} · Examined"
         }
       ],
-      "title": "Pools Scans In Progress",
-      "transformations": [
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "max": 100,
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "description": "Issued is the rate of scan I/O. Repaired measures data reconstructed by a resilver or corrected by a scrub. A healthy scrub can issue I/O with zero repairs.",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 62
+      },
+      "id": 561,
+      "title": "Throughput · 10 min average",
+      "type": "timeseries",
+      "targets": [
         {
-          "id": "groupBy",
-          "options": {
-            "fields": {
-              "Value #A": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #B": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #C": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #D": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #E": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #F": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #G": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #H": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "Value #I": {
-                "aggregations": [
-                  "last"
-                ],
-                "operation": "aggregate"
-              },
-              "__name__": {
-                "aggregations": [
-                  "last"
-                ]
-              },
-              "db": {
-                "aggregations": []
-              },
-              "function": {
-                "aggregations": [],
-                "operation": "groupby"
-              },
-              "name": {
-                "aggregations": [],
-                "operation": "groupby"
-              },
-              "state": {
-                "aggregations": [],
-                "operation": "groupby"
-              },
-              "zpool_scan_stats_pct_done{function=\"resilver\", job=\"unRaid\", name=\"hddmain\", state=\"scanning\"}": {
-                "aggregations": [],
-                "operation": "groupby"
-              }
-            }
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "rate(zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}[10m])",
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "refId": "A",
+          "legendFormat": "{{instance}} / {{name}} · {{function}} · Issued"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "rate(zpool_scan_stats_processed{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"scanning\"}[10m])",
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "refId": "B",
+          "legendFormat": "{{instance}} / {{name}} · {{function}} · Repaired"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "binBps",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never",
+            "spanNulls": false
           }
         },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "description": "The last scan reported by each pool. A new scan replaces the previous report. Duration includes pauses.",
+      "gridPos": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 71
+      },
+      "id": 4,
+      "title": "Last finished or canceled scan",
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_start_ts{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"finished|canceled\"} * 1000)",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_end_ts{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"finished|canceled\"} * 1000)",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_end_ts{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"finished|canceled\"} - zpool_scan_stats_start_ts{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"finished|canceled\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_examined{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"finished|canceled\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_issued{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"finished|canceled\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_processed{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"finished|canceled\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance, name, function, state) (zpool_scan_stats_errors{instance=~\"$instance\",name=~\"$pool\",function=~\"scrub|resilver\",state=~\"finished|canceled\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "G"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Started"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ended"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Duration"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dtdurations"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Examined"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Issued"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Repaired"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Errors"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "transformations": [
         {
           "id": "merge",
           "options": {}
         },
         {
-          "id": "calculateField",
-          "options": {
-            "alias": "Pending",
-            "binary": {
-              "left": "Value #B (last)",
-              "operator": "-",
-              "reducer": "sum",
-              "right": "Value #D (last)"
-            },
-            "mode": "binary",
-            "reduce": {
-              "include": [
-                "Total"
-              ],
-              "reducer": "sum"
-            },
-            "replaceFields": false
-          }
-        },
-        {
           "id": "organize",
           "options": {
             "excludeByName": {
-              "Value #G (last)": false
+              "Time": true,
+              "__name__": true
             },
             "indexByName": {
-              "Pending": 9,
-              "Value #A (last)": 3,
-              "Value #B (last)": 4,
-              "Value #C (last)": 5,
-              "Value #D (last)": 6,
-              "Value #E (last)": 7,
-              "Value #F (last)": 8,
-              "Value #G (last)": 10,
-              "Value #H (last)": 11,
-              "function": 1,
-              "name": 0,
-              "state": 2
+              "instance": 0,
+              "name": 1,
+              "function": 2,
+              "state": 3,
+              "Value #A": 4,
+              "Value #B": 5,
+              "Value #C": 6,
+              "Value #D": 7,
+              "Value #E": 8,
+              "Value #F": 9,
+              "Value #G": 10
             },
             "renameByName": {
-              "Value #A (last)": "Start",
-              "Value #B (last)": "Total",
-              "Value #C (last)": "Errors",
-              "Value #D (last)": "Examined",
-              "Value #E (last)": "Examined Passed",
-              "Value #F (last)": "Proccessed",
-              "Value #G (last)": "To Proccess",
-              "Value #H (last)": "Rate",
-              "function": "Function",
+              "instance": "Host",
               "name": "Pool",
-              "state": "State"
-            }
-          }
-        },
-        {
-          "id": "calculateField",
-          "options": {
-            "alias": "EST",
-            "binary": {
-              "left": "Pending",
-              "operator": "/",
-              "reducer": "sum",
-              "right": "Rate"
-            },
-            "mode": "binary",
-            "reduce": {
-              "reducer": "sum"
+              "function": "Operation",
+              "state": "State",
+              "Value #A": "Started",
+              "Value #B": "Ended",
+              "Value #C": "Duration",
+              "Value #D": "Examined",
+              "Value #E": "Issued",
+              "Value #F": "Repaired",
+              "Value #G": "Errors"
             }
           }
         }
-      ],
-      "type": "table"
+      ]
     },
     {
       "collapsed": false,
@@ -2119,7 +2273,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 67
+        "y": 77
       },
       "id": 26,
       "panels": [],
@@ -2189,7 +2343,7 @@
         "h": 5,
         "w": 24,
         "x": 0,
-        "y": 68
+        "y": 78
       },
       "id": 12,
       "interval": "$interval",
@@ -2344,7 +2498,7 @@
         "h": 10,
         "w": 13,
         "x": 0,
-        "y": 73
+        "y": 83
       },
       "id": 16,
       "interval": "$interval",
@@ -2429,7 +2583,7 @@
         "h": 10,
         "w": 11,
         "x": 13,
-        "y": 73
+        "y": 83
       },
       "id": 399,
       "interval": "$interval",
@@ -2578,7 +2732,7 @@
         "h": 10,
         "w": 13,
         "x": 0,
-        "y": 83
+        "y": 93
       },
       "id": 323,
       "interval": "$interval",
@@ -2663,7 +2817,7 @@
         "h": 10,
         "w": 11,
         "x": 13,
-        "y": 83
+        "y": 93
       },
       "id": 325,
       "interval": "$interval",
@@ -2732,7 +2886,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 145
+        "y": 155
       },
       "id": 113,
       "panels": [],
@@ -2764,7 +2918,7 @@
         "h": 10,
         "w": 12,
         "x": 0,
-        "y": 146
+        "y": 156
       },
       "id": 361,
       "interval": "$interval",
@@ -2851,7 +3005,7 @@
         "h": 10,
         "w": 12,
         "x": 12,
-        "y": 146
+        "y": 156
       },
       "id": 362,
       "interval": "$interval",
@@ -2938,7 +3092,7 @@
         "h": 10,
         "w": 12,
         "x": 0,
-        "y": 156
+        "y": 166
       },
       "id": 363,
       "interval": "$interval",
@@ -3025,7 +3179,7 @@
         "h": 10,
         "w": 12,
         "x": 12,
-        "y": 156
+        "y": 166
       },
       "id": 364,
       "interval": "$interval",
@@ -3112,7 +3266,7 @@
         "h": 10,
         "w": 12,
         "x": 0,
-        "y": 166
+        "y": 176
       },
       "id": 365,
       "interval": "$interval",
@@ -3199,7 +3353,7 @@
         "h": 10,
         "w": 12,
         "x": 12,
-        "y": 166
+        "y": 176
       },
       "id": 366,
       "interval": "$interval",
@@ -3286,7 +3440,7 @@
         "h": 10,
         "w": 12,
         "x": 0,
-        "y": 176
+        "y": 186
       },
       "id": 367,
       "interval": "$interval",
@@ -3373,7 +3527,7 @@
         "h": 10,
         "w": 12,
         "x": 12,
-        "y": 176
+        "y": 186
       },
       "id": 368,
       "interval": "$interval",
