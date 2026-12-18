@@ -17,6 +17,9 @@ spec:
           kind: PrometheusRule
   values:
     fullnameOverride: *app
+    common:
+      config:
+        collect_not_more_than_period: 5m
     image:
       repository: ghcr.io/home-operations/smartctl-exporter
       tag: 0.14.0@sha256:1ce54f6215b4e92ce600d292e6f88af100146521a8e54f449adf3c0f333a9571
