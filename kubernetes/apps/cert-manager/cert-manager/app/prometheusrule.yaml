@@ -40,6 +40,21 @@ spec:
           labels:
             severity: critical
 
+        - alert: CertManagerCloudflareAuthenticationFailed
+          expr: |-
+            max(certmanager_certificate_challenge_status{
+              type="DNS-01",
+              reason=~"(?is).*cloudflare.*(error: (9109|10502):|invalid (access token|credentials)|authentication (error|failed)|too many authentication failures).*"
+            }) == 1
+          for: 5m
+          annotations:
+            summary: Cloudflare authentication is blocking cert-manager DNS-01 validation
+            description: >-
+              Check the cloudflare-dns credential in OpenBao and the cloudflare-api-token
+              ExternalSecret in cert-manager. Cloudflare may throttle retries after repeated authentication failures.
+          labels:
+            severity: critical
+
         - alert: CertManagerHittingRateLimits
           expr: |-
             sum by (host) (rate(certmanager_http_acme_client_request_count{status="429"}[5m])) > 0
