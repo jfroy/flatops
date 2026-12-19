@@ -46,7 +46,7 @@ spec:
       name: *app
       namespace: toolhive-system
   dependsOn:
-    - name: pg18vc-toolhive-registry
+    - name: pg19vc-toolhive-registry
       namespace: database
   path: ./kubernetes/apps/toolhive-system/toolhive/registry
   prune: true

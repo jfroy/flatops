@@ -1,0 +1,103 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tracearr-restore
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: restore
+          image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              printf '%s:5432:*:postgres:%s\n%s:5432:*:postgres:%s\n' \
+                "$SRC_HOST" "$SRC_PASSWORD" "$DST_HOST" "$DST_PASSWORD" > /tmp/pgpass
+              chmod 0600 /tmp/pgpass
+              src() { psql -XAtv ON_ERROR_STOP=1 -h "$SRC_HOST" -U postgres -d tracearr "$@"; }
+              dst() { psql -XAtv ON_ERROR_STOP=1 -h "$DST_HOST" -U postgres -d tracearr "$@"; }
+
+              until [ "$(dst -c "select count(*) from pg_extension where extname = 'timescaledb'")" = 1 ]; do
+                echo "waiting for the tracearr Database on $DST_HOST"; sleep 10
+              done
+              marker="restored from $SRC_HOST"
+              if [ "$(dst -c "select shobj_description(oid, 'pg_database') from pg_database where datname = 'tracearr'")" = "$marker" ]; then
+                echo "tracearr already restored on $DST_HOST"; exit 0
+              fi
+              if [ "$(dst -c "select count(*) from _timescaledb_catalog.hypertable")" != 0 ]; then
+                echo "partial restore on $DST_HOST: drop and recreate the tracearr database, then delete this Job"; exit 1
+              fi
+              src_v=$(src -c "select extversion from pg_extension where extname = 'timescaledb'")
+              dst_v=$(dst -c "select extversion from pg_extension where extname = 'timescaledb'")
+              if [ "$src_v" != "$dst_v" ]; then
+                echo "timescaledb $src_v on $SRC_HOST but $dst_v on $DST_HOST: run ALTER EXTENSION timescaledb UPDATE on the source"; exit 1
+              fi
+
+              rm -rf /dump/tracearr
+              pg_dump -h "$SRC_HOST" -U postgres -d tracearr -Fd --jobs=4 -f /dump/tracearr
+              dst -c "select timescaledb_pre_restore()"
+              pg_restore -h "$DST_HOST" -U postgres -d tracearr /dump/tracearr || echo "pg_restore exited $?"
+              dst -c "select timescaledb_post_restore()"
+              dst -c "analyze"
+
+              src_h=$(src -c "select count(*) from _timescaledb_catalog.hypertable")
+              dst_h=$(dst -c "select count(*) from _timescaledb_catalog.hypertable")
+              echo "hypertables: $src_h on $SRC_HOST, $dst_h on $DST_HOST"
+              [ "$src_h" = "$dst_h" ]
+              for t in $(src -c "select format('%I.%I', schemaname, relname) from pg_stat_user_tables where schemaname not like '\_timescaledb%' order by 1"); do
+                s=$(src -c "select count(*) from $t"); d=$(dst -c "select count(*) from $t")
+                echo "$t: $s / $d"; [ "$s" = "$d" ]
+              done
+              dst -c "comment on database tracearr is '$marker'"
+          env:
+            - name: PGPASSFILE
+              value: /tmp/pgpass
+            - name: PGSSLMODE
+              value: verify-full
+            - name: PGSSLROOTCERT
+              value: /etc/postgresql/ca/ca.crt
+            - name: SRC_HOST
+              value: pg18vc-rw.database.svc.cluster.local
+            - name: DST_HOST
+              value: pg19vc-rw.database.svc.cluster.local
+            - name: SRC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg18vc-superuser-secret
+                  key: password
+            - name: DST_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg19vc-superuser-secret
+                  key: password
+          volumeMounts:
+            - name: ca
+              mountPath: /etc/postgresql/ca
+              readOnly: true
+            - name: dump
+              mountPath: /dump
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+            readOnlyRootFilesystem: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: cluster-ca-secret
+        - name: dump
+          emptyDir:
+            sizeLimit: 20Gi
+        - name: tmp
+          emptyDir: {}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 26
+        runAsGroup: 26
+        fsGroup: 26
+        seccompProfile: { type: RuntimeDefault }

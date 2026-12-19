@@ -46,7 +46,7 @@ spec:
               tag: 3.3.3@sha256:9c5e8eda9bf4e7578b5d46fc88a2d33394ec33aec29115d7aed5d18fc38f01cb
             env:
               CORS_ORIGIN: "https://tracearr.kantai.xyz"
-              DATABASE_URL: "postgres://tracearr@pg18vc-rw.database.svc.cluster.local:5432/tracearr?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              DATABASE_URL: "postgres://tracearr@pg19vc-rw.database.svc.cluster.local:5432/tracearr?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               HOST: "0.0.0.0"
               NODE_ENV: production
               OIDC_CLIENT_ID: acfad4d8-1217-4257-87b9-a4a3a5d05f87

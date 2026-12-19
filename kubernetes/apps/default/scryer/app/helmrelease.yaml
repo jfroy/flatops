@@ -28,7 +28,7 @@ spec:
                     key: SCRYER_ADMIN_PASSWORD
               SCRYER_ANIME_PATH: /media2/library/anime
               SCRYER_AUTH_ENABLED: "true"
-              SCRYER_DB_URL: "postgres://pg18vc-rw.database.svc.cluster.local:5432/scryer?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              SCRYER_DB_URL: "postgres://pg19vc-rw.database.svc.cluster.local:5432/scryer?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               # Startup refuses a Postgres URL with no password; pg_hba's cert method never asks for this one.
               SCRYER_DB_PASSWORD: unused-client-cert-auth
               SCRYER_DB_USER: scryer

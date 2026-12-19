@@ -6,7 +6,7 @@ metadata:
   name: readur
 spec:
   dependsOn:
-    - name: pg18vc-readur
+    - name: pg19vc-readur
       namespace: database
   path: ./kubernetes/apps/default/readur/app
   prune: true

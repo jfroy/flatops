@@ -62,6 +62,8 @@ spec:
     pg_hba:
       - hostssl all +cert_login all cert
     parameters:
+      # Frozen while pg19vc imports from it: no write may land after the dump starts
+      default_transaction_read_only: "on"
       effective_cache_size: 24GB
       max_connections: "300"
       max_locks_per_transaction: '4096'

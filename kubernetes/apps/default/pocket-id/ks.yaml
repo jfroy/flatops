@@ -6,7 +6,7 @@ metadata:
   name: &app pocket-id
 spec:
   dependsOn:
-    - name: pg18vc-pocket-id
+    - name: pg19vc-pocket-id
       namespace: database
   path: ./kubernetes/apps/default/pocket-id/app
   prune: true

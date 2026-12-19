@@ -23,7 +23,7 @@ spec:
             env:
               BASE_URL: https://miniflux.kantai.xyz
               # CREATE_ADMIN: "1"
-              DATABASE_URL: "host=pg18vc-rw.database.svc.cluster.local dbname=miniflux user=miniflux sslmode=verify-full sslrootcert=/etc/postgresql/ca/ca.crt sslcert=/etc/postgresql/client/tls.crt sslkey=/etc/postgresql/client/tls.key"
+              DATABASE_URL: "host=pg19vc-rw.database.svc.cluster.local dbname=miniflux user=miniflux sslmode=verify-full sslrootcert=/etc/postgresql/ca/ca.crt sslcert=/etc/postgresql/client/tls.crt sslkey=/etc/postgresql/client/tls.key"
               DISABLE_LOCAL_AUTH: "1"
               LOG_DATE_TIME: "1"
               METRICS_ALLOWED_NETWORKS: 10.11.0.0/16

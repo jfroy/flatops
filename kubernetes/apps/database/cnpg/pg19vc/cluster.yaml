@@ -1,0 +1,159 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/postgresql.cnpg.io/cluster_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg19vc
+spec:
+  instances: 2
+  enablePDB: false
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+    topologyKey: kubernetes.io/hostname
+    nodeSelector:
+      kubernetes.io/arch: amd64  # timescaledb is amd64 only
+  # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql versioning=docker
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie
+  storage:
+    size: 100Gi
+    storageClass: openebs-hostpath
+  ephemeralVolumesSizeLimit:
+    shm: 2Gi
+  resources:
+    requests:
+      memory: 12Gi
+  superuserSecret:
+    name: pg19vc-superuser-secret
+  enableSuperuserAccess: true
+  certificates:
+    serverCASecret: cluster-ca-secret
+    serverTLSSecret: pg19vc-tls
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: pg19vc-local-ceph
+        serverName: pg19vc-v1
+  postgresql:
+    extensions:
+      - name: postgis
+        image:
+          # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgis-extension
+          reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-19-trixie
+        ld_library_path:
+          - system
+      - name: timescaledb
+        image:
+          # renovate: datasource=docker depName=ghcr.io/jfroy/timescaledb-extension-19
+          reference: ghcr.io/jfroy/timescaledb-extension-19:2.33.0
+      - name: timescaledb-toolkit
+        image:
+          # renovate: datasource=docker depName=ghcr.io/jfroy/timescaledb-toolkit-extension-19
+          reference: ghcr.io/jfroy/timescaledb-toolkit-extension-19:1.30.0
+      - name: vchord
+        image:
+          # renovate: datasource=docker depName=ghcr.io/pgsty/cnpg/vchord
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19
+    pg_hba:
+      - hostssl all +cert_login all cert
+    parameters:
+      effective_cache_size: 24GB
+      max_connections: "300"
+      max_locks_per_transaction: '4096'
+      shared_buffers: 8GB
+      timescaledb.max_background_workers: '32'
+      timescaledb.max_tuples_decompressed_per_dml_transaction: '0'
+      timescaledb.telemetry_level: 'off'
+    shared_preload_libraries:
+      - timescaledb
+      - vchord
+  bootstrap:
+    initdb:
+      import:
+        type: monolith
+        # tracearr is restored by tenants/tracearr/app/job.yaml: TimescaleDB needs timescaledb_pre_restore()
+        databases:
+          - autobrr
+          - bookorbit
+          - dashbrr
+          - dawarich
+          - homebox
+          - immich
+          - kite
+          - litellm
+          - mealie
+          - memini
+          - memos
+          - miniflux
+          - netbox
+          - netronome
+          - openshell
+          - paperless
+          - plane
+          - pocket_id
+          - prowlarr-main
+          - radarr-main
+          - readur
+          - scryer
+          - seerr
+          - silo
+          - sonarr-main
+          - spoolman
+          - tofa
+          - toolhive_registry
+          - weaver
+          - zipline
+        roles:
+          - autobrr
+          - bookorbit
+          - cert_login
+          - dashbrr
+          - dawarich
+          - homebox
+          - immich
+          - kite
+          - litellm
+          - mealie
+          - memini
+          - memos
+          - miniflux
+          - netbox
+          - netronome
+          - openshell
+          - paperless
+          - plane
+          - pocket_id
+          - prowlarr
+          - radarr
+          - readur
+          - scryer
+          - seerr
+          - silo
+          - sonarr
+          - spoolman
+          - tofa
+          - toolhive_registry
+          - toolhive_registry_server
+          - tracearr
+          - weaver
+          - zipline
+        source:
+          externalCluster: pg18vc
+        pgDumpExtraOptions:
+          - --jobs=4
+        pgRestoreExtraOptions:
+          - --jobs=4
+  externalClusters:
+    - name: pg18vc
+      connectionParameters:
+        host: pg18vc-rw.database.svc.cluster.local
+        user: postgres
+        dbname: postgres
+        sslmode: verify-full
+      password:
+        name: pg18vc-superuser-secret
+        key: password
+      sslRootCert:
+        name: cluster-ca-secret
+        key: ca.crt

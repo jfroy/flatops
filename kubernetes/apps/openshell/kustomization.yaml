@@ -7,6 +7,6 @@ resources:
   - ./openshell/ks.yaml
 components:
   - ../../components/common
-  - ../../components/pg18vc-push
+  - ../../components/pg19vc-push
 transformers:
   - ./transformers
