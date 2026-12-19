@@ -19,7 +19,7 @@ spec:
           dozzle:
             image:
               repository: docker.io/amir20/dozzle
-              tag: v11.6.3@sha256:c72706ef053551396484a067536a9784a1815e80f061c7e57aecdb366932a712
+              tag: v11.6.4@sha256:0e06cdeceaeae483ef5cbd373f1350a129fc4e69d32b6e4c3248017694ca7d52
             env:
               DOZZLE_MODE: k8s
               DOZZLE_NO_ANALYTICS: "true"
