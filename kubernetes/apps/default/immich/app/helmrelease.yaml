@@ -20,9 +20,7 @@ spec:
           machine-learning:
             image:
               repository: ghcr.io/immich-app/immich-machine-learning
-              tag: v3.4.3-cuda
-            env:
-              MACHINE_LEARNING_MODEL_REVISION: v2
+              tag: v4.0.0-cuda@sha256:32c589803e46cfbc8bab0994e4974a6d3266e79abf65c4ae7394d5efd58128d8
             probes:
               liveness: &mlprobe
                 enabled: true
@@ -55,7 +53,7 @@ spec:
           microservices:
             image:
               repository: ghcr.io/immich-app/immich-server
-              tag: v3.4.3
+              tag: v4.0.0@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
             envFrom:
               - secretRef:
                   name: immich-valkey
@@ -85,7 +83,7 @@ spec:
           server:
             image:
               repository: ghcr.io/immich-app/immich-server
-              tag: v3.4.3
+              tag: v4.0.0@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
             envFrom:
               - secretRef:
                   name: immich-valkey
@@ -187,6 +185,15 @@ spec:
       photos:
         type: persistentVolumeClaim
         existingClaim: photos
+      server-cache:
+        type: emptyDir
+        advancedMounts:
+          microservices:
+            microservices:
+              - path: /cache
+          server:
+            server:
+              - path: /cache
       tmpfs:
         type: emptyDir
         medium: Memory
