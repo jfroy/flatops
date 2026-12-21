@@ -20,7 +20,7 @@ spec:
           immich-skylight:
             image:
               repository: ghcr.io/jfroy/immich-skylight
-              tag: 0.2.0@sha256:7e34a030f39d3ad5cbe86b99b0d154f609251ea8f5bee0862776372a6b3f3e11
+              tag: 0.2.1@sha256:29ac68f2ddbcb7405043963339288e69237372f79052cbc8c719a10ff53696d7
             args: [run]
             env:
               HTTP_ADDR: :8080
