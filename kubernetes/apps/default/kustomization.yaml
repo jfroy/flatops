@@ -50,7 +50,6 @@ resources:
   - ./radarr/ks.yaml
   - ./readur/ks.yaml
   - ./recyclarr/ks.yaml
-  - ./rqbit/ks.yaml
   - ./sabnzbd/ks.yaml
   - ./scryarr/ks.yaml
   - ./scryer/ks.yaml
