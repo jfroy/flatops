@@ -4,3 +4,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./cronjob.yaml
+  - ./smart-history.yaml
+configMapGenerator:
+  - name: smart-history
+    files:
+      - ./collect.sh
+      - ./selftest.awk
