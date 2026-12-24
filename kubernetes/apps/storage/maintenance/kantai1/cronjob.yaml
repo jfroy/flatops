@@ -33,7 +33,7 @@ kind: CronJob
 metadata:
   name: smarttest-long-kantai1
 spec:
-  schedule: "0 0 1 1,4,7,10 *" # once per quarter at midnight
+  schedule: "0 0 15 1,4,7,10 *" # midnight on the 15th of January, April, July and October
   jobTemplate:
     spec:
       template:
