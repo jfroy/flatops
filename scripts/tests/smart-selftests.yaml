@@ -1,3 +1,6 @@
+# From the repository root, render the PrometheusRule into the test directory:
+# yq '.spec' kubernetes/apps/observability-agents/smartctl-exporter/app/prometheusrule.yaml > scripts/tests/rules.yml
+# promtool test rules scripts/tests/smart-selftests.yaml
 rule_files: [rules.yml]
 evaluation_interval: 1m
 tests:

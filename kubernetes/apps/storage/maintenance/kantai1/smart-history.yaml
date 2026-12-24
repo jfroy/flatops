@@ -18,16 +18,11 @@ spec:
             kubernetes.io/hostname: kantai1
           containers:
             - name: smart-history
-              image: ghcr.io/home-operations/smartctl-exporter:0.14.0@sha256:1ce54f6215b4e92ce600d292e6f88af100146521a8e54f449adf3c0f333a9571
-              command: ["/bin/sh", "/scripts/collect.sh"]
+              image: ghcr.io/jfroy/smarttest:latest
+              command: ["/usr/local/bin/smart-history"]
+              args:
+                - -instance=kantai1
+                - -url=http://vmagent-kantai.observability.svc:8429/api/v1/import/prometheus
               securityContext:
                 privileged: true
                 runAsUser: 0
-              volumeMounts:
-                - name: scripts
-                  mountPath: /scripts
-                  readOnly: true
-          volumes:
-            - name: scripts
-              configMap:
-                name: smart-history

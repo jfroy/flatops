@@ -5,8 +5,3 @@ kind: Kustomization
 resources:
   - ./cronjob.yaml
   - ./smart-history.yaml
-configMapGenerator:
-  - name: smart-history
-    files:
-      - ./collect.sh
-      - ./selftest.awk
