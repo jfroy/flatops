@@ -12,11 +12,17 @@ spec:
           annotations:
             summary: Mounted drive {{ $labels.device }} on device {{ $labels.instance }}
               is too hot at {{ $value }}°C.
-          # The 970 EVO is rated to 85°C and runs above 65°C under load.
+          # NVMe drives report their own limit through hwmon. 65°C is for drives that don't.
           expr: |
-            smartctl_device_temperature > 75
+            smartctl_device_temperature
+              > on(instance, device) group_left()
+            (label_replace(node_hwmon_temp_max_celsius{chip=~"nvme_.+", sensor="temp1"} > 0, "device", "$1", "chip", "nvme_(.+)") - 10)
               or
-            (smartctl_device_temperature unless on(instance, device) smartctl_device{model_name=~".*970 EVO.*"}) > 65
+            (
+              smartctl_device_temperature
+                unless on(instance, device)
+              label_replace(node_hwmon_temp_max_celsius{chip=~"nvme_.+", sensor="temp1"} > 0, "device", "$1", "chip", "nvme_(.+)")
+            ) > 65
           for: 15m
           labels:
             severity: critical
