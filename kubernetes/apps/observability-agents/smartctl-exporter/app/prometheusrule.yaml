@@ -105,20 +105,22 @@ spec:
           annotations:
             summary: SMART {{ $labels.test_type }} test overdue on {{ $labels.instance }} disk {{ $labels.serial_number }}.
             description: No finished attempt in the drive log within 9 powered-on days for short tests or 100 for extended tests. Check the smart-maintenance DaemonSet.
+        - record: instance_serial:smart_selftest_expected
+          expr: |
+            group by (instance, serial_number) (
+              present_over_time(smartctl_device{protocol=~"ATA|NVMe",serial_number!=""}[20m])
+            )
+            unless on (instance, serial_number) (
+              last_over_time(smart_selftest_supported[24h]) == 0
+            )
         - alert: SmartSelfTestHistoryMissing
           expr: |
             (
-              group by (instance) (
-                label_replace(
-                  kube_pod_info{namespace="storage",created_by_kind="DaemonSet",created_by_name="smart-maintenance",node!=""},
-                  "instance", "$1", "node", "(.+)"
-                )
-              )
+              group by (instance) (instance_serial:smart_selftest_expected)
               unless on (instance) present_over_time(smart_selftest_result[45m])
             )
             or on (instance) (
-              group by (instance, serial_number) (smartctl_device{protocol="ATA",device=~"sd[a-z]+"})
-              and on (instance) present_over_time(smart_selftest_result[45m])
+              instance_serial:smart_selftest_expected
               unless on (instance, serial_number) present_over_time(smart_selftest_result[45m])
             )
           for: 20m

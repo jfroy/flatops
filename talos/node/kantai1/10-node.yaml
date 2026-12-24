@@ -9,7 +9,6 @@ apiVersion: v1alpha1
 kind: KubeNodeConfig
 labels:
   secureboot.kantai.xyz: "true"
-  node.kantai.xyz/smart-tests: "true"
   node.kantai.xyz/high-cpu: "true"
   node.kantai.xyz/kata: "true"
   node.kubernetes.io/exclude-from-external-load-balancers:

@@ -6,8 +6,6 @@ evaluation_interval: 1m
 tests:
   - interval: 1m
     input_series:
-      - series: 'kube_pod_info{namespace="storage",created_by_kind="DaemonSet",created_by_name="smart-maintenance",node="node-a",instance="ksm"}'
-        values: '1+0x150'
       - series: 'smart_selftest_result{instance="node-a",serial_number="A",test_type="extended"}'
         values: '1 _x14 0 _x14 0 _x14 0 _x14 0'
       - series: 'smart_selftest_result{instance="node-a",serial_number="A",test_type="short"}'
@@ -21,7 +19,7 @@ tests:
       - series: 'smart_selftest_age_seconds{instance="node-a",serial_number="D",test_type="extended"}'
         values: '-1+0x75'
       - series: 'smartctl_device{instance="node-a",device="sdb",protocol="ATA",serial_number="E"}'
-        values: '1+0x75'
+        values: '1+0x150'
     promql_expr_test:
       - expr: count(ALERTS{alertname="SmartSelfTestInterrupted",alertstate="firing"})
         eval_time: 10m
@@ -43,19 +41,21 @@ tests:
         exp_samples: [{labels: '{}', value: 1}]
   - interval: 1m
     input_series:
-      - series: 'kube_pod_info{namespace="storage",created_by_kind="DaemonSet",created_by_name="smart-maintenance",node="node-a",instance="ksm"}'
-        values: '1+0x75'
-      - series: 'kube_pod_info{namespace="storage",created_by_kind="DaemonSet",created_by_name="smart-maintenance",node="node-b",instance="ksm"}'
-        values: '1+0x75'
       - series: 'smartctl_device{instance="node-a",device="sda",protocol="ATA",serial_number="A"}'
         values: '1+0x75'
-      - series: 'smartctl_device{instance="node-b",device="sda",protocol="ATA",serial_number="A"}'
+      - series: 'smartctl_device{instance="node-b",device="nvme1",protocol="NVMe",serial_number="A"}'
         values: '1+0x75'
       - series: 'smartctl_device{instance="node-b",device="sdb",protocol="ATA",serial_number="B"}'
         values: '1+0x75'
       - series: 'smartctl_device{instance="node-b",device="nvme0",protocol="NVMe",serial_number="C"}'
         values: '1+0x75'
-      - series: 'smartctl_device{instance="unmanaged",device="sda",protocol="ATA",serial_number="D"}'
+      - series: 'smart_selftest_supported{instance="node-b",serial_number="C"}'
+        values: '0+0x75'
+      - series: 'smartctl_device{instance="unsupported",device="nvme0",protocol="NVMe",serial_number="D"}'
+        values: '1+0x75'
+      - series: 'smart_selftest_supported{instance="unsupported",serial_number="D"}'
+        values: '0'
+      - series: 'kube_pod_info{namespace="storage",created_by_kind="DaemonSet",created_by_name="smart-maintenance",node="empty"}'
         values: '1+0x75'
       - series: 'smart_selftest_result{instance="node-a",serial_number="A",test_type="short"}'
         values: '0+0x75'
