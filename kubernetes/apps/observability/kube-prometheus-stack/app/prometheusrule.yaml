@@ -33,6 +33,17 @@ spec:
           labels:
             severity: warning
             cooling: server-room
+        - alert: NodeDriveWarming
+          annotations:
+            summary: Drive {{ $labels.chip }} on {{ $labels.instance }} is at {{ $value }}°C, close to the SmartDeviceHighTemperature threshold.
+          # hwmon rather than smartctl, whose readings are up to 5 minutes old.
+          expr: node_hwmon_temp_celsius{chip=~"nvme_.+", sensor="temp1"} > 63.5
+          for: 2m
+          keep_firing_for: 10m
+          labels:
+            # Not info: InfoInhibitor would keep it from reaching Home Assistant.
+            severity: none
+            cooling: server-room
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
