@@ -1,0 +1,42 @@
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: &app smart-maintenance
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: *app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: *app
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        node.kantai.xyz/smart-tests: "true"
+      containers:
+        - name: maintenance
+          image: ghcr.io/jfroy/smarttest:1.1.0@sha256:71a93807e2517e79ac697e57d45e4f44e4af5840cb32747f108c62ed3d243d5f
+          command: ["/usr/local/bin/maintenance"]
+          args:
+            - -mode=smart
+            - -instance=$(NODE_NAME)
+            - -url=http://vmagent-kantai.observability.svc:8429/api/v1/import/prometheus
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          securityContext:
+            privileged: true
+            readOnlyRootFilesystem: true
+            runAsUser: 0
+          volumeMounts:
+            - name: state
+              mountPath: /var/lib/kabbie
+      volumes:
+        - name: state
+          hostPath:
+            path: /var/lib/kabbie/smart
+            type: DirectoryOrCreate

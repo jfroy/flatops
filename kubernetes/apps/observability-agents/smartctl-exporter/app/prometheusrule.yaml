@@ -104,17 +104,20 @@ spec:
             severity: warning
           annotations:
             summary: SMART {{ $labels.test_type }} test overdue on {{ $labels.instance }} disk {{ $labels.serial_number }}.
-            description: No finished attempt in the drive log within 9 powered-on days for short tests or 100 for extended tests. Check the storage CronJobs.
+            description: No finished attempt in the drive log within 9 powered-on days for short tests or 100 for extended tests. Check the smart-maintenance DaemonSet.
         - alert: SmartSelfTestHistoryMissing
           expr: |
             (
               group by (instance) (
-                label_replace(kube_cronjob_info{namespace="storage",cronjob=~"smarttest-short-.+"}, "instance", "$1", "cronjob", "smarttest-short-(.+)")
+                label_replace(
+                  kube_pod_info{namespace="storage",created_by_kind="DaemonSet",created_by_name="smart-maintenance",node!=""},
+                  "instance", "$1", "node", "(.+)"
+                )
               )
               unless on (instance) present_over_time(smart_selftest_result[45m])
             )
             or on (instance) (
-              group by (instance, serial_number) (smartctl_device{protocol="ATA",device=~"sd[a-z]"})
+              group by (instance, serial_number) (smartctl_device{protocol="ATA",device=~"sd[a-z]+"})
               and on (instance) present_over_time(smart_selftest_result[45m])
               unless on (instance, serial_number) present_over_time(smart_selftest_result[45m])
             )
@@ -123,4 +126,4 @@ spec:
             severity: warning
           annotations:
             summary: SMART self-test history missing on {{ $labels.instance }} {{ $labels.serial_number }}.
-            description: Inspect the smart-history-{{ $labels.instance }} CronJob and vmagent ingestion.
+            description: Inspect the smart-maintenance pod on {{ $labels.instance }} and vmagent ingestion.

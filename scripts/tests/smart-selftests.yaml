@@ -6,7 +6,7 @@ evaluation_interval: 1m
 tests:
   - interval: 1m
     input_series:
-      - series: 'kube_cronjob_info{namespace="storage",cronjob="smarttest-short-node-a",instance="ksm"}'
+      - series: 'kube_pod_info{namespace="storage",created_by_kind="DaemonSet",created_by_name="smart-maintenance",node="node-a",instance="ksm"}'
         values: '1+0x150'
       - series: 'smart_selftest_result{instance="node-a",serial_number="A",test_type="extended"}'
         values: '1 _x14 0 _x14 0 _x14 0 _x14 0'
@@ -43,9 +43,9 @@ tests:
         exp_samples: [{labels: '{}', value: 1}]
   - interval: 1m
     input_series:
-      - series: 'kube_cronjob_info{namespace="storage",cronjob="smarttest-short-node-a",instance="ksm"}'
+      - series: 'kube_pod_info{namespace="storage",created_by_kind="DaemonSet",created_by_name="smart-maintenance",node="node-a",instance="ksm"}'
         values: '1+0x75'
-      - series: 'kube_cronjob_info{namespace="storage",cronjob="smarttest-short-node-b",instance="ksm"}'
+      - series: 'kube_pod_info{namespace="storage",created_by_kind="DaemonSet",created_by_name="smart-maintenance",node="node-b",instance="ksm"}'
         values: '1+0x75'
       - series: 'smartctl_device{instance="node-a",device="sda",protocol="ATA",serial_number="A"}'
         values: '1+0x75'
