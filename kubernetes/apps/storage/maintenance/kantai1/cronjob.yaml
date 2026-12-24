@@ -11,7 +11,7 @@ spec:
         spec:
           containers:
             - name: smarttest
-              image: ghcr.io/jfroy/smarttest:latest@sha256:0ce761b2b10e5cd52a0ba9e65b46aeb5b26aecf75c874df5de8e0fb28ea89e77
+              image: ghcr.io/jfroy/smarttest:latest@sha256:71a93807e2517e79ac697e57d45e4f44e4af5840cb32747f108c62ed3d243d5f
               imagePullPolicy: IfNotPresent
               securityContext:
                 privileged: true
@@ -40,7 +40,7 @@ spec:
         spec:
           containers:
             - name: smarttest
-              image: ghcr.io/jfroy/smarttest:latest@sha256:0ce761b2b10e5cd52a0ba9e65b46aeb5b26aecf75c874df5de8e0fb28ea89e77
+              image: ghcr.io/jfroy/smarttest:latest@sha256:71a93807e2517e79ac697e57d45e4f44e4af5840cb32747f108c62ed3d243d5f
               imagePullPolicy: IfNotPresent
               args:
                 - -test=long
