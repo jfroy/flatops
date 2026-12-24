@@ -37,7 +37,11 @@ spec:
           annotations:
             summary: Drive {{ $labels.chip }} on {{ $labels.instance }} is at {{ $value }}°C, close to the SmartDeviceHighTemperature threshold.
           # hwmon rather than smartctl, whose readings are up to 5 minutes old.
-          expr: node_hwmon_temp_celsius{chip=~"nvme_.+", sensor="temp1"} > 63.5
+          # kantai3 holds the 970 EVO, which SmartDeviceHighTemperature allows up to 75°C.
+          expr: |
+            node_hwmon_temp_celsius{chip=~"nvme_.+", sensor="temp1", instance="kantai3"} > 67.5
+              or
+            node_hwmon_temp_celsius{chip=~"nvme_.+", sensor="temp1", instance!="kantai3"} > 63.5
           for: 2m
           keep_firing_for: 10m
           labels:
