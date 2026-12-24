@@ -18,7 +18,7 @@ spec:
             kubernetes.io/hostname: kantai1
           containers:
             - name: smart-history
-              image: ghcr.io/jfroy/smarttest:latest
+              image: ghcr.io/jfroy/smarttest:1.0.0@sha256:0ce761b2b10e5cd52a0ba9e65b46aeb5b26aecf75c874df5de8e0fb28ea89e77
               command: ["/usr/local/bin/smart-history"]
               args:
                 - -instance=kantai1
