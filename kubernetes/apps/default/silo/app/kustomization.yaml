@@ -6,6 +6,5 @@ resources:
   - ./certificate.yaml
   - ./externalsecret.yaml
   - ./helmrelease.yaml
-  - ./ingress.yaml
   - ./objectbucketclaim.yaml
   - ./pvc.yaml
