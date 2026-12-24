@@ -35,13 +35,12 @@ spec:
             cooling: server-room
         - alert: NodeDriveWarming
           annotations:
-            summary: Drive {{ $labels.chip }} on {{ $labels.instance }} is at {{ $value }}°C, close to the SmartDeviceHighTemperature threshold.
+            summary: Drive {{ $labels.chip }} on {{ $labels.instance }} is at {{ $value }}°C, within 15°C of its limit.
           # hwmon rather than smartctl, whose readings are up to 5 minutes old.
-          # kantai3 holds the 970 EVO, which SmartDeviceHighTemperature allows up to 75°C.
           expr: |
-            node_hwmon_temp_celsius{chip=~"nvme_.+", sensor="temp1", instance="kantai3"} > 67.5
-              or
-            node_hwmon_temp_celsius{chip=~"nvme_.+", sensor="temp1", instance!="kantai3"} > 63.5
+            node_hwmon_temp_celsius{chip=~"nvme_.+", sensor="temp1"}
+              > on(instance, chip, sensor)
+            ((node_hwmon_temp_max_celsius > 0) - 15)
           for: 2m
           keep_firing_for: 10m
           labels:
