@@ -19,7 +19,7 @@ spec:
           miniflux:
             image:
               repository: ghcr.io/miniflux/miniflux
-              tag: 2.3.6
+              tag: 2.3.7
             env:
               BASE_URL: https://miniflux.kantai.xyz
               # CREATE_ADMIN: "1"
