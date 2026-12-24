@@ -2,7 +2,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: smart-history-kantai1
+  name: smart-history
 spec:
   schedule: "7,22,37,52 * * * *"
   concurrencyPolicy: Forbid
@@ -14,15 +14,18 @@ spec:
         spec:
           automountServiceAccountToken: false
           restartPolicy: Never
-          nodeSelector:
-            kubernetes.io/hostname: kantai1
           containers:
             - name: smart-history
               image: ghcr.io/jfroy/smarttest:1.0.0@sha256:0ce761b2b10e5cd52a0ba9e65b46aeb5b26aecf75c874df5de8e0fb28ea89e77
               command: ["/usr/local/bin/smart-history"]
               args:
-                - -instance=kantai1
+                - -instance=$(NODE_NAME)
                 - -url=http://vmagent-kantai.observability.svc:8429/api/v1/import/prometheus
+              env:
+                - name: NODE_NAME
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: spec.nodeName
               securityContext:
                 privileged: true
                 runAsUser: 0

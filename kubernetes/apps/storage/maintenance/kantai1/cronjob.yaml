@@ -2,67 +2,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: smarttest-short-kantai1
-spec:
-  schedule: "0 4 * * 6" # every Saturday at 04:00
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          containers:
-            - name: smarttest
-              image: ghcr.io/jfroy/smarttest:1.0.0@sha256:0ce761b2b10e5cd52a0ba9e65b46aeb5b26aecf75c874df5de8e0fb28ea89e77
-              imagePullPolicy: IfNotPresent
-              securityContext:
-                privileged: true
-                runAsUser: 0
-              volumeMounts:
-                - mountPath: /dev
-                  name: dev
-          nodeSelector:
-            kubernetes.io/hostname: kantai1
-          restartPolicy: OnFailure
-          volumes:
-            - hostPath:
-                path: /dev
-                type: Directory
-              name: dev
----
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: smarttest-long-kantai1
-spec:
-  schedule: "0 0 15 1,4,7,10 *" # midnight on the 15th of January, April, July and October
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          containers:
-            - name: smarttest
-              image: ghcr.io/jfroy/smarttest:1.0.0@sha256:0ce761b2b10e5cd52a0ba9e65b46aeb5b26aecf75c874df5de8e0fb28ea89e77
-              imagePullPolicy: IfNotPresent
-              args:
-                - -test=long
-              securityContext:
-                privileged: true
-                runAsUser: 0
-              volumeMounts:
-                - mountPath: /dev
-                  name: dev
-          nodeSelector:
-            kubernetes.io/hostname: kantai1
-          restartPolicy: OnFailure
-          volumes:
-            - hostPath:
-                path: /dev
-                type: Directory
-              name: dev
----
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: zfs-scrub-kantai1
+  name: zfs-scrub
 spec:
   schedule: "0 2 1 * *" # 02:00 on the 1st of every month
   concurrencyPolicy: Forbid
@@ -87,8 +27,6 @@ spec:
               volumeMounts:
                 - mountPath: /host
                   name: host
-          nodeSelector:
-            kubernetes.io/hostname: kantai1
           restartPolicy: OnFailure
           volumes:
             - hostPath:

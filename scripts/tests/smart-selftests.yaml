@@ -6,19 +6,21 @@ evaluation_interval: 1m
 tests:
   - interval: 1m
     input_series:
-      - series: 'smart_selftest_result{instance="kantai1",serial_number="A",test_type="extended"}'
+      - series: 'kube_cronjob_info{namespace="storage",cronjob="smarttest-short-node-a",instance="ksm"}'
+        values: '1+0x150'
+      - series: 'smart_selftest_result{instance="node-a",serial_number="A",test_type="extended"}'
         values: '1 _x14 0 _x14 0 _x14 0 _x14 0'
-      - series: 'smart_selftest_result{instance="kantai1",serial_number="A",test_type="short"}'
+      - series: 'smart_selftest_result{instance="node-a",serial_number="A",test_type="short"}'
         values: '2 _x14 0 _x14 0 _x14 0 _x14 0'
-      - series: 'smart_selftest_age_seconds{instance="kantai1",serial_number="A",test_type="extended"}'
+      - series: 'smart_selftest_age_seconds{instance="node-a",serial_number="A",test_type="extended"}'
         values: '8640001+0x75'
-      - series: 'smart_selftest_age_seconds{instance="kantai1",serial_number="B",test_type="short"}'
+      - series: 'smart_selftest_age_seconds{instance="node-a",serial_number="B",test_type="short"}'
         values: '777601+0x75'
-      - series: 'smart_selftest_age_seconds{instance="kantai1",serial_number="C",test_type="short"}'
+      - series: 'smart_selftest_age_seconds{instance="node-a",serial_number="C",test_type="short"}'
         values: '777600+0x75'
-      - series: 'smart_selftest_age_seconds{instance="kantai1",serial_number="D",test_type="extended"}'
+      - series: 'smart_selftest_age_seconds{instance="node-a",serial_number="D",test_type="extended"}'
         values: '-1+0x75'
-      - series: 'smartctl_device{instance="kantai1",device="sdb",protocol="ATA",serial_number="E"}'
+      - series: 'smartctl_device{instance="node-a",device="sdb",protocol="ATA",serial_number="E"}'
         values: '1+0x75'
     promql_expr_test:
       - expr: count(ALERTS{alertname="SmartSelfTestInterrupted",alertstate="firing"})
@@ -39,3 +41,30 @@ tests:
       - expr: count(ALERTS{alertname="SmartSelfTestHistoryMissing",alertstate="firing"})
         eval_time: 150m
         exp_samples: [{labels: '{}', value: 1}]
+  - interval: 1m
+    input_series:
+      - series: 'kube_cronjob_info{namespace="storage",cronjob="smarttest-short-node-a",instance="ksm"}'
+        values: '1+0x75'
+      - series: 'kube_cronjob_info{namespace="storage",cronjob="smarttest-short-node-b",instance="ksm"}'
+        values: '1+0x75'
+      - series: 'smartctl_device{instance="node-a",device="sda",protocol="ATA",serial_number="A"}'
+        values: '1+0x75'
+      - series: 'smartctl_device{instance="node-b",device="sda",protocol="ATA",serial_number="A"}'
+        values: '1+0x75'
+      - series: 'smartctl_device{instance="node-b",device="sdb",protocol="ATA",serial_number="B"}'
+        values: '1+0x75'
+      - series: 'smartctl_device{instance="node-b",device="nvme0",protocol="NVMe",serial_number="C"}'
+        values: '1+0x75'
+      - series: 'smartctl_device{instance="unmanaged",device="sda",protocol="ATA",serial_number="D"}'
+        values: '1+0x75'
+      - series: 'smart_selftest_result{instance="node-a",serial_number="A",test_type="short"}'
+        values: '0+0x75'
+      - series: 'smart_selftest_result{instance="node-b",serial_number="B",test_type="short"}'
+        values: '_x30 0+0x45'
+    promql_expr_test:
+      - expr: group by (instance, serial_number) (ALERTS{alertname="SmartSelfTestHistoryMissing",alertstate="firing"})
+        eval_time: 25m
+        exp_samples: [{labels: '{instance="node-b"}', value: 1}]
+      - expr: group by (instance, serial_number) (ALERTS{alertname="SmartSelfTestHistoryMissing",alertstate="firing"})
+        eval_time: 60m
+        exp_samples: [{labels: '{instance="node-b", serial_number="A"}', value: 1}]
