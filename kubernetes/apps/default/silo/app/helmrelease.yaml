@@ -18,7 +18,7 @@ spec:
           silo:
             image:
               repository: ghcr.io/silo-server/silo-server
-              tag: build-3807@sha256:a13b88211e17c8c3a764ff6c9fa4e815505d9fa18ca1f13961f7614a46c432ea
+              tag: build-3808@sha256:901f655c7507d702ac2a6ea989ffd4ba7cce84d4d7c6b614b6b95aa8f7d3b2da
             # The image's /init supervisor needs root; the bare binary runs without it.
             command: ["silo"]
             env:
