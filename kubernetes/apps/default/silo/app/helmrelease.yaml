@@ -72,7 +72,7 @@ spec:
                   secretKeyRef:
                     name: silo-public-obc
                     key: AWS_SECRET_ACCESS_KEY
-              SILO_TRUSTED_PROXIES: 10.11.0.0/16
+              SILO_TRUSTED_PROXIES: 10.11.0.0/16,127.0.0.1/32,::1/128
               SSL_CERT_FILE: /certs/ca-certificates.crt
               TZ: America/Los_Angeles
             envFrom:
