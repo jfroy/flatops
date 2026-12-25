@@ -73,3 +73,59 @@ spec:
           for: 15m
           labels:
             severity: critical
+    - name: smart-selftests.rules
+      rules:
+        # Each collector pushes a snapshot every 15 minutes. Only use the
+        # latest outcome per serial and type so a successful retry clears it.
+        - alert: SmartSelfTestInterrupted
+          expr: last_over_time(smart_selftest_result[45m]) == 1
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: SMART {{ $labels.test_type }} test interrupted on {{ $labels.instance }} disk {{ $labels.serial_number }}.
+            description: Check power and reset events, then rerun the interrupted test.
+        - alert: SmartSelfTestFailed
+          expr: last_over_time(smart_selftest_result[45m]) == 2
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: SMART {{ $labels.test_type }} test failed on {{ $labels.instance }} disk {{ $labels.serial_number }}.
+            description: Inspect the drive self-test log and ZFS status before retrying.
+        - alert: SmartSelfTestOverdue
+          # Allow for scheduling jitter and extended tests taking more than a day.
+          expr: |
+            last_over_time(smart_selftest_age_seconds{test_type="short"}[45m]) > 9 * 86400
+            or last_over_time(smart_selftest_age_seconds{test_type="extended"}[45m]) > 100 * 86400
+            or last_over_time(smart_selftest_age_seconds[45m]) < 0
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: SMART {{ $labels.test_type }} test overdue on {{ $labels.instance }} disk {{ $labels.serial_number }}.
+            description: No finished attempt in the drive log within 9 powered-on days for short tests or 100 for extended tests. Check the smart-maintenance DaemonSet.
+        - record: instance_serial:smart_selftest_expected
+          expr: |
+            group by (instance, serial_number) (
+              present_over_time(smartctl_device{protocol=~"ATA|NVMe",serial_number!=""}[20m])
+            )
+            unless on (instance, serial_number) (
+              last_over_time(smart_selftest_supported[24h]) == 0
+            )
+        - alert: SmartSelfTestHistoryMissing
+          expr: |
+            (
+              group by (instance) (instance_serial:smart_selftest_expected)
+              unless on (instance) present_over_time(smart_selftest_result[45m])
+            )
+            or on (instance) (
+              instance_serial:smart_selftest_expected
+              unless on (instance, serial_number) present_over_time(smart_selftest_result[45m])
+            )
+          for: 20m
+          labels:
+            severity: warning
+          annotations:
+            summary: SMART self-test history missing on {{ $labels.instance }} {{ $labels.serial_number }}.
+            description: Inspect the smart-maintenance pod on {{ $labels.instance }} and vmagent ingestion.

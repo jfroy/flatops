@@ -1,0 +1,47 @@
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: &app zfs-maintenance
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: *app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: *app
+    spec:
+      automountServiceAccountToken: false
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: extensions.talos.dev/zfs
+                    operator: Exists
+      containers:
+        - name: maintenance
+          image: ghcr.io/jfroy/smarttest:1.2.0@sha256:63b76f5a45d366fa6c2f9c653c72478104f5da1e5230d5e921158efa4b908946
+          command: ["/usr/local/bin/maintenance"]
+          args:
+            - -mode=zfs
+          securityContext:
+            privileged: true
+            readOnlyRootFilesystem: true
+            runAsUser: 0
+          volumeMounts:
+            - name: host
+              mountPath: /host
+              readOnly: true
+            - name: state
+              mountPath: /var/lib/kabbie
+      volumes:
+        - name: host
+          hostPath:
+            path: /
+            type: Directory
+        - name: state
+          hostPath:
+            path: /var/lib/kabbie/zfs
+            type: DirectoryOrCreate
