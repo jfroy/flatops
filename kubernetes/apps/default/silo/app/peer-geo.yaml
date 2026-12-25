@@ -1,0 +1,17 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: silo-peer-geo
+spec:
+  secretName: silo-peer-geo
+  duration: 168h
+  renewBefore: 24h
+  issuerRef:
+    name: cluster-ca
+    kind: ClusterIssuer
+  dnsNames:
+    - silo.default.svc.cluster.local
+  usages:
+    - digital signature
+    - server auth

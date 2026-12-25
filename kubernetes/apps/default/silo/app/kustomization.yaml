@@ -8,3 +8,4 @@ resources:
   - ./helmrelease.yaml
   - ./objectbucketclaim.yaml
   - ./pvc.yaml
+  - ./peer-geo.yaml
