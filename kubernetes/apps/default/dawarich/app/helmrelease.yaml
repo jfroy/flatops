@@ -44,7 +44,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/freikin/dawarich
-              tag: 1.26.3
+              tag: 1.26.4
             command: ["web-entrypoint.sh"]
             args: ["bin/rails", "server", "-p", "3000", "-b", "::"]
             env: &env
@@ -95,7 +95,7 @@ spec:
           sidekick:
             image:
               repository: mirror.gcr.io/freikin/dawarich
-              tag: 1.26.3@sha256:b9408d0b6b633edc1ed2c5a68550b54c6a6d8aba92e5b6893e11b91a3bdaf1c4
+              tag: 1.26.4@sha256:6c74f72f8739360f1df153febeb0b9e4151d245d618eaedbc5225d467d578742
             command: ["sidekiq-entrypoint.sh"]
             args: []
             env: *env
