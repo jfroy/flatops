@@ -22,7 +22,7 @@ spec:
               tag: v1.94.0@sha256:f2349a4f6065a77123495195e1b6f4055817488f846b0515a749c5d2d5ead0a4
             env:
               AUTOBRR__CHECK_FOR_UPDATES: "false"
-              AUTOBRR__DATABASE_DSN: "postgres://autobrr@pg18vc-rw.database.svc.cluster.local:5432/autobrr?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              AUTOBRR__DATABASE_DSN: "postgres://autobrr@pg19vc-rw.database.svc.cluster.local:5432/autobrr?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               AUTOBRR__DATABASE_TYPE: postgres
               AUTOBRR__HOST: 0.0.0.0
               AUTOBRR__PORT: &port 80

@@ -6,5 +6,5 @@ metadata:
   name: cert-login
 spec:
   cluster:
-    name: pg18vc
+    name: pg19vc
   name: cert_login

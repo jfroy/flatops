@@ -25,7 +25,7 @@ spec:
                 valueFrom:
                   fieldRef:
                     fieldPath: status.hostIP
-              DATABASE_URL: "postgres://tofa@pg18vc-rw.database.svc.cluster.local:5432/tofa?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              DATABASE_URL: "postgres://tofa@pg19vc-rw.database.svc.cluster.local:5432/tofa?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               MEDIA_PATH: /media2/library
               TOFA_CUSTOM_ACCESS_URLS: "https://${APP_SUBDOMAIN:-${APP}}.kantai.xyz"
               TZ: America/Los_Angeles

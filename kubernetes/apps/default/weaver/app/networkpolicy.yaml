@@ -26,7 +26,7 @@ spec:
     - toEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: database
-            cnpg.io/cluster: pg18vc
+            cnpg.io/cluster: pg19vc
       toPorts:
         - ports:
             - port: "5432"

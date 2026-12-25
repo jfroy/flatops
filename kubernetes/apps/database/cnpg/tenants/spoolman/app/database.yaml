@@ -6,6 +6,6 @@ metadata:
   name: spoolman
 spec:
   cluster:
-    name: pg18vc
+    name: pg19vc
   name: spoolman
   owner: spoolman

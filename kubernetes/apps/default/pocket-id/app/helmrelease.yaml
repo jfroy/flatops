@@ -23,7 +23,7 @@ spec:
             env:
               ANALYTICS_DISABLED: "true"
               APP_URL: https://${APP_SUBDOMAIN:-${APP}}.kantai.xyz
-              DB_CONNECTION_STRING: "postgres://pocket_id@pg18vc-rw.database.svc.cluster.local:5432/pocket_id?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              DB_CONNECTION_STRING: "postgres://pocket_id@pg19vc-rw.database.svc.cluster.local:5432/pocket_id?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               FILE_BACKEND: s3
               # A kubectl edit co-owns this entry on the live Deployment; Helm can override its value but never remove it
               LOG_LEVEL: info

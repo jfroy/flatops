@@ -22,7 +22,7 @@ spec:
             # The image's /init supervisor needs root; the bare binary runs without it.
             command: ["silo"]
             env:
-              DATABASE_URL: "postgres://silo@pg18vc-rw.database.svc.cluster.local:5432/silo?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              DATABASE_URL: "postgres://silo@pg19vc-rw.database.svc.cluster.local:5432/silo?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               LITELLM_API_KEY:
                 valueFrom:
                   secretKeyRef:

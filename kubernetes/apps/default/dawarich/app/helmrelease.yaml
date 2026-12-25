@@ -50,7 +50,7 @@ spec:
             env: &env
               APPLICATION_HOSTS: "{{ .Release.Name }}.kantai.xyz"
               APPLICATION_PROTOCOL: http
-              DATABASE_HOST: pg18vc-rw.database.svc.cluster.local
+              DATABASE_HOST: pg19vc-rw.database.svc.cluster.local
               DATABASE_NAME: dawarich
               DATABASE_USERNAME: dawarich
               DISTANCE_UNIT: km

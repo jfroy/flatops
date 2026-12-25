@@ -58,7 +58,7 @@ spec:
               - secretRef:
                   name: immich-valkey
             env:
-              DB_URL: "postgresql://immich@pg18vc-rw.database.svc.cluster.local:5432/immich?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              DB_URL: "postgresql://immich@pg19vc-rw.database.svc.cluster.local:5432/immich?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               IMMICH_MEDIA_LOCATION: /photos
               IMMICH_TELEMETRY_INCLUDE: all
               IMMICH_TRUSTED_PROXIES: 10.11.0.0/16
@@ -88,7 +88,7 @@ spec:
               - secretRef:
                   name: immich-valkey
             env:
-              DB_URL: "postgresql://immich@pg18vc-rw.database.svc.cluster.local:5432/immich?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              DB_URL: "postgresql://immich@pg19vc-rw.database.svc.cluster.local:5432/immich?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               IMMICH_MEDIA_LOCATION: /photos
               IMMICH_TELEMETRY_INCLUDE: all
               IMMICH_TRUSTED_PROXIES: 10.11.0.0/16

@@ -32,7 +32,7 @@ spec:
               PGSSLKEY: /etc/postgresql/client/tls.key
               PGSSLMODE: verify-full
               PGSSLROOTCERT: /etc/postgresql/ca/ca.crt
-              SPOOLMAN_DB_HOST: pg18vc-rw.database.svc.cluster.local
+              SPOOLMAN_DB_HOST: pg19vc-rw.database.svc.cluster.local
               SPOOLMAN_DB_NAME: spoolman
               SPOOLMAN_DB_PORT: "5432"
               SPOOLMAN_DB_TYPE: postgres
