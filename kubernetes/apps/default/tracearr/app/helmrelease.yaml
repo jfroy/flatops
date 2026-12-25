@@ -42,9 +42,8 @@ spec:
         containers:
           tracearr:
             image:
-              # Pin the published digest before merging the peer GeoIP rollout.
               repository: ghcr.io/jfroy/tracearr
-              tag: 3.4.0
+              tag: 3.4.0@sha256:a6a80d4374e18db347ead2af67b691ac8f00c0a276b9640f953e1290fbc0cc56
             env:
               CORS_ORIGIN: "https://tracearr.kantai.xyz"
               DATABASE_URL: "postgres://tracearr@pg18vc-rw.database.svc.cluster.local:5432/tracearr?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
