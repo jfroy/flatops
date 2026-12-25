@@ -196,3 +196,13 @@ spec:
             port: *port
           jellyfin:
             port: *jfport
+      tailnet:
+        controller: silo
+        type: LoadBalancer
+        loadBalancerClass: tailscale
+        allocateLoadBalancerNodePorts: false
+        annotations:
+          tailscale.com/hostname: silo
+        ports:
+          http:
+            port: *port
