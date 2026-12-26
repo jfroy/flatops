@@ -1,0 +1,17 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: tracearr-peer-geo
+spec:
+  secretName: tracearr-peer-geo
+  duration: 168h
+  renewBefore: 24h
+  issuerRef:
+    name: cluster-ca
+    kind: ClusterIssuer
+  dnsNames:
+    - tracearr-peer-geo
+  usages:
+    - digital signature
+    - client auth

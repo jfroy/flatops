@@ -42,8 +42,8 @@ spec:
         containers:
           tracearr:
             image:
-              repository: ghcr.io/connorgallopo/tracearr
-              tag: 3.4.0@sha256:e40dd4576ff3278f8b2d134a7587745ecabce5d934780b5edb507da2dc47acea
+              repository: ghcr.io/jfroy/tracearr
+              tag: 3.4.0@sha256:a6a80d4374e18db347ead2af67b691ac8f00c0a276b9640f953e1290fbc0cc56
             env:
               CORS_ORIGIN: "https://tracearr.kantai.xyz"
               DATABASE_URL: "postgres://tracearr@pg18vc-rw.database.svc.cluster.local:5432/tracearr?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
@@ -54,6 +54,7 @@ spec:
               OIDC_PROVIDER_NAME: Pocket ID
               PORT: &port 3000
               REDIS_URL: redis://localhost:6379
+              SILO_PEER_GEO_URL: https://silo.default.svc.cluster.local:9444
               TRUST_PROXY: 10.11.0.0/16
               TZ: America/Los_Angeles
             envFrom:
@@ -83,6 +84,15 @@ spec:
             fsGroupChangePolicy: OnRootMismatch
             seccompProfile: {type: RuntimeDefault}
     persistence:
+      peer-geo:
+        type: secret
+        name: tracearr-peer-geo
+        defaultMode: 0440
+        advancedMounts:
+          tracearr:
+            tracearr:
+              - path: /etc/silo-peer-geo
+                readOnly: true
       pg-ca:
         type: configMap
         name: cluster-ca.crt

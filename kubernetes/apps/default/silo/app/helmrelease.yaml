@@ -116,6 +116,15 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
         supplementalGroups: [44, 4000]
     persistence:
+      peer-geo:
+        type: secret
+        name: silo-peer-geo
+        defaultMode: 0440
+        advancedMounts:
+          silo:
+            silo:
+              - path: /etc/silo-peer-geo
+                readOnly: true
       ca-certificates:
         type: configMap
         name: cluster-ca-certificates.crt
@@ -196,3 +205,5 @@ spec:
             port: *port
           jellyfin:
             port: *jfport
+          peer-geo:
+            port: 9444
