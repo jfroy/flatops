@@ -105,7 +105,7 @@ spec:
           vuetorrent:
             image:
               repository: ghcr.io/jfroy/vuetorrent
-              tag: 2.40.0@sha256:348e55983add74d628a9cba288b55ff34cdc2fb57c1125cad26b083a5d11c9e9
+              tag: 2.41.0@sha256:f52612f97dbf8ead0b1b09d3e198a2fdeaf8c98272f205d016c346c7869f1a2e
             command:
               - "/bin/sh"
               - "-c"
