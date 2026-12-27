@@ -54,38 +54,17 @@ spec:
   telemetry:
     accessLog:
       settings:
-        # Calendar subscription paths contain the full bearer credential.
+        # Envoy logs X-Envoy-Original-Path or falls back to the bearer URL.
+        # Skip calendar requests rejected before the route can redact them.
         - matches:
-            - "!has(request.host) || !request.host.matches('(?i)^famly-calendar[.]kantai[.]xyz[.]?(:[0-9]+)?$')"
-          sinks: &stdout
+            - >-
+              !has(request.host) || !request.host.matches('(?i)^famly-calendar[.]kantai[.]xyz[.]?(:[0-9]+)?$') ||
+              (request.path == '/readyz' && !('x-envoy-original-path' in request.headers)) ||
+              request.headers['x-envoy-original-path'] == '/[redacted].ics'
+          sinks:
             - type: File
               file:
                 path: /dev/stdout
-        - matches:
-            - "has(request.host) && request.host.matches('(?i)^famly-calendar[.]kantai[.]xyz[.]?(:[0-9]+)?$')"
-          sinks: *stdout
-          format:
-            type: JSON
-            json:
-              ":authority": "%REQ(:AUTHORITY)%"
-              bytes_received: "%BYTES_RECEIVED%"
-              bytes_sent: "%BYTES_SENT%"
-              downstream_remote_address: "%DOWNSTREAM_REMOTE_ADDRESS%"
-              duration: "%DURATION%"
-              method: "%REQ(:METHOD)%"
-              protocol: "%PROTOCOL%"
-              response_code: "%RESPONSE_CODE%"
-              response_code_details: "%RESPONSE_CODE_DETAILS%"
-              response_flags: "%RESPONSE_FLAGS%"
-              route_name: "%ROUTE_NAME%"
-              start_time: "%START_TIME%"
-              upstream_cluster: "%UPSTREAM_CLUSTER%"
-              upstream_host: "%UPSTREAM_HOST%"
-              user-agent: "%REQ(USER-AGENT)%"
-              x-envoy-origin-path: "/[redacted]"
-              x-envoy-upstream-service-time: "%RESP(X-ENVOY-UPSTREAM-SERVICE-TIME)%"
-              x-forwarded-for: "%REQ(X-FORWARDED-FOR)%"
-              x-request-id: "%REQ(X-REQUEST-ID)%"
     metrics:
       prometheus:
         compression:
