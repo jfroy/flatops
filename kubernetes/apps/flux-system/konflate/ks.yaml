@@ -5,6 +5,9 @@ kind: Kustomization
 metadata:
   name: &app konflate
 spec:
+  # flate changed-only renders need an explicit dependency on the owner of the shared app-template source.
+  dependsOn:
+    - name: flux-instance
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
