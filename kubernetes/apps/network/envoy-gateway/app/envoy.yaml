@@ -52,6 +52,15 @@ spec:
   shutdown:
     drainTimeout: 180s
   telemetry:
+    accessLog:
+      settings:
+        # Calendar subscription paths contain the full bearer credential.
+        - matches:
+            - "!has(request.host) || !request.host.matches('(?i)^famly-calendar[.]kantai[.]xyz[.]?(:[0-9]+)?$')"
+          sinks:
+            - type: File
+              file:
+                path: /dev/stdout
     metrics:
       prometheus:
         compression:
