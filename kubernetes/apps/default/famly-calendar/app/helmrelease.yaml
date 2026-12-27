@@ -81,12 +81,22 @@ spec:
             port: *port
     route:
       famly-calendar:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            path: /readyz
         hostnames:
           - famly-calendar.kantai.xyz
         parentRefs:
           - name: envoy-external
             namespace: network
         rules:
+          - matches:
+              - path:
+                  type: Exact
+                  value: /readyz
+            backendRefs:
+              - name: famly-calendar
+                port: *port
           - matches:
               - path:
                   type: RegularExpression
