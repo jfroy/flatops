@@ -101,6 +101,12 @@ spec:
               - path:
                   type: RegularExpression
                   value: '^/[0-9a-fA-F]{64}[.]ics$'
+            filters:
+              - type: RequestHeaderModifier
+                requestHeaderModifier:
+                  set:
+                    - name: X-Envoy-Original-Path
+                      value: /[redacted].ics
             backendRefs:
               - name: famly-calendar
                 port: *port
