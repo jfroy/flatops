@@ -26,7 +26,7 @@ spec:
           netronome:
             image:
               repository: ghcr.io/autobrr/netronome
-              tag: v0.17.0@sha256:6fca12258fd3290e532c49d6853f8078db4af8fd9602fe085168b812fffb14f5
+              tag: v0.17.1@sha256:31bbd3a278f37fbee67fedbdbc42c06a896827250bf15b9e78c66a8ed27c6b5e
             env:
               NETRONOME__DB_HOST: pg18vc-rw.database.svc.cluster.local
               NETRONOME__DB_NAME: netronome
