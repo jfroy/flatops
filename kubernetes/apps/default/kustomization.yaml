@@ -17,6 +17,7 @@ resources:
   # - ./docling/ks.yaml
   - ./esphome/ks.yaml
   - ./etampe/ks.yaml
+  - ./famly-calendar/ks.yaml
   - ./gluetun/ks.yaml
   - ./gpu-claim-templates/ks.yaml
   - ./holyarrs/ks.yaml
