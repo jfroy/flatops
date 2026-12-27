@@ -19,7 +19,7 @@ spec:
           famly-calendar:
             image:
               repository: ghcr.io/jfroy/famly-calendar
-              tag: 1.0.0@sha256:2ef72083fc1dde99b90dd99115fb9d1e7592e9b6033738e192210469de435660
+              tag: 1.1.0@sha256:bf5c6df06a54f7528c0c2a2740d2050fe34cd03f6e7457f7853c90faaf3df023
             env:
               HTTP_ADDR: ":8080"
               STATE_DIR: /data
@@ -94,3 +94,11 @@ spec:
             backendRefs:
               - name: famly-calendar
                 port: *port
+    serviceMonitor:
+      famly-calendar:
+        service:
+          identifier: famly-calendar
+        endpoints:
+          - port: http
+            path: /metrics
+            interval: 1m

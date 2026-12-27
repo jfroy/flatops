@@ -1,0 +1,40 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/operator.victoriametrics.com/vmrule_v1beta1.json
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: famly-calendar
+spec:
+  groups:
+    - name: famly-calendar
+      rules:
+        - alert: FamlyCalendarCredentialsRejected
+          expr: famly_calendar_credentials_rejected == 1
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: Famly rejected the calendar session
+            description: >-
+              Famly returned HTTP 401 or 403. Run famly-calendar login and refresh
+              session_json in OpenBao at kantai/famly-calendar. Preserve feed_key.
+
+        - alert: FamlyCalendarExportStale
+          expr: time() - famly_calendar_last_success_timestamp_seconds > 7 * 3600
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Famly calendar export is stale
+            description: >-
+              No snapshot has been saved in over seven hours. Check the exporter
+              logs for session, network, API or storage errors.
+
+        - alert: FamlyCalendarExporterAbsent
+          expr: absent_over_time(famly_calendar_last_success_timestamp_seconds[15m])
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: Famly calendar metrics are missing
+            description: Check the famly-calendar deployment and scrape target in default.
