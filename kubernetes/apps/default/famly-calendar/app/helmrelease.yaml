@@ -19,7 +19,7 @@ spec:
           famly-calendar:
             image:
               repository: ghcr.io/jfroy/famly-calendar
-              tag: 1.1.0@sha256:bf5c6df06a54f7528c0c2a2740d2050fe34cd03f6e7457f7853c90faaf3df023
+              tag: 1.1.2@sha256:62e7b87b8749f41ada8579d416268ccb874bad46da754bf8185937ebb66b6cf9
             env:
               HTTP_ADDR: ":8080"
               STATE_DIR: /data
