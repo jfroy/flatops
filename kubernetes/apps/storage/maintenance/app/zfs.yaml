@@ -22,7 +22,7 @@ spec:
                     operator: Exists
       containers:
         - name: maintenance
-          image: ghcr.io/jfroy/smarttest:1.2.0@sha256:63b76f5a45d366fa6c2f9c653c72478104f5da1e5230d5e921158efa4b908946
+          image: ghcr.io/jfroy/smarttest:1.3.0@sha256:b9a9c4095dbe34fb49f6ddc51d02ca2aeb0d7a31a11278f798644f10ad176974
           command: ["/usr/local/bin/maintenance"]
           args:
             - -mode=zfs
