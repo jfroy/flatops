@@ -49,6 +49,7 @@ spec:
             username: process.env.DOCKERHUB_USERNAME,
             password: process.env.DOCKERHUB_TOKEN,
           },
+          { matchHost: 'ghcr.io', maxRequestsPerSecond: 2 },
           { matchHost: 'kantai.xyz' },
           { matchHost: 'etincelle.cloud' },
         ],
