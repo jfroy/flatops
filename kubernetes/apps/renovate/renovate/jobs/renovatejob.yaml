@@ -42,6 +42,7 @@ spec:
         allowedUnsafeExecutions: ['mise'],
         platformCommit: 'enabled',
         internalHostAccess: 'block',
+        pinDigest: { automerge: true },
         hostRules: [
           {
             hostType: 'docker',
