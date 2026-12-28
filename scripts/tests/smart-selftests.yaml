@@ -68,3 +68,39 @@ tests:
       - expr: group by (instance, serial_number) (ALERTS{alertname="SmartSelfTestHistoryMissing",alertstate="firing"})
         eval_time: 60m
         exp_samples: [{labels: '{instance="node-b", serial_number="A"}', value: 1}]
+  - interval: 1m
+    input_series:
+      - series: 'smart_selftest_result{instance="node-a",serial_number="A",test_type="extended"}'
+        values: '1+0x115'
+      - series: 'smart_selftest_age_seconds{instance="node-a",serial_number="A",test_type="extended"}'
+        values: '-1+0x115'
+      - series: 'smart_selftest_running{instance="node-a",serial_number="A",test_type="extended"}'
+        values: '0 _x14 1 _x14 1 _x14 1 _x14 1 _x14 0'
+      - series: 'smart_selftest_result{instance="node-a",serial_number="A",test_type="short"}'
+        values: '1+0x115'
+      - series: 'smart_selftest_result{instance="node-a",serial_number="B",test_type="extended"}'
+        values: '2+0x115'
+      - series: 'smart_selftest_running{instance="node-a",serial_number="B",test_type="extended"}'
+        values: '1+0x115'
+      - series: 'smart_selftest_result{instance="node-b",serial_number="A",test_type="extended"}'
+        values: '1+0x115'
+      - series: 'smart_selftest_running{instance="node-b",serial_number="A",test_type="extended"}'
+        values: '1'
+    promql_expr_test:
+      - expr: count(ALERTS{alertname="SmartSelfTestInterrupted",alertstate="firing"})
+        eval_time: 10m
+        exp_samples: [{labels: '{}', value: 2}]
+      - expr: group by (instance, test_type) (ALERTS{alertname="SmartSelfTestInterrupted",alertstate="firing"})
+        eval_time: 65m
+        exp_samples:
+          - {labels: '{instance="node-a",test_type="short"}', value: 1}
+          - {labels: '{instance="node-b",test_type="extended"}', value: 1}
+      - expr: ALERTS{alertname="SmartSelfTestOverdue"}
+        eval_time: 65m
+        exp_samples: []
+      - expr: count(ALERTS{alertname="SmartSelfTestFailed",alertstate="firing"})
+        eval_time: 65m
+        exp_samples: [{labels: '{}', value: 1}]
+      - expr: count(ALERTS{alertname="SmartSelfTestInterrupted",alertstate="firing"})
+        eval_time: 85m
+        exp_samples: [{labels: '{}', value: 3}]
