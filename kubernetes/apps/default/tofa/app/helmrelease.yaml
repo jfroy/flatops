@@ -19,7 +19,7 @@ spec:
           tofa:
             image:
               repository: ghcr.io/tofatv/tofa
-              tag: 0.15.0@sha256:28d0d106c4cf14ce6c927830474970f1663a91934b6d5f403ff2d2df0142ff23
+              tag: 0.16.0@sha256:24c94bd0e9b475757f302d9852aa9630cbea6c4cf8dd4b16d05a708c541639fd
             env:
               ADVERTISED_LAN_IP:
                 valueFrom:
