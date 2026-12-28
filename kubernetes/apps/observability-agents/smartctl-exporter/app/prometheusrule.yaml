@@ -78,7 +78,11 @@ spec:
         # Each collector pushes a snapshot every 15 minutes. Only use the
         # latest outcome per serial and type so a successful retry clears it.
         - alert: SmartSelfTestInterrupted
-          expr: last_over_time(smart_selftest_result[45m]) == 1
+          expr: |
+            last_over_time(smart_selftest_result[45m]) == 1
+            unless on (instance, serial_number, test_type) (
+              last_over_time(smart_selftest_running[30m]) == 1
+            )
           for: 5m
           labels:
             severity: warning
@@ -96,9 +100,14 @@ spec:
         - alert: SmartSelfTestOverdue
           # Allow for scheduling jitter and extended tests taking more than a day.
           expr: |
-            last_over_time(smart_selftest_age_seconds{test_type="short"}[45m]) > 9 * 86400
-            or last_over_time(smart_selftest_age_seconds{test_type="extended"}[45m]) > 100 * 86400
-            or last_over_time(smart_selftest_age_seconds[45m]) < 0
+            (
+              last_over_time(smart_selftest_age_seconds{test_type="short"}[45m]) > 9 * 86400
+              or last_over_time(smart_selftest_age_seconds{test_type="extended"}[45m]) > 100 * 86400
+              or last_over_time(smart_selftest_age_seconds[45m]) < 0
+            )
+            unless on (instance, serial_number, test_type) (
+              last_over_time(smart_selftest_running[30m]) == 1
+            )
           for: 1h
           labels:
             severity: warning
