@@ -125,6 +125,12 @@ spec:
             silo:
               - path: /etc/silo-peer-geo
                 readOnly: true
+      artwork:
+        existingClaim: silo-artwork
+        advancedMounts:
+          silo:
+            silo:
+              - path: /var/lib/silo-artwork
       ca-certificates:
         type: configMap
         name: cluster-ca-certificates.crt
