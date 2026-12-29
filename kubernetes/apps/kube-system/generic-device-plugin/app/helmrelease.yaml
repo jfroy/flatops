@@ -27,7 +27,7 @@ spec:
           generic-device-plugin:
             image:
               repository: ghcr.io/squat/generic-device-plugin
-              tag: latest@sha256:3fbd3eb7cd66fb80d15bd649c171c510db6bc1c9e7658a9ad507b90a0bf8101d
+              tag: latest@sha256:53898d86f5924e28739db357e2bfb08c48556cb2a52da1bf43d3a3d0c7b4ca48
             args:
               - --config=/config/config.yaml
             ports:
