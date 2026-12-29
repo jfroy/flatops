@@ -18,7 +18,7 @@ spec:
           multus-routes:
             image:
               repository: docker.io/nicolaka/netshoot
-              tag: v0.14@sha256:7f08c4aff13ff61a35d30e30c5c1ea8396eac6ab4ce19fd02d5a4b3b5d0d09a2
+              tag: v0.17@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
             command:
               - /bin/sh
               - -ec
