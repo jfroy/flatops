@@ -33,6 +33,8 @@ spec:
                   secretKeyRef:
                     name: silo-valkey
                     key: REDIS_URL
+              SILO_ARTWORK_PATH: /var/lib/silo-artwork/data
+              SILO_ARTWORK_STORAGE: local
               SILO_CONFIG: >-
                 {"apiVersion":1,"ai_providers":{"litellm":{"type":"custom","name":"LiteLLM",
                 "base_url":"http://litellm.litellm.svc.cluster.local:4000/v1",
