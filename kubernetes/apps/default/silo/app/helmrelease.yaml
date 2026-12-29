@@ -30,12 +30,29 @@ spec:
                 table inet silo {
                   chain input {
                     type filter hook input priority filter; policy accept;
-                    iifname "net1" tcp flags & (syn | ack) == syn drop
+                    iifname "net1" ip saddr 10.1.0.0/16 ip saddr != 10.1.0.1 ip daddr 10.1.2.5 udp dport 8094 accept
+                    udp dport 8094 drop
+                    iifname "net1" ct state established,related accept
+                    iifname "net1" meta l4proto { icmp, ipv6-icmp } accept
+                    iifname "net1" udp dport 41644 accept
+                    iifname "net1" drop
+                  }
+                  chain output {
+                    type filter hook output priority filter; policy accept;
+                    oifname "net1" ip daddr 10.1.0.0/16 ip daddr != 10.1.0.1 udp sport 8094 accept
+                    udp sport 8094 drop
+                    # NAT-PMP public address and UDP map requests only. The internal port follows four header bytes.
+                    ip daddr 10.1.0.1 udp dport 5351 @th,64,16 0x0000 accept
+                    ip daddr 10.1.0.1 udp dport 5351 @th,64,16 0x0001 @th,96,16 41644 accept
+                    udp dport { 1900, 5351 } drop
                   }
                 }
                 EOF
                 ip route replace 10.0.0.0/8 via "$gw" dev eth0
                 ip route replace 10.1.0.1/32 dev net1
+                # Wildcard UDP sockets need a LAN source before the Multus source-based rule can match.
+                ip route replace 10.1.0.0/16 dev net1 src 10.1.2.5 table 8094
+                ip rule add pref 100 to 10.1.0.0/16 ipproto udp lookup 8094
                 ip route replace default via 10.1.0.1 dev net1
             securityContext:
               runAsUser: 0
