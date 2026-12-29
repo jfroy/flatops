@@ -18,7 +18,7 @@ spec:
           collector:
             image:
               repository: ghcr.io/starosdev/scrutiny
-              tag: 1.82.0-collector@sha256:b3cd3e527c225b692ac62c4ab578d72ff3d5ab20c3e187619bda542e37b7a172
+              tag: 2.5.0-collector@sha256:e60cb697a222652a1d28ebdf6f727053b90630041cbecba9f6b6666b040320c3
             env:
               COLLECTOR_API_ENDPOINT: http://scrutiny.observability.svc.cluster.local:8080
               COLLECTOR_CRON_SCHEDULE: "0 * * * *"
