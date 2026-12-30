@@ -68,6 +68,16 @@ spec:
       value: user-SipHYZLL2DTp6kSvP2CowPR2
     - name: OPENAI_IDENTITY_TOKEN_FILE
       value: /var/run/secrets/inference/openai
+    - name: ANTHROPIC_FEDERATION_RULE_ID
+      value: fdrl_01Mx7uYDmBL7cwEeHvUoHfS1
+    - name: ANTHROPIC_ORGANIZATION_ID
+      value: 5ea01672-5c2a-432f-99f3-78ea2d11a282
+    - name: ANTHROPIC_SERVICE_ACCOUNT_ID
+      value: svac_011ASjihAr59CQ9Jy3ZfkF7o
+    - name: ANTHROPIC_FEDERATION_WORKSPACE_ID
+      value: wrkspc_01MMHtAxBuxdAgK3dwYydyVb
+    - name: ANTHROPIC_IDENTITY_TOKEN_FILE
+      value: /var/run/secrets/inference/anthropic
     - name: GENERIC_AUTHORIZATION_ENDPOINT
       value: https://pid.kantai.xyz/authorize
     - name: GENERIC_CLIENT_ID
@@ -113,6 +123,10 @@ spec:
               audience: https://api.openai.com/v1
               expirationSeconds: 3600
               path: openai
+          - serviceAccountToken:
+              audience: https://api.anthropic.com
+              expirationSeconds: 600
+              path: anthropic
     - name: tmp
       emptyDir:
         sizeLimit: 500Mi
