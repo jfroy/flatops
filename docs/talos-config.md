@@ -19,7 +19,8 @@ all/
   60-containerd.yaml           # CRICustomizationConfig — named, one doc per concern
   70-volumes.yaml              # UserVolumeConfig — named
 control-plane/
-  10-control-plane.yaml        # cluster.etcd + every Kube*Config singleton
+  10-control-plane.yaml        # every Kube*Config singleton
+  20-etcd.yaml.tpl             # cluster.etcd, or EtcdMemberConfig on Talos 1.15+
 node/<host>/
   10-node.yaml                 # UnattendedInstallConfig, KubeNodeConfig, SysctlConfig
   20-network.yaml              # DHCPv4Config + LinkConfig — named
