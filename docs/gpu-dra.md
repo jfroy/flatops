@@ -9,8 +9,8 @@ lives in the privileged `nvidia-system` namespace.
 | Component | Source | Role |
 | --- | --- | --- |
 | `dra-driver-nvidia-gpu` | `oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu` (kubernetes-sigs) | Kubelet plugin publishing the `gpu.nvidia.com` ResourceSlice and preparing CDI specs |
-| `gpu-operator` | `oci://nvcr.io/nvidia/cloud-native-charts/gpu-operator` | GPU feature discovery, driver/toolkit validator, dcgm-exporter. Device plugin **disabled** |
-| Talos extensions | `talos/schematics/kantai1.yaml` | Driver (`nvidia-open-gpu-kernel-modules`) and container toolkit; driver root `/usr/local` |
+| `gpu-operator` | `oci://nvcr.io/nvidia/cloud-native-charts/gpu-operator` | GPU feature discovery, driver/toolkit validator, dcgm-exporter, and the container toolkit as an NRI plugin. Device plugin **disabled** |
+| Talos extensions | `talos/schematics/kantai1.yaml` | Driver (`nvidia-open-gpu-kernel-modules`); driver root `/usr/local` |
 | `any-nvidia-gpu` | `kubernetes/apps/default/gpu-claim-templates` | Namespace-scoped `ResourceClaimTemplate` every GPU pod references |
 
 ## Why the standalone chart and not gpu-operator's GPUCluster CR
@@ -54,6 +54,15 @@ wait for a plugin that never arrives.
 **Driver-root coherence.** `nvidiaDriverRoot` and gpu-operator
 `hostPaths.driverInstallDir` are both `/usr/local`. AICR relaxes the equality
 rule for preinstalled drivers, but keeping them equal costs nothing.
+
+**Container toolkit from gpu-operator.** From Talos 1.15 the
+`nvidia-container-toolkit` extension no longer ships the toolkit or the `nvidia`
+containerd runtime, so gpu-operator installs the toolkit and runs it as an NRI
+plugin (`cdi.nriPluginEnabled: true`). The operator then drops the `nvidia`
+RuntimeClass and requests management devices for its own pods through an NRI
+annotation. `toolkit.installDir` is `/var/lib/nvidia` because the default,
+`/usr/local/nvidia`, is read-only on Talos. DRA workloads do not use any of
+this: containerd injects their CDI devices itself.
 
 **Sharing.** The device plugin's `replicas: 8` time-slicing has no equivalent
 in the DRA driver's `sharing.strategy`, which only sets the CUDA time-slice
