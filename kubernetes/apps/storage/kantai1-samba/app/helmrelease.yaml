@@ -21,7 +21,7 @@ spec:
           smbd:
             image:
               repository: ghcr.io/jfroy/samba
-              tag: 4.25.3@sha256:5b8151cec797eb96bcfd8f446dd4b6b3e0a7278e34d0491f13427266e13d5133
+              tag: 4.25.4@sha256:370b8b9383d1a1c70c7cf529daece49519237432fd8c34166514b27aae70dbd6
             env:
               SAMBA_CONTAINER_ID: default
               SAMBA_SPECIFICS: daemon_cli_debug_output
