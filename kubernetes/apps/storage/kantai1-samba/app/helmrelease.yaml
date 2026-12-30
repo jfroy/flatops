@@ -26,6 +26,13 @@ spec:
               SAMBA_CONTAINER_ID: default
               SAMBA_SPECIFICS: daemon_cli_debug_output
               SAMBACC_CONFIG: /config/config.yaml:/config/users.json
+            probes:
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 445
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
