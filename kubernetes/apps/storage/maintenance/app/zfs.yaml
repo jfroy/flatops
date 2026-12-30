@@ -28,7 +28,13 @@ spec:
           command: ["/usr/local/bin/maintenance"]
           args:
             - -mode=zfs
+            - -instance=$(NODE_NAME)
+            - -url=http://vmagent-kantai.observability.svc:8429/api/v1/import/prometheus
           env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
             - name: HOLIDAY_CALENDAR_URL
               value: https://www.calendarlabs.com/ical-calendar/ics/76/US_Holidays.ics
             - name: SCHOOL_CALENDAR_URL
