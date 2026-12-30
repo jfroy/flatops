@@ -3,6 +3,8 @@ apiVersion: apps/v1
 kind: DaemonSet
 metadata:
   name: &app zfs-maintenance
+  annotations:
+    reloader.stakater.com/auto: "true"
 spec:
   selector:
     matchLabels:
@@ -22,10 +24,18 @@ spec:
                     operator: Exists
       containers:
         - name: maintenance
-          image: ghcr.io/jfroy/smarttest:1.3.0@sha256:b9a9c4095dbe34fb49f6ddc51d02ca2aeb0d7a31a11278f798644f10ad176974
+          image: ghcr.io/jfroy/smarttest:1.4.0@sha256:279efe41372d211471e0194f2678c676e9c75c2e547c04fcb53d3ec0f7f7bd5f
           command: ["/usr/local/bin/maintenance"]
           args:
             - -mode=zfs
+          env:
+            - name: HOLIDAY_CALENDAR_URL
+              value: https://www.calendarlabs.com/ical-calendar/ics/76/US_Holidays.ics
+            - name: SCHOOL_CALENDAR_URL
+              valueFrom:
+                secretKeyRef:
+                  name: storage-maintenance
+                  key: school_calendar_url
           securityContext:
             privileged: true
             readOnlyRootFilesystem: true
