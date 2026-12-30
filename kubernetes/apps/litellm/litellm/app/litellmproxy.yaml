@@ -9,6 +9,8 @@ spec:
   image: ghcr.io/berriai/litellm:1.117.0-rc.1@sha256:ecea8e461ef43e24aba9c03e643a7a75d4b61a0717e5c449fece1161ef8ef044
   replicas: 1
   applyMode: api
+  serviceAccountName: litellm
+  automountServiceAccountToken: false
   podAnnotations:
     reloader.stakater.com/auto: "true"
   apiAccess:
@@ -60,6 +62,12 @@ spec:
       value: https://s3.kantai.xyz
     - name: PROXY_BASE_URL
       value: https://litellm.kantai.xyz
+    - name: OPENAI_IDENTITY_PROVIDER_ID
+      value: idp_HH7ydq4qp4jE5YVyYSpmB62S
+    - name: OPENAI_SERVICE_ACCOUNT_ID
+      value: user-SipHYZLL2DTp6kSvP2CowPR2
+    - name: OPENAI_IDENTITY_TOKEN_FILE
+      value: /var/run/secrets/inference/openai
     - name: GENERIC_AUTHORIZATION_ENDPOINT
       value: https://pid.kantai.xyz/authorize
     - name: GENERIC_CLIENT_ID
@@ -97,6 +105,14 @@ spec:
     - secretRef:
         name: litellm-s3-obc
   volumes:
+    - name: inference
+      projected:
+        defaultMode: 0440
+        sources:
+          - serviceAccountToken:
+              audience: https://api.openai.com/v1
+              expirationSeconds: 3600
+              path: openai
     - name: tmp
       emptyDir:
         sizeLimit: 500Mi
@@ -118,6 +134,9 @@ spec:
         secretName: litellm-pg-identity
         defaultMode: 0440
   volumeMounts:
+    - name: inference
+      mountPath: /var/run/secrets/inference
+      readOnly: true
     - name: tmp
       mountPath: /tmp
     - name: cache
