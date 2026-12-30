@@ -2,6 +2,7 @@ min_version = "2026.11.3"
 monorepo_root = true
 
 [tools]
+"aqua:siderolabs/talos" = "1.15.0"
 "github:postfinance/topf" = "v0.7.0"
 sops = "3.13.3"
 
@@ -11,6 +12,7 @@ shell = "bash -euo pipefail -c"
 
 [monorepo]
 config_roots = ["talos"]
+lockfile = true
 
 [settings]
 task.quiet = true
