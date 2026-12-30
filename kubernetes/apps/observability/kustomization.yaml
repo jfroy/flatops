@@ -12,6 +12,7 @@ resources:
   - ./gatus-sidecar/ks.yaml
   - ./grafana/ks.yaml
   # - ./idrac-exporter/ks.yaml
+  - ./jwks-exporter/ks.yaml
   - ./kite/ks.yaml
   - ./kube-prometheus-stack/ks.yaml
   - ./netronome/ks.yaml
