@@ -31,24 +31,22 @@ spec:
           env:
             - name: HOLIDAY_CALENDAR_URL
               value: https://www.calendarlabs.com/ical-calendar/ics/76/US_Holidays.ics
+            - name: SCHOOL_CALENDAR_URL
+              valueFrom:
+                secretKeyRef:
+                  name: storage-maintenance
+                  key: school_calendar_url
           securityContext:
             privileged: true
             readOnlyRootFilesystem: true
             runAsUser: 0
           volumeMounts:
-            - name: calendar
-              mountPath: /etc/maintenance
-              readOnly: true
             - name: host
               mountPath: /host
               readOnly: true
             - name: state
               mountPath: /var/lib/kabbie
       volumes:
-        - name: calendar
-          secret:
-            secretName: storage-maintenance
-            defaultMode: 0400
         - name: host
           hostPath:
             path: /
