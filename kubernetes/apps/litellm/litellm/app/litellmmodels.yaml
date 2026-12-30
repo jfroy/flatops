@@ -59,9 +59,8 @@ spec:
   modelName: gpt-6.2-sol
   params:
     model: openai/gpt-6.2-sol
-    apiKeyRef:
-      name: litellm
-      key: OPENAI_API_KEY
+    additional:
+      api_key: ""
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
 apiVersion: litellm.home-operations.com/v1alpha1
@@ -73,9 +72,8 @@ spec:
   modelName: gpt-6.2-astra
   params:
     model: openai/gpt-6.2-astra
-    apiKeyRef:
-      name: litellm
-      key: OPENAI_API_KEY
+    additional:
+      api_key: ""
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
 apiVersion: litellm.home-operations.com/v1alpha1
@@ -87,9 +85,8 @@ spec:
   modelName: gpt-6.1-terra
   params:
     model: openai/gpt-6.1-terra
-    apiKeyRef:
-      name: litellm
-      key: OPENAI_API_KEY
+    additional:
+      api_key: ""
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
 apiVersion: litellm.home-operations.com/v1alpha1
@@ -101,9 +98,8 @@ spec:
   modelName: gpt-6-luna
   params:
     model: openai/gpt-6-luna
-    apiKeyRef:
-      name: litellm
-      key: OPENAI_API_KEY
+    additional:
+      api_key: ""
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
 apiVersion: litellm.home-operations.com/v1alpha1
@@ -115,9 +111,8 @@ spec:
   modelName: text-embedding-3-small
   params:
     model: openai/text-embedding-3-small
-    apiKeyRef:
-      name: litellm
-      key: OPENAI_API_KEY
+    additional:
+      api_key: ""
   info:
     mode: embedding
 ---
