@@ -24,11 +24,17 @@ spec:
                     operator: Exists
       containers:
         - name: maintenance
-          image: ghcr.io/jfroy/smarttest:1.4.0@sha256:279efe41372d211471e0194f2678c676e9c75c2e547c04fcb53d3ec0f7f7bd5f
+          image: ghcr.io/jfroy/smarttest:1.5.0@sha256:80630e6220c30ecc4c69780a28cc9754ee1133e303e03bda827f811e27593ca9
           command: ["/usr/local/bin/maintenance"]
           args:
             - -mode=zfs
+            - -instance=$(NODE_NAME)
+            - -url=http://vmagent-kantai.observability.svc:8429/api/v1/import/prometheus
           env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
             - name: HOLIDAY_CALENDAR_URL
               value: https://www.calendarlabs.com/ical-calendar/ics/76/US_Holidays.ics
             - name: SCHOOL_CALENDAR_URL
