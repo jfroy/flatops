@@ -24,10 +24,11 @@ spec:
                     operator: Exists
       containers:
         - name: maintenance
-          image: ghcr.io/jfroy/smarttest:1.5.0@sha256:80630e6220c30ecc4c69780a28cc9754ee1133e303e03bda827f811e27593ca9
+          image: ghcr.io/jfroy/smarttest:1.6.0@sha256:c02312fc35751953b005d0986ea7d7bcec3c0dddbe27080320dfe7d57be68462
           command: ["/usr/local/bin/maintenance"]
           args:
             - -mode=zfs
+            - -zfs-aware
             - -instance=$(NODE_NAME)
             - -url=http://vmagent-kantai.observability.svc:8429/api/v1/import/prometheus
           env:
