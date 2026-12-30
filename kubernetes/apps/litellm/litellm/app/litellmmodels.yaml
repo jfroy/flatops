@@ -9,10 +9,8 @@ spec:
   modelName: claude-sonnet-5-5
   params:
     model: anthropic/claude-sonnet-5-5
-    apiKeyRef:
-      name: litellm
-      key: ANTHROPIC_API_KEY
     additional:
+      api_key: ""
       rust: true
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
@@ -25,10 +23,8 @@ spec:
   modelName: claude-opus-5-5
   params:
     model: anthropic/claude-opus-5-5
-    apiKeyRef:
-      name: litellm
-      key: ANTHROPIC_API_KEY
     additional:
+      api_key: ""
       rust: true
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
@@ -41,10 +37,8 @@ spec:
   modelName: claude-fable-5-2
   params:
     model: anthropic/claude-fable-5-2
-    apiKeyRef:
-      name: litellm
-      key: ANTHROPIC_API_KEY
     additional:
+      api_key: ""
       rust: true
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
