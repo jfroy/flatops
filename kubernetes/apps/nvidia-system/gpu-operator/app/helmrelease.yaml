@@ -14,6 +14,9 @@ spec:
   upgrade:
     disableOpenAPIValidation: true
   values:
+    cdi:
+      enabled: true
+      nriPluginEnabled: true
     dcgmExporter:
       # Mounts the SA token the DRA pod mapping needs; see docs/gpu-dra.md.
       enablePodUID: true
@@ -38,7 +41,8 @@ spec:
     nfd:
       enabled: false
     toolkit:
-      enabled: false
+      enabled: true
+      installDir: /var/lib/nvidia
   postRenderers:
     - kustomize:
         patches:
