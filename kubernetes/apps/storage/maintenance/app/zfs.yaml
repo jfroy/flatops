@@ -3,6 +3,8 @@ apiVersion: apps/v1
 kind: DaemonSet
 metadata:
   name: &app zfs-maintenance
+  annotations:
+    reloader.stakater.com/auto: "true"
 spec:
   selector:
     matchLabels:
@@ -26,17 +28,27 @@ spec:
           command: ["/usr/local/bin/maintenance"]
           args:
             - -mode=zfs
+          env:
+            - name: HOLIDAY_CALENDAR_URL
+              value: https://www.calendarlabs.com/ical-calendar/ics/76/US_Holidays.ics
           securityContext:
             privileged: true
             readOnlyRootFilesystem: true
             runAsUser: 0
           volumeMounts:
+            - name: calendar
+              mountPath: /etc/maintenance
+              readOnly: true
             - name: host
               mountPath: /host
               readOnly: true
             - name: state
               mountPath: /var/lib/kabbie
       volumes:
+        - name: calendar
+          secret:
+            secretName: storage-maintenance
+            defaultMode: 0400
         - name: host
           hostPath:
             path: /
