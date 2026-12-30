@@ -34,3 +34,19 @@ spec:
           for: 10m
           labels:
             severity: warning
+        - alert: LitellmProviderAuthenticationFailed
+          annotations:
+            summary: "LiteLLM received repeated authentication or permission errors from {{ $labels.api_provider }}."
+            description: >-
+              Check the provider's federation rule and inference permissions for
+              system:serviceaccount:litellm:litellm. Compare the uploaded JWKS with
+              kantai's /openid/v1/jwks and check for duplicate mappings. If the signing
+              key changed, also check the other inference provider and OpenBao.
+          expr: |
+            sum by (api_provider) (
+              increase(litellm_deployment_failure_responses_total{
+                namespace="litellm", api_provider=~"openai|anthropic", exception_status=~"401|403"
+              }[10m])
+            ) >= 2
+          labels:
+            severity: warning
