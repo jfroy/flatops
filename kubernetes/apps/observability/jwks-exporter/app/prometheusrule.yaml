@@ -1,0 +1,34 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: jwks-exporter
+spec:
+  groups:
+    - name: kubernetes.jwks
+      rules:
+        - alert: KubernetesServiceAccountJWKSChanged
+          expr: min by (apiserver) (kantai_jwks_matches) == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "ServiceAccount issuer or signing keys changed on {{ $labels.apiserver }}"
+            description: >-
+              Verify the rotation before changing trust. Check all control planes,
+              OpenBao, OpenAI and Anthropic before updating the Git pins.
+            runbook_url: &runbook https://github.com/jfroy/flatops/blob/main/docs/service-account-jwks.md
+        - alert: KubernetesServiceAccountJWKSProbeFailed
+          expr: |
+            max by (apiserver) (kantai_jwks_probe_success) == 0
+            or absent(kantai_jwks_probe_success)
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: Kubernetes signing key monitoring is incomplete
+            description: >-
+              Check jwks-exporter, its scrape target and API connectivity.
+              A failed check cannot establish whether signing keys have changed.
+            runbook_url: *runbook

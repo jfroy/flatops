@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: jwks-exporter
+spec:
+  path: ./kubernetes/apps/observability/jwks-exporter/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: jwks-exporter
+  interval: 1h
+  retryInterval: 2m
+  timeout: 5m
