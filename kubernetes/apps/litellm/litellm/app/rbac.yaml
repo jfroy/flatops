@@ -3,3 +3,9 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: litellm-key-push
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: litellm
+automountServiceAccountToken: false
