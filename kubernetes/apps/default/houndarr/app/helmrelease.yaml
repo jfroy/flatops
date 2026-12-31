@@ -21,7 +21,7 @@ spec:
           houndarr:
             image:
               repository: ghcr.io/av1155/houndarr
-              tag: v1.14.0@sha256:a6c3ae077570efc837795b6acceaab27311db2f6e52fc73b1673e10f4d9a9dab
+              tag: v1.15.0@sha256:45da73bdf2fcfec89016ace307a456aa84eef154ada36d5d7605a8ec1850c560
             env:
               HOUNDARR_SECURE_COOKIES: "true"
               HOUNDARR_TRUSTED_PROXIES: 10.11.0.0/16
