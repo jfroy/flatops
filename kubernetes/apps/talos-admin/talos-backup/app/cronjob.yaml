@@ -4,7 +4,7 @@ kind: CronJob
 metadata:
   name: talos-backup
 spec:
-  schedule: "30 0 * * *"
+  schedule: "15 0 * * *"
   jobTemplate:
     spec:
       template:
