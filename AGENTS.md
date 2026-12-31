@@ -137,6 +137,10 @@ Both default to unset. Add either one only when there is a specific reason to, a
 
 `photon` shows both exceptions together: its liveness and readiness probes are bare `httpGet`, its startup probe raises `failureThreshold` to 720 for a two-hour startup budget while the geocoding index loads, and it declares `memory` requests and limits (4Gi/10Gi) for that index. See `kubernetes/apps/default/photon/app/helmrelease.yaml`.
 
+**When kantai1 is down:**
+
+kantai1 has most of the CPU, the GPU, `reservoir` and every Ceph OSD, so apps that use any of those stop with it. kantai3 is capped with `maxPods: 80`, and set `priorityClassName: system-cluster-critical` only on services the cluster needs without kantai1: Flux, DNS, ingress, secrets, operators, `pg18vc` and pocket-id. They preempt other pods on a full kantai3; everything else stays Pending until kantai1 returns. Raise the cap when the essential set outgrows it.
+
 **`externalsecret.yaml` key points:**
 
 - `ClusterSecretStore` name: `openbao`.

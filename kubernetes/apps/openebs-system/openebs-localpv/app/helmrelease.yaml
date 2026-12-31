@@ -14,6 +14,7 @@ spec:
       imageRegistry: quay.io/
     localpv:
       basePath: /var/mnt/openebs
+      priorityClassName: system-cluster-critical
     hostpathClass:
       name: openebs-hostpath
     analytics:

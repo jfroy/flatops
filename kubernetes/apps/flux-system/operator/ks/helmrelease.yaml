@@ -13,6 +13,7 @@ spec:
     name: flux-operator
     namespace: flux-system
   values:
+    priorityClassName: system-cluster-critical
     resources:
       limits: null
     serviceMonitor:

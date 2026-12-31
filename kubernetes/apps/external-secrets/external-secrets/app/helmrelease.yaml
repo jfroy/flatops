@@ -13,6 +13,7 @@ spec:
     certController:
       podDisruptionBudget:
         enabled: false
+      priorityClassName: system-cluster-critical
     extendedMetricLabels: true
     grafanaDashboard:
       enabled: true
@@ -20,6 +21,7 @@ spec:
       enabled: true
     podDisruptionBudget:
       enabled: false
+    priorityClassName: system-cluster-critical
     serviceMonitor:
       enabled: true
       interval: 1m
@@ -44,3 +46,4 @@ spec:
       lookaheadInterval: 240h # 10d
       podDisruptionBudget:
         enabled: false
+      priorityClassName: system-cluster-critical
