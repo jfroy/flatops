@@ -153,7 +153,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "count(group by (hostname, gpu, UUID) (DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\"}))",
+          "expr": "count(group by (hostname, gpu, UUID) (DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\"}))",
           "instant": true,
           "legendFormat": "",
           "range": false,
@@ -220,7 +220,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "count(group by (hostname, gpu, dra_claim_namespace, dra_claim_name) (DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\", dra_claim_name!=\"\"}))",
+          "expr": "count(group by (hostname, gpu, dra_claim_namespace, dra_claim_name) (DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\", dra_claim_name!=\"\"}))",
           "instant": true,
           "legendFormat": "",
           "range": false,
@@ -287,7 +287,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "count(group by (namespace, pod) (DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}))",
+          "expr": "count(group by (namespace, pod) (DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}))",
           "instant": true,
           "legendFormat": "",
           "range": false,
@@ -362,7 +362,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "avg(max by (hostname, gpu) (DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\"}))",
+          "expr": "avg(max by (hostname, gpu) (DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\"}))",
           "instant": true,
           "legendFormat": "",
           "range": false,
@@ -437,7 +437,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(max by (hostname, gpu) (DCGM_FI_DEV_POWER_USAGE{hostname=~\"$host\", gpu=~\"$gpu\"}))",
+          "expr": "sum(max by (hostname, gpu) (DCGM_FI_DEV_BOARD_POWER_WATTS{hostname=~\"$host\", gpu=~\"$gpu\"}))",
           "legendFormat": "",
           "range": true,
           "refId": "A"
@@ -503,7 +503,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(max by (hostname, gpu) (increase(DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION{hostname=~\"$host\", gpu=~\"$gpu\"}[1h]))) / 3600000",
+          "expr": "sum(max by (hostname, gpu) (increase(DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL{hostname=~\"$host\", gpu=~\"$gpu\"}[1h]))) / 3600",
           "legendFormat": "1h",
           "range": true,
           "refId": "A"
@@ -514,7 +514,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(max by (hostname, gpu) (increase(DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION{hostname=~\"$host\", gpu=~\"$gpu\"}[24h]))) / 3600000",
+          "expr": "sum(max by (hostname, gpu) (increase(DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL{hostname=~\"$host\", gpu=~\"$gpu\"}[24h]))) / 3600",
           "legendFormat": "24h",
           "range": true,
           "refId": "B"
@@ -581,7 +581,7 @@
               },
               {
                 "id": "max",
-                "value": 100
+                "value": 1
               },
               {
                 "id": "min",
@@ -589,7 +589,7 @@
               },
               {
                 "id": "unit",
-                "value": "percent"
+                "value": "percentunit"
               }
             ]
           },
@@ -608,7 +608,7 @@
               },
               {
                 "id": "max",
-                "value": 100
+                "value": 1
               },
               {
                 "id": "min",
@@ -616,19 +616,19 @@
               },
               {
                 "id": "unit",
-                "value": "percent"
+                "value": "percentunit"
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "GPU Mem MiB"
+              "options": "GPU Mem"
             },
             "properties": [
               {
                 "id": "unit",
-                "value": "mbytes"
+                "value": "bytes"
               }
             ]
           },
@@ -652,7 +652,7 @@
             "properties": [
               {
                 "id": "unit",
-                "value": "percent"
+                "value": "percentunit"
               },
               {
                 "id": "min",
@@ -660,7 +660,7 @@
               },
               {
                 "id": "max",
-                "value": 100
+                "value": 1
               }
             ]
           },
@@ -672,7 +672,7 @@
             "properties": [
               {
                 "id": "unit",
-                "value": "percent"
+                "value": "percentunit"
               },
               {
                 "id": "min",
@@ -680,7 +680,7 @@
               },
               {
                 "id": "max",
-                "value": 100
+                "value": 1
               }
             ]
           }
@@ -719,7 +719,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_GPU_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
+          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_GPU_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
           "format": "table",
           "instant": true,
           "legendFormat": "",
@@ -732,7 +732,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_GPU_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}) / on(hostname, gpu) group_left() count by (hostname, gpu) (group by (hostname, gpu, namespace, pod, container) (DCGM_FI_DEV_GPU_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", pod!=\"\"}))",
+          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_GPU_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}) / on(hostname, gpu) group_left() count by (hostname, gpu) (group by (hostname, gpu, namespace, pod, container) (DCGM_FI_DEV_GPU_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", pod!=\"\"}))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -746,7 +746,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_FB_USED{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
+          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_FB_USED_BYTES{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -760,7 +760,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_ENC_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
+          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_ENC_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -774,7 +774,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_DEC_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
+          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_DEC_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -788,7 +788,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_POWER_USAGE{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
+          "expr": "max by (hostname, gpu, dra_claim_name, modelName, namespace, pod, container) (DCGM_FI_DEV_BOARD_POWER_WATTS{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -834,7 +834,7 @@
               "container": "Container",
               "Value #GPU": "GPU Util %",
               "Value #FAIR": "Fair-share %",
-              "Value #MEM": "GPU Mem MiB",
+              "Value #MEM": "GPU Mem",
               "Value #ENC": "ENC %",
               "Value #DEC": "DEC %",
               "Value #PWR": "Power W",
@@ -857,7 +857,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "max": 100,
+          "max": 1,
           "min": 0,
           "thresholds": {
             "mode": "absolute",
@@ -868,15 +868,15 @@
               },
               {
                 "color": "#EAB839",
-                "value": 60
+                "value": 0.6
               },
               {
                 "color": "red",
-                "value": 90
+                "value": 0.9
               }
             ]
           },
-          "unit": "percent"
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -919,7 +919,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "topk(10, max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_GPU_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}) / on(hostname, gpu) group_left() count by (hostname, gpu) (group by (hostname, gpu, namespace, pod, container) (DCGM_FI_DEV_GPU_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", pod!=\"\"})))",
+          "expr": "topk(10, max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_GPU_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}) / on(hostname, gpu) group_left() count by (hostname, gpu) (group by (hostname, gpu, namespace, pod, container) (DCGM_FI_DEV_GPU_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", pod!=\"\"})))",
           "instant": true,
           "legendFormat": "{{namespace}}/{{pod}} ({{container}}) · {{hostname}} GPU{{gpu}}",
           "range": false,
@@ -951,7 +951,7 @@
               }
             ]
           },
-          "unit": "mbytes"
+          "unit": "bytes"
         },
         "overrides": []
       },
@@ -994,7 +994,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "topk(10, max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_FB_USED{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}))",
+          "expr": "topk(10, max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_FB_USED_BYTES{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}))",
           "instant": true,
           "legendFormat": "{{namespace}}/{{pod}} ({{container}}) · {{hostname}} GPU{{gpu}}",
           "range": false,
@@ -1049,7 +1049,7 @@
             }
           },
           "mappings": [],
-          "max": 100,
+          "max": 1,
           "min": 0,
           "thresholds": {
             "mode": "absolute",
@@ -1060,7 +1060,7 @@
               }
             ]
           },
-          "unit": "percent"
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -1098,7 +1098,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_GPU_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
+          "expr": "max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_GPU_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"})",
           "legendFormat": "{{namespace}}/{{pod}}/{{container}} · {{hostname}} GPU{{gpu}}",
           "range": true,
           "refId": "A"
@@ -1203,7 +1203,7 @@
           "editorMode": "code",
           "range": true,
           "refId": "A",
-          "expr": "count by (hostname, gpu) (group by (hostname, gpu, dra_claim_name) (DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\", dra_claim_name!=\"\"}))",
+          "expr": "count by (hostname, gpu) (group by (hostname, gpu, dra_claim_name) (DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\", dra_claim_name!=\"\"}))",
           "legendFormat": "{{hostname}} GPU{{gpu}}"
         }
       ],
@@ -1268,7 +1268,7 @@
           },
           "decimals": 2,
           "mappings": [],
-          "max": 100,
+          "max": 1,
           "min": 0,
           "thresholds": {
             "mode": "absolute",
@@ -1279,7 +1279,7 @@
               }
             ]
           },
-          "unit": "percent"
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -1315,7 +1315,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_GPU_UTIL{hostname=~\"$host\", gpu=~\"$gpu\"})",
+          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_GPU_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\"})",
           "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
           "range": true,
           "refId": "A"
@@ -1415,7 +1415,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_PROF_PIPE_TENSOR_ACTIVE{hostname=~\"$host\", gpu=~\"$gpu\"})",
+          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_PROF_TENSOR_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\"})",
           "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
           "range": true,
           "refId": "A"
@@ -1515,7 +1515,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_PROF_GR_ENGINE_ACTIVE{hostname=~\"$host\", gpu=~\"$gpu\"})",
+          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_PROF_GR_ENGINE_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\"})",
           "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
           "range": true,
           "refId": "A"
@@ -1615,7 +1615,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_PROF_DRAM_ACTIVE{hostname=~\"$host\", gpu=~\"$gpu\"})",
+          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_PROF_DRAM_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\"})",
           "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
           "range": true,
           "refId": "A"
@@ -1691,7 +1691,7 @@
               }
             ]
           },
-          "unit": "mbytes"
+          "unit": "bytes"
         },
         "overrides": []
       },
@@ -1727,7 +1727,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_FB_USED{hostname=~\"$host\", gpu=~\"$gpu\"})",
+          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_FB_USED_BYTES{hostname=~\"$host\", gpu=~\"$gpu\"})",
           "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
           "range": true,
           "refId": "A"
@@ -1836,7 +1836,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_FB_USED{hostname=~\"$host\", gpu=~\"$gpu\"}) / (max by (hostname, gpu, modelName) (DCGM_FI_DEV_FB_USED{hostname=~\"$host\", gpu=~\"$gpu\"}) + max by (hostname, gpu, modelName) (DCGM_FI_DEV_FB_FREE{hostname=~\"$host\", gpu=~\"$gpu\"}))",
+          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_FB_USED_BYTES{hostname=~\"$host\", gpu=~\"$gpu\"}) / (max by (hostname, gpu, modelName) (DCGM_FI_DEV_FB_USED_BYTES{hostname=~\"$host\", gpu=~\"$gpu\"}) + max by (hostname, gpu, modelName) (DCGM_FI_DEV_FB_FREE_BYTES{hostname=~\"$host\", gpu=~\"$gpu\"}))",
           "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
           "range": true,
           "refId": "A"
@@ -1890,7 +1890,7 @@
           },
           "decimals": 2,
           "mappings": [],
-          "max": 100,
+          "max": 1,
           "min": 0,
           "thresholds": {
             "mode": "absolute",
@@ -1901,7 +1901,7 @@
               }
             ]
           },
-          "unit": "percent"
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -1937,7 +1937,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_MEM_COPY_UTIL{hostname=~\"$host\", gpu=~\"$gpu\"})",
+          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_MEMORY_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\"})",
           "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
           "range": true,
           "refId": "A"
@@ -1964,7 +1964,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "NVENC (video encoder) utilization per physical GPU, expressed as a percentage. Source: DCGM_FI_DEV_ENC_UTIL. This is the legacy NVML-based field — DCGM does not expose a per-engine NVENC profile counter, so this remains the only encoder signal available.",
+      "description": "NVENC (video encoder) utilization per physical GPU. Source: DCGM_FI_DEV_ENC_UTIL_RATIO. This is the legacy NVML-based field — DCGM does not expose a per-engine NVENC profile counter, so this remains the only encoder signal available.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2003,7 +2003,7 @@
             }
           },
           "mappings": [],
-          "max": 100,
+          "max": 1,
           "min": 0,
           "thresholds": {
             "mode": "absolute",
@@ -2014,7 +2014,7 @@
               }
             ]
           },
-          "unit": "percent"
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -2050,7 +2050,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_ENC_UTIL{hostname=~\"$host\", gpu=~\"$gpu\"})",
+          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_ENC_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\"})",
           "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
           "range": true,
           "refId": "A"
@@ -2064,7 +2064,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "NVDEC (video decoder) utilization per physical GPU, expressed as a percentage. Source: DCGM_FI_DEV_DEC_UTIL.",
+      "description": "NVDEC (video decoder) utilization per physical GPU. Source: DCGM_FI_DEV_DEC_UTIL_RATIO.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2103,7 +2103,7 @@
             }
           },
           "mappings": [],
-          "max": 100,
+          "max": 1,
           "min": 0,
           "thresholds": {
             "mode": "absolute",
@@ -2114,7 +2114,7 @@
               }
             ]
           },
-          "unit": "percent"
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -2150,7 +2150,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_DEC_UTIL{hostname=~\"$host\", gpu=~\"$gpu\"})",
+          "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_DEC_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\"})",
           "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
           "range": true,
           "refId": "A"
@@ -2171,7 +2171,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "max": 100,
+          "max": 1,
           "min": 0,
           "thresholds": {
             "mode": "absolute",
@@ -2182,15 +2182,15 @@
               },
               {
                 "color": "#EAB839",
-                "value": 40
+                "value": 0.4
               },
               {
                 "color": "red",
-                "value": 80
+                "value": 0.8
               }
             ]
           },
-          "unit": "percent"
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -2233,7 +2233,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "topk(10, max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_ENC_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}) > 0)",
+          "expr": "topk(10, max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_ENC_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}) > 0)",
           "instant": true,
           "legendFormat": "{{namespace}}/{{pod}} ({{container}}) · {{hostname}} GPU{{gpu}}",
           "range": false,
@@ -2255,7 +2255,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "max": 100,
+          "max": 1,
           "min": 0,
           "thresholds": {
             "mode": "absolute",
@@ -2266,15 +2266,15 @@
               },
               {
                 "color": "#EAB839",
-                "value": 40
+                "value": 0.4
               },
               {
                 "color": "red",
-                "value": 80
+                "value": 0.8
               }
             ]
           },
-          "unit": "percent"
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -2317,7 +2317,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "topk(10, max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_DEC_UTIL{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}) > 0)",
+          "expr": "topk(10, max by (namespace, pod, container, hostname, gpu) (DCGM_FI_DEV_DEC_UTIL_RATIO{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod=~\"$pod\", pod!=\"\"}) > 0)",
           "instant": true,
           "legendFormat": "{{namespace}}/{{pod}} ({{container}}) · {{hostname}} GPU{{gpu}}",
           "range": false,
@@ -2427,7 +2427,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_POWER_USAGE{hostname=~\"$host\", gpu=~\"$gpu\"})",
+              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_BOARD_POWER_WATTS{hostname=~\"$host\", gpu=~\"$gpu\"})",
               "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
               "range": true,
               "refId": "A"
@@ -2533,119 +2533,13 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\"})",
+              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\"})",
               "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
               "range": true,
               "refId": "A"
             }
           ],
           "title": "GPU Temperature",
-          "type": "timeseries"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "description": "Memory die temperature where available (HBM/GDDR).",
-          "fieldConfig": {
-            "defaults": {
-              "color": {
-                "mode": "palette-classic"
-              },
-              "custom": {
-                "axisBorderShow": false,
-                "axisCenteredZero": false,
-                "axisColorMode": "text",
-                "axisPlacement": "auto",
-                "barAlignment": 0,
-                "barWidthFactor": 0.6,
-                "drawStyle": "line",
-                "fillOpacity": 10,
-                "gradientMode": "none",
-                "hideFrom": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": false
-                },
-                "insertNulls": false,
-                "lineInterpolation": "linear",
-                "lineWidth": 1,
-                "pointSize": 5,
-                "scaleDistribution": {
-                  "type": "linear"
-                },
-                "showPoints": "never",
-                "spanNulls": false,
-                "stacking": {
-                  "group": "A",
-                  "mode": "none"
-                },
-                "thresholdsStyle": {
-                  "mode": "off"
-                }
-              },
-              "mappings": [],
-              "thresholds": {
-                "mode": "absolute",
-                "steps": [
-                  {
-                    "color": "green",
-                    "value": null
-                  },
-                  {
-                    "color": "#EAB839",
-                    "value": 85
-                  },
-                  {
-                    "color": "red",
-                    "value": 95
-                  }
-                ]
-              },
-              "unit": "celsius"
-            },
-            "overrides": []
-          },
-          "gridPos": {
-            "h": 8,
-            "w": 24,
-            "x": 0,
-            "y": 92
-          },
-          "id": 603,
-          "options": {
-            "legend": {
-              "calcs": [
-                "mean",
-                "lastNotNull",
-                "max"
-              ],
-              "displayMode": "table",
-              "placement": "right",
-              "showLegend": true
-            },
-            "tooltip": {
-              "hideZeros": false,
-              "mode": "multi",
-              "sort": "none"
-            }
-          },
-          "pluginVersion": "12.1.0",
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${datasource}"
-              },
-              "editorMode": "code",
-              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_MEMORY_TEMP{hostname=~\"$host\", gpu=~\"$gpu\"})",
-              "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
-              "range": true,
-              "refId": "A"
-            }
-          ],
-          "title": "Memory Temperature",
           "type": "timeseries"
         }
       ],
@@ -2865,7 +2759,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "max by (hostname, gpu) (increase(DCGM_FI_DEV_PCIE_REPLAY_COUNTER{hostname=~\"$host\", gpu=~\"$gpu\"}[5m]))",
+              "expr": "max by (hostname, gpu) (increase(DCGM_FI_DEV_PCIE_REPLAY_TOTAL{hostname=~\"$host\", gpu=~\"$gpu\"}[5m]))",
               "legendFormat": "{{hostname}} GPU{{gpu}}",
               "range": true,
               "refId": "A"
@@ -2977,7 +2871,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_SM_CLOCK{hostname=~\"$host\", gpu=~\"$gpu\"}) * 1000000",
+              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_SM_CLOCK_HERTZ{hostname=~\"$host\", gpu=~\"$gpu\"})",
               "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
               "range": true,
               "refId": "A"
@@ -3075,7 +2969,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_MEM_CLOCK{hostname=~\"$host\", gpu=~\"$gpu\"}) * 1000000",
+              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_MEMORY_CLOCK_HERTZ{hostname=~\"$host\", gpu=~\"$gpu\"})",
               "legendFormat": "{{hostname}} GPU{{gpu}} ({{modelName}})",
               "range": true,
               "refId": "A"
@@ -3160,7 +3054,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS{hostname=~\"$host\", gpu=~\"$gpu\"})",
+              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_ROW_REMAP_UNCORRECTABLE_TOTAL{hostname=~\"$host\", gpu=~\"$gpu\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -3174,7 +3068,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS{hostname=~\"$host\", gpu=~\"$gpu\"})",
+              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_ROW_REMAP_CORRECTABLE_TOTAL{hostname=~\"$host\", gpu=~\"$gpu\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -3188,7 +3082,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_ROW_REMAP_FAILURE{hostname=~\"$host\", gpu=~\"$gpu\"})",
+              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_ROW_REMAP_FAILED{hostname=~\"$host\", gpu=~\"$gpu\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -3202,7 +3096,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_PCIE_REPLAY_COUNTER{hostname=~\"$host\", gpu=~\"$gpu\"})",
+              "expr": "max by (hostname, gpu, modelName) (DCGM_FI_DEV_PCIE_REPLAY_TOTAL{hostname=~\"$host\", gpu=~\"$gpu\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -3296,7 +3190,7 @@
           "type": "prometheus",
           "uid": "${datasource}"
         },
-        "definition": "label_values(DCGM_FI_DEV_GPU_TEMP, hostname)",
+        "definition": "label_values(DCGM_FI_DEV_GPU_TEMP_CELSIUS, hostname)",
         "includeAll": true,
         "label": "Host",
         "multi": true,
@@ -3304,7 +3198,7 @@
         "options": [],
         "query": {
           "qryType": 1,
-          "query": "label_values(DCGM_FI_DEV_GPU_TEMP, hostname)",
+          "query": "label_values(DCGM_FI_DEV_GPU_TEMP_CELSIUS, hostname)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -3317,7 +3211,7 @@
           "type": "prometheus",
           "uid": "${datasource}"
         },
-        "definition": "label_values(DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\"}, gpu)",
+        "definition": "label_values(DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\"}, gpu)",
         "includeAll": true,
         "label": "GPU ID",
         "multi": true,
@@ -3325,7 +3219,7 @@
         "options": [],
         "query": {
           "qryType": 1,
-          "query": "label_values(DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\"}, gpu)",
+          "query": "label_values(DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\"}, gpu)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -3339,7 +3233,7 @@
           "type": "prometheus",
           "uid": "${datasource}"
         },
-        "definition": "label_values(DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\", namespace!=\"\"}, namespace)",
+        "definition": "label_values(DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\", namespace!=\"\"}, namespace)",
         "includeAll": true,
         "label": "Namespace",
         "multi": true,
@@ -3347,7 +3241,7 @@
         "options": [],
         "query": {
           "qryType": 1,
-          "query": "label_values(DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\", namespace!=\"\"}, namespace)",
+          "query": "label_values(DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\", namespace!=\"\"}, namespace)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
@@ -3360,7 +3254,7 @@
           "type": "prometheus",
           "uid": "${datasource}"
         },
-        "definition": "label_values(DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod!=\"\"}, pod)",
+        "definition": "label_values(DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod!=\"\"}, pod)",
         "includeAll": true,
         "label": "Pod",
         "multi": true,
@@ -3368,7 +3262,7 @@
         "options": [],
         "query": {
           "qryType": 1,
-          "query": "label_values(DCGM_FI_DEV_GPU_TEMP{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod!=\"\"}, pod)",
+          "query": "label_values(DCGM_FI_DEV_GPU_TEMP_CELSIUS{hostname=~\"$host\", gpu=~\"$gpu\", namespace=~\"$namespace\", pod!=\"\"}, pod)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
