@@ -35,6 +35,13 @@ instance:
             path: /spec/template/spec/containers/0/resources/limits
         target:
           kind: Deployment
+      - patch: |
+          - op: add
+            path: /spec/template/spec/priorityClassName
+            value: system-cluster-critical
+        target:
+          kind: Deployment
+          name: notification-controller
       # Set HelmController log level to debug to investigate drift issues
       # https://fluxcd.io/flux/components/helm/helmreleases/#drift-detection
       - patch: |

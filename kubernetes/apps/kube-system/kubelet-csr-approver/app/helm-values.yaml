@@ -1,3 +1,4 @@
 ---
 providerRegex: ^(kantai\d+)$
 bypassDnsResolution: true
+priorityClassName: system-cluster-critical

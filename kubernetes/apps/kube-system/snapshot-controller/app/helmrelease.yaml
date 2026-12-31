@@ -11,6 +11,7 @@ spec:
     name: snapshot-controller
   values:
     controller:
+      priorityClassName: system-cluster-critical
       replicaCount: 2
       serviceMonitor:
         create: true

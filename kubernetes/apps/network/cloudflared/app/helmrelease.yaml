@@ -55,6 +55,7 @@ spec:
               readOnlyRootFilesystem: true
               capabilities: { drop: ["ALL"] }
     defaultPodOptions:
+      priorityClassName: system-cluster-critical
       terminationGracePeriodSeconds: 45
       topologySpreadConstraints:
         - maxSkew: 1

@@ -17,6 +17,7 @@ spec:
           allowPrivilegeEscalation: false
           capabilities: { drop: ["ALL"] }
           readOnlyRootFilesystem: true
+        priorityClassName: system-cluster-critical
       podDisruptionBudget:
         enabled: false
       podMonitor:

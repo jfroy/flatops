@@ -12,6 +12,7 @@ spec:
   values:
     domain: kantai.xyz
     ttl: 1
+    priorityClassName: system-cluster-critical
     service:
       ipFamily: IPv4
       ipFamilyPolicy: SingleStack

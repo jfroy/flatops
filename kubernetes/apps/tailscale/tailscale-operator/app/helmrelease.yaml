@@ -23,7 +23,9 @@ spec:
       defaultTags:
         - "tag:k8s-operator-kantai"
       hostname: kantai
+      priorityClassName: system-cluster-critical
     proxyConfig:
+      defaultProxyClass: default
       defaultTags: "tag:k8s-kantai"
     apiServerProxyConfig:
       mode: "true"

@@ -7,6 +7,7 @@ metadata:
 spec:
   instances: 2
   enablePDB: false
+  priorityClassName: system-cluster-critical
   affinity:
     enablePodAntiAffinity: true
     podAntiAffinityType: required
