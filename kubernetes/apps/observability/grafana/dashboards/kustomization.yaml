@@ -9,7 +9,6 @@ configMapGenerator:
     files:
       - ./configmaps/cluster-global-perf.json
       - ./configmaps/powerwall.json
-      - ./configmaps/zfs-details.json
       - ./configmaps/zfs.json
     options:
       annotations:
