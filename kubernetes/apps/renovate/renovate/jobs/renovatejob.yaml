@@ -16,7 +16,7 @@ spec:
     installationIdSecretKey: INSTALL_ID
     pemSecretKey: PEM
   # renovate: datasource=docker depName=ghcr.io/jfroy/renovate
-  image: ghcr.io/jfroy/renovate:45.60.6@sha256:859ca0195cd416153fde5f2483d1c19119dfdb20f27dd5711945ddcbcdfe173d
+  image: ghcr.io/jfroy/renovate:45.60.7@sha256:9d5f42a17efe16d284be3b8ba94ffd9454bf2001e8917583476d91eb25fa3bca
   schedule: 0,30 * * * *
   parallelism: 10
   resources:
