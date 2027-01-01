@@ -1,0 +1,102 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/inference.llmkube.dev/inferenceservice_v1alpha1.json
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: skylight-guard
+spec:
+  # The ModelPool owns `replicas`. Setting it here would load this model on every sync.
+  modelRef: shieldstral-3b
+  runtime: vllm
+  image: vllm/vllm-openai:v0.30.0@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90
+  skipModelInit: true
+  priority: batch
+  vllmConfig:
+    quantization: fp8
+    gpuMemoryUtilization: 0.30
+    maxModelLen: 8192
+  extraArgs:
+    - --revision=003ec7e2b0bab5f0e6307edbaf186fa5822b76f5
+    - --tokenizer-revision=003ec7e2b0bab5f0e6307edbaf186fa5822b76f5
+    - --served-model-name=shieldstral-003ec7e2
+    - --kv-cache-memory-bytes=1073741824
+    - --enforce-eager
+    - '--limit-mm-per-prompt={"image":1,"video":0}'
+  env:
+    - name: DO_NOT_TRACK
+      value: "1"
+    - name: HF_HOME
+      value: /cache/huggingface
+  extraVolumes:
+    - name: hf-cache
+      persistentVolumeClaim:
+        claimName: skylight-hf-cache
+  extraVolumeMounts:
+    - name: hf-cache
+      mountPath: /cache/huggingface
+  endpoint:
+    port: 8000
+    type: ClusterIP
+  resources:
+    cpu: "4"
+    memory: 16Gi
+  automountServiceAccountToken: false
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 2000
+    runAsGroup: 0
+    fsGroup: 2000
+    fsGroupChangePolicy: OnRootMismatch
+    seccompProfile:
+      type: RuntimeDefault
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/inference.llmkube.dev/inferenceservice_v1alpha1.json
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: skylight-vlm
+spec:
+  modelRef: qwen35-9b
+  runtime: vllm
+  image: vllm/vllm-openai:v0.30.0@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90
+  skipModelInit: true
+  priority: batch
+  vllmConfig:
+    quantization: fp8
+    gpuMemoryUtilization: 0.65
+    kvCacheDtype: fp8_e4m3
+    maxModelLen: 16384
+  extraArgs:
+    - --revision=c202236235762e1c871ad0ccb60c8ee5ba337b9a
+    - --tokenizer-revision=c202236235762e1c871ad0ccb60c8ee5ba337b9a
+    - --served-model-name=qwen3.5-9b-c2022362
+    - --kv-cache-memory-bytes=2147483648
+    - --enforce-eager
+    - '--limit-mm-per-prompt={"image":6,"video":0}'
+  env:
+    - name: DO_NOT_TRACK
+      value: "1"
+    - name: HF_HOME
+      value: /cache/huggingface
+  extraVolumes:
+    - name: hf-cache
+      persistentVolumeClaim:
+        claimName: skylight-hf-cache
+  extraVolumeMounts:
+    - name: hf-cache
+      mountPath: /cache/huggingface
+  endpoint:
+    port: 8000
+    type: ClusterIP
+  resources:
+    cpu: "4"
+    memory: 32Gi
+  automountServiceAccountToken: false
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 2000
+    runAsGroup: 0
+    fsGroup: 2000
+    fsGroupChangePolicy: OnRootMismatch
+    seccompProfile:
+      type: RuntimeDefault
