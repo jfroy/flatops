@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ./ciliumnetworkpolicy.yaml
   - ./inferenceservices.yaml
+  - ./job.yaml
   - ./modelpool.yaml
   - ./modelrouter.yaml
   - ./models.yaml
