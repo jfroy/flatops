@@ -5,7 +5,7 @@ kind: CiliumNetworkPolicy
 metadata:
   name: skylight-router
   annotations:
-    future-me-why: only immich-skylight may use the router, which has no authentication; these are deny rules because cluster-ingress-allow already admits every pod
+    future-me-why: only the LiteLLM proxy may use the router, which has no authentication; these are deny rules because cluster-ingress-allow already admits every pod
 spec:
   endpointSelector:
     matchLabels:
@@ -13,15 +13,17 @@ spec:
   ingressDeny:
     - fromEndpoints:
         - matchExpressions:
-            - key: app.kubernetes.io/name
-              operator: NotIn
-              values: [immich-skylight]
-        - matchExpressions:
             - key: k8s:io.kubernetes.pod.namespace
               operator: Exists
             - key: k8s:io.kubernetes.pod.namespace
               operator: NotIn
-              values: [default]
+              values: [litellm]
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: litellm
+          matchExpressions:
+            - key: app.kubernetes.io/name
+              operator: NotIn
+              values: [litellm]
       toPorts:
         - ports:
             - port: "8080"

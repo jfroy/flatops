@@ -117,36 +117,6 @@
       ],
       automerge: false,
     },
-    // - Don't automerge LLMKube minor releases; they are basically major releases
-    {
-      matchDatasources: [
-        "docker"
-      ],
-      matchPackageNames: [
-        "ghcr.io/defilantech/charts/llmkube"
-      ],
-      matchUpdateTypes: [
-        "major",
-        "minor"
-      ],
-      automerge: false,
-    },
-    // - Don't automerge vLLM; the photo guard's thresholds are calibrated against a version
-    {
-      matchDatasources: [
-        "docker"
-      ],
-      matchPackageNames: [
-        "vllm/vllm-openai"
-      ],
-      matchUpdateTypes: [
-        "major",
-        "minor",
-        "patch",
-        "digest"
-      ],
-      automerge: false,
-    },
     // - Don't automerge Samba; updates are disruptive
     {
       matchDatasources: [

@@ -125,3 +125,49 @@ spec:
       key: GEMINI_API_KEY
   info:
     mode: embedding
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: shieldstral-003ec7e2
+  annotations:
+    future-me-why: runs on the cluster GPU and sees family photos; see "Local models" in AGENTS.md before changing the params
+spec:
+  proxyRef: litellm
+  modelName: shieldstral-003ec7e2
+  params:
+    model: hosted_vllm/shieldstral-003ec7e2
+    apiBase: http://skylight-router-proxy.default.svc.cluster.local:8080/v1
+    additional:
+      max_retries: 0
+      num_retries: 0
+      no-log: true
+  info:
+    mode: chat
+    supportsVision: true
+    extra:
+      disable_background_health_check: true
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmmodel_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: qwen3-5-9b-c2022362
+  annotations:
+    future-me-why: runs on the cluster GPU and sees family photos; see "Local models" in AGENTS.md before changing the params
+spec:
+  proxyRef: litellm
+  modelName: qwen3.5-9b-c2022362
+  params:
+    model: hosted_vllm/qwen3.5-9b-c2022362
+    apiBase: http://skylight-router-proxy.default.svc.cluster.local:8080/v1
+    additional:
+      max_retries: 0
+      num_retries: 0
+      no-log: true
+  info:
+    mode: chat
+    supportsVision: true
+    extra:
+      disable_background_health_check: true

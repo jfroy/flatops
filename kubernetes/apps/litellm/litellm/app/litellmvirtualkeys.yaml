@@ -3,6 +3,22 @@
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMVirtualKey
 metadata:
+  name: immich-skylight
+spec:
+  proxyRef: litellm
+  secretName: litellm-vk-immich-skylight
+  secretKey: LITELLM_API_KEY
+  keyAlias: immich-skylight
+  metadata:
+    consumer_namespace: default
+  models:
+    - shieldstral-003ec7e2
+    - qwen3.5-9b-c2022362
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmvirtualkey_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMVirtualKey
+metadata:
   name: memini
 spec:
   proxyRef: litellm
