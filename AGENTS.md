@@ -245,7 +245,13 @@ Always set `spec.models` on a virtual key — an empty list grants every model o
 
 Apps that are themselves gateways (`omniroute`) are the exception: their upstream providers live in their own encrypted store and are configured through their UI, not from the manifest.
 
-Every chat model on this proxy is a reasoning model, and hidden reasoning tokens are spent inside the completion budget. An app that caps completion length — and most default to something near 4096 — will get truncated responses back (`finish_reason: "length"`) rather than an error, so raise that cap explicitly when wiring one up. `memini` sets `MEMINI_LLM_MAX_TOKENS` for this reason.
+**Local models.** `shieldstral-003ec7e2` and `qwen3.5-9b-c2022362` run on the cluster GPU under LLMKube (`kubernetes/apps/default/immich/skylight-inference`) for `immich-skylight`, which sends them family photos. Consumers still go through LiteLLM; a Cilium policy blocks everything else from the model router, which has no authentication. Their `LiteLLMModel` params matter:
+
+- Never add a fallback for them: a fallback would send photos to a cloud provider.
+- `no-log: true` keeps prompts and responses out of the `litellm-s3` bucket. It also means LiteLLM records no metrics or spend for their successful calls; use the vLLM and LLMKube router metrics.
+- Retries and background health checks are off, because a retry holds the request for another model load and a health check would load a model. Don't use the LiteLLM UI's "health check" or `/health` for the same reason.
+
+Every cloud chat model on this proxy is a reasoning model, and hidden reasoning tokens are spent inside the completion budget. An app that caps completion length — and most default to something near 4096 — will get truncated responses back (`finish_reason: "length"`) rather than an error, so raise that cap explicitly when wiring one up. `memini` sets `MEMINI_LLM_MAX_TOKENS` for this reason.
 
 Reasoning models also accept only `temperature=1` while reasoning is active. An app that pins any other temperature gets a 400 `UnsupportedParamsError` on every call, and the only trace is the proxy's failure rate (`LitellmHighFailureRate`). When the app's work is short structured extraction, turn reasoning off with `reasoning_effort: "none"`, which also makes other temperatures legal. `memini` hardcodes `temperature=0` and sends `MEMINI_LLM_EXTRA_BODY: '{"reasoning_effort":"none"}'`, so `gpt-6-luna` acts as the small non-reasoning model memini is designed around.
 
