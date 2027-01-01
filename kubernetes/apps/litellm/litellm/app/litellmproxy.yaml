@@ -39,6 +39,10 @@ spec:
     database_connection_pool_limit: 10
     proxy_batch_write_at: 60
   litellmSettings:
+    # Keeps prompts and responses out of this team's S3 request log. Metrics are unaffected.
+    default_team_settings:
+      - team_id: immich-skylight
+        turn_off_message_logging: true
     s3_callback_params:
       s3_bucket_name: os.environ/S3_BUCKET_NAME
       s3_region_name: os.environ/S3_REGION_NAME

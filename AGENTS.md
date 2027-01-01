@@ -245,10 +245,11 @@ Always set `spec.models` on a virtual key — an empty list grants every model o
 
 Apps that are themselves gateways (`omniroute`) are the exception: their upstream providers live in their own encrypted store and are configured through their UI, not from the manifest.
 
-**Local models.** `shieldstral-003ec7e2` and `qwen3.5-9b-c2022362` run on the cluster GPU under LLMKube (`kubernetes/apps/default/immich/skylight-inference`) for `immich-skylight`, which sends them family photos. Consumers still go through LiteLLM; a Cilium policy blocks everything else from the model router, which has no authentication. Their `LiteLLMModel` params matter:
+**Local models.** `shieldstral-003ec7e2` and `qwen3.5-9b-c2022362` run on the cluster GPU under LLMKube in their own namespace (`kubernetes/apps/skylight-inference`) for `immich-skylight`, which sends them family photos. Consumers still go through LiteLLM; Cilium policies block everything else from the model router, which has no authentication. Before changing how LiteLLM serves them:
 
 - Never add a fallback for them: a fallback would send photos to a cloud provider.
-- `no-log: true` keeps prompts and responses out of the `litellm-s3` bucket. It also means LiteLLM records no metrics or spend for their successful calls; use the vLLM and LLMKube router metrics.
+- The `immich-skylight` `LiteLLMTeam` exists for its request log. `default_team_settings` in the `LiteLLMProxy` matches its `team_id` and redacts prompts and responses before they reach the `litellm-s3` bucket, while requests, tokens and latency stay in Prometheus under `team="immich-skylight"`. Any other key allowed to use these models would be logged in full, so give a new consumer a redacted team too. A request with an invalid key has no team, so its prompt text is logged (never the image or an answer).
+- Don't use `no-log: true` instead: it also drops the metrics for successful calls. Setting `turn_off_message_logging` on the `LiteLLMModel` has no effect.
 - Retries and background health checks are off, because a retry holds the request for another model load and a health check would load a model. Don't use the LiteLLM UI's "health check" or `/health` for the same reason.
 
 Every cloud chat model on this proxy is a reasoning model, and hidden reasoning tokens are spent inside the completion budget. An app that caps completion length — and most default to something near 4096 — will get truncated responses back (`finish_reason: "length"`) rather than an error, so raise that cap explicitly when wiring one up. `memini` sets `MEMINI_LLM_MAX_TOKENS` for this reason.

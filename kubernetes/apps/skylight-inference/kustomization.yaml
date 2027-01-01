@@ -3,9 +3,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ./ciliumnetworkpolicy.yaml
-  - ./inferenceservices.yaml
-  - ./modelpool.yaml
-  - ./modelrouter.yaml
-  - ./models.yaml
-  - ./pvc.yaml
+  - ./namespace.yaml
+  - ./skylight-inference/ks.yaml
+components:
+  - ../../components/common
+transformers:
+  - ./transformers

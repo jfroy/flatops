@@ -11,7 +11,7 @@ lives in the privileged `nvidia-system` namespace.
 | `dra-driver-nvidia-gpu` | `oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu` (kubernetes-sigs) | Kubelet plugin publishing the `gpu.nvidia.com` ResourceSlice and preparing CDI specs |
 | `gpu-operator` | `oci://nvcr.io/nvidia/cloud-native-charts/gpu-operator` | GPU feature discovery, driver/toolkit validator, dcgm-exporter, and the container toolkit as an NRI plugin. Device plugin **disabled** |
 | Talos extensions | `talos/schematics/kantai1.yaml` | Driver (`nvidia-open-gpu-kernel-modules`); driver root `/usr/local` |
-| `any-nvidia-gpu` | `kubernetes/apps/default/gpu-claim-templates` | Namespace-scoped `ResourceClaimTemplate` every GPU pod references |
+| `any-nvidia-gpu` | `kubernetes/apps/default/gpu-claim-templates`, and a copy in `kubernetes/apps/skylight-inference` | Namespace-scoped `ResourceClaimTemplate` every GPU pod references |
 
 ## Why the standalone chart and not gpu-operator's GPUCluster CR
 
@@ -193,7 +193,8 @@ into `nvidia-system` until the old release is uninstalled. Flux applies the new
 tree before pruning the old, so the first install attempt is expected to fail
 on ownership and succeed on retry after the prune. Do it in order instead:
 
-1. Scale GPU consumers to zero. They are all in `default`: `immich`
+1. Scale GPU consumers to zero. Apart from the `skylight-inference` model
+   pool, they are all in `default`: `immich`
    (`machine-learning`, `microservices`), `immich-pet-tagger`, `jellyfin`,
    `plex`, `stash`, plus `docling` and `ollama` if running. Suspend their
    HelmReleases or Kustomizations rather than editing Git.
