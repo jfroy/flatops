@@ -138,11 +138,10 @@ spec:
   modelName: shieldstral-003ec7e2
   params:
     model: hosted_vllm/shieldstral-003ec7e2
-    apiBase: http://skylight-router-proxy.default.svc.cluster.local:8080/v1
+    apiBase: http://skylight-router-proxy.skylight-inference.svc.cluster.local:8080/v1
     additional:
       max_retries: 0
       num_retries: 0
-      no-log: true
   info:
     mode: chat
     supportsVision: true
@@ -161,11 +160,10 @@ spec:
   modelName: qwen3.5-9b-c2022362
   params:
     model: hosted_vllm/qwen3.5-9b-c2022362
-    apiBase: http://skylight-router-proxy.default.svc.cluster.local:8080/v1
+    apiBase: http://skylight-router-proxy.skylight-inference.svc.cluster.local:8080/v1
     additional:
       max_retries: 0
       num_retries: 0
-      no-log: true
   info:
     mode: chat
     supportsVision: true

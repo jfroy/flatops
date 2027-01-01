@@ -21,17 +21,20 @@ spec:
           for: 5m
           labels:
             severity: critical
-        # The local Skylight models are left out: with `no-log`, LiteLLM counts their
-        # failures (a 503 while the GPU swaps models is normal) but not their successes.
+        # A 503 from the local Skylight models is normal: the GPU is swapping models.
         - alert: LitellmHighFailureRate
           annotations:
             description: "litellm proxy failure rate is {{ $value | humanizePercentage }} over the last 15 minutes."
             summary: litellm proxy is failing a high proportion of requests.
           expr: |
             (
-              sum(rate(litellm_proxy_failed_requests_metric_total{requested_model!~"shieldstral-.+|qwen3[.]5-.+"}[15m]))
+              sum(
+                rate(litellm_proxy_failed_requests_metric_total[15m])
+                unless
+                rate(litellm_proxy_failed_requests_metric_total{team="immich-skylight", exception_status="503"}[15m])
+              )
               /
-              sum(rate(litellm_proxy_total_requests_metric_total{requested_model!~"shieldstral-.+|qwen3[.]5-.+"}[15m]))
+              sum(rate(litellm_proxy_total_requests_metric_total[15m]))
             ) > 0.1
           for: 10m
           labels:

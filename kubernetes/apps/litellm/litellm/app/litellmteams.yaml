@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/litellm.home-operations.com/litellmteam_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMTeam
+metadata:
+  name: immich-skylight
+  annotations:
+    future-me-why: the proxy's default_team_settings redact this team's request log, which describes family photos; renaming it turns that off
+spec:
+  proxyRef: litellm
+  teamID: immich-skylight
+  alias: immich-skylight
+  models:
+    - shieldstral-003ec7e2
+    - qwen3.5-9b-c2022362
