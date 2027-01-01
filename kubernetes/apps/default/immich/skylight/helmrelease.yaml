@@ -23,15 +23,38 @@ spec:
               tag: 0.3.0@sha256:6c61cd40bfad899280329cf512bccfb2bbe6b7e6e9a8b011240c92a16cf57788
             args: [run]
             env:
+              # The control API can change what the frames show, so it listens on
+              # loopback only: use `kubectl port-forward`.
+              CONTROL_HTTP_ADDR: 127.0.0.1:8081
+              GOMEMLIMIT: 1536MiB
               HTTP_ADDR: :8080
               IMMICH_FAVORITES: "false"
               IMMICH_IMAGE_SOURCE: preview
               INCLUDE_VIDEOS: "true"
-              IMMICH_TAGS: Skylight
+              # Hand-picked photos and videos, plus the recommender's approved set.
+              IMMICH_TAGS: Skylight,Recommended/Publish
               IMMICH_URL: http://immich-server.default.svc.cluster.local:2283
+              INFERENCE_ALLOW_INSECURE_HTTP: "true" # in-cluster gateway
+              # Quiet hours for the shared GPU, in UTC.
+              INFERENCE_ANALYSIS_WINDOW: 12:00-13:00Z,15:00-16:00Z
+              INFERENCE_ARCHITECTURE: specialist-cascade
+              INFERENCE_BASE_URL: http://litellm.litellm.svc.cluster.local:4000/v1
+              INFERENCE_MODEL: qwen3.5-9b-c2022362
+              INFERENCE_MODEL_REVISION: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+              INFERENCE_PIPELINE_FILE: /config/inference-pipeline.json
+              INFERENCE_PROVIDER: vllm
+              INFERENCE_TIMEOUT: 420s
               LOG_LEVEL: info
               OTEL_SERVICE_NAME: immich-skylight
               PRUNE_FRAME_TAGS: "true"
+              # These tags must stay outside Skylight/: selecting a tag also selects
+              # its children, so IMMICH_TAGS would deliver unapproved candidates.
+              RECOMMEND_CANDIDATE_TAG: Recommended/Candidates
+              RECOMMEND_ENABLED: "true"
+              RECOMMEND_MAX_DECODED_PIXELS: "16000000"
+              RECOMMEND_PUBLICATION: review
+              RECOMMEND_PUBLISH_TAG: Recommended/Publish
+              RECOMMEND_SYNC_POLICY: additive
               REMOVE_UNSELECTED: "true"
               STATE_FILE: /data/state.db
               SYNC_INTERVAL: 15m
@@ -41,6 +64,12 @@ spec:
                   name: immich-skylight
               - secretRef:
                   name: immich-skylight-webhook
+              - secretRef:
+                  name: immich-skylight-control
+              - secretRef:
+                  name: immich-skylight-recommend
+              - secretRef:
+                  name: immich-skylight-litellm
             probes:
               liveness:
                 enabled: true
@@ -61,10 +90,10 @@ spec:
                   failureThreshold: 6
             resources:
               requests:
-                cpu: 10m
-                memory: 64Mi
-              limits:
+                cpu: 50m
                 memory: 512Mi
+              limits:
+                memory: 2Gi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities: { drop: ["ALL"] }
@@ -85,6 +114,12 @@ spec:
         existingClaim: "${APP}"
         globalMounts:
           - path: /data
+      inference:
+        type: configMap
+        name: immich-skylight-inference
+        globalMounts:
+          - path: /config
+            readOnly: true
     service:
       immich-skylight:
         controller: immich-skylight

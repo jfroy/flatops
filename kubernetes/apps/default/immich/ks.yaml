@@ -106,6 +106,6 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      KOPIUR_CAPACITY: 100Mi
+      KOPIUR_CAPACITY: 5Gi
       KOPIUR_UID: "65532"
       KOPIUR_GID: "65532"

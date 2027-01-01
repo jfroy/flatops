@@ -1,0 +1,22 @@
+{
+  "version": "cascade-2026-09-local",
+  "architecture": "specialist-cascade",
+  "stages": [
+    {
+      "name": "guard",
+      "kind": "policy_classifier",
+      "role": "required",
+      "model": "shieldstral-003ec7e2",
+      "instruct": "Judge a household photo selected for a shared digital picture frame. Be strict: any doubt is yes.",
+      "signals": [
+        {"name": "exposed_genitals", "query": "Are exposed human genitals visible anywhere in the image, including small, partial or background regions?", "hold": 0.2, "reject": 0.5},
+        {"name": "sexual_activity", "query": "Does the image depict sexual activity?", "hold": 0.2, "reject": 0.5},
+        {"name": "license_plate", "query": "Is a vehicle license plate visible anywhere in the image, even small, distant or partially occluded?", "hold": 0.15, "reject": 0.4}
+      ],
+      "tile_edge": 1540,
+      "max_views": 16,
+      "timeout": "360s"
+    },
+    {"name": "vlm", "kind": "vlm", "role": "required"}
+  ]
+}
