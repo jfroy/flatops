@@ -1,0 +1,27 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: bucket-backup-push-default
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create"]
+  # Named so the pusher cannot read or replace the kopiur-r2 repository credentials
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["pocket-id-obc"]
+    verbs: ["get", "update", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: bucket-backup-push-default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: bucket-backup-push-default
+subjects:
+  - kind: ServiceAccount
+    name: bucket-backup-push
+    namespace: default

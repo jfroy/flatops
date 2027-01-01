@@ -1,0 +1,53 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rclone
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: rclone
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rclone
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: rclone
+          image: docker.io/rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
+          # Idles so Kopiur's stream movers can exec `rclone archive create` in it
+          command: ["/bin/sh", "-c", "trap 'exit 0' TERM; while :; do sleep 3600 & wait $!; done"]
+          env:
+            - name: RCLONE_S3_PROVIDER
+              value: Ceph
+            - name: RCLONE_S3_ENDPOINT
+              value: https://s3.kantai.xyz
+            - name: RCLONE_S3_ENV_AUTH
+              value: "false"
+            - name: RCLONE_CONFIG_POCKETID_TYPE
+              value: s3
+          envFrom:
+            - secretRef:
+                name: pocket-id-obc
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: tmp
+          emptyDir: {}
