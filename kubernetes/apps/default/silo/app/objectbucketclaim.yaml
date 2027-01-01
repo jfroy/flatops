@@ -4,8 +4,6 @@ apiVersion: objectbucket.io/v1alpha1
 kind: ObjectBucketClaim
 metadata:
   name: silo-public-obc
-  annotations:
-    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   bucketName: silo-public
   storageClassName: ceph-bucket
@@ -15,8 +13,6 @@ apiVersion: objectbucket.io/v1alpha1
 kind: ObjectBucketClaim
 metadata:
   name: silo-private-obc
-  annotations:
-    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   bucketName: silo-private
   storageClassName: ceph-bucket
