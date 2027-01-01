@@ -16,9 +16,9 @@ endpoints:
     interval: 1m
     conditions:
       - "[CONNECTED] == true"
-  - name: pg18vc
+  - name: pg19vc
     group: services
-    url: tcp://pg18vc-rw.database.svc.cluster.local:5432
+    url: tcp://pg19vc-rw.database.svc.cluster.local:5432
     interval: 1m
     conditions:
       - "[CONNECTED] == true"

@@ -57,7 +57,7 @@ spec:
       auth:
         mode: anonymous
       database:
-        host: pg18vc-rw.database.svc.cluster.local
+        host: pg19vc-rw.database.svc.cluster.local
         port: 5432
         user: toolhive_registry
         database: toolhive_registry

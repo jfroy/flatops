@@ -70,6 +70,6 @@ components:
   - ../../components/bucket-backup-push
   - ../../components/common
   - ../../components/litellm-key-push
-  - ../../components/pg18vc-push
+  - ../../components/pg19vc-push
 transformers:
   - ./transformers

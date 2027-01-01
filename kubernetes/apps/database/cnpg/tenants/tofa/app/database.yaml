@@ -6,7 +6,7 @@ metadata:
   name: tofa
 spec:
   cluster:
-    name: pg18vc
+    name: pg19vc
   name: tofa
   owner: tofa
   extensions:

@@ -35,16 +35,51 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &app pg18vc-tenants
+  name: &app pg19vc
 spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: cnpg
       app.kubernetes.io/instance: *app
   dependsOn:
+    - name: cloudnative-pg
+      namespace: cnpg-system
     - name: pg18vc
       namespace: database
+  healthChecks:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: *app
+      namespace: database
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')
+      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
+  path: ./kubernetes/apps/database/cnpg/pg19vc
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: cnpg
+  interval: 1h
+  retryInterval: 2m
+  timeout: 5m
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app pg19vc-tenants
+spec:
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: cnpg
+      app.kubernetes.io/instance: *app
+  dependsOn:
+    - name: pg19vc
+      namespace: database
   path: ./kubernetes/apps/database/cnpg/tenants/common
+  force: true
   prune: true
   sourceRef:
     kind: ExternalArtifact

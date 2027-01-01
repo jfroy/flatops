@@ -8,7 +8,7 @@ spec:
   components:
     - ../../../../components/kopiur/backup
   dependsOn:
-    - name: pg18vc-spoolman
+    - name: pg19vc-spoolman
       namespace: database
   path: ./kubernetes/apps/default/spoolman/app
   prune: true

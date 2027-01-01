@@ -23,7 +23,7 @@ spec:
             env:
               APP_URL: https://bookorbit.kantai.xyz
               CLIENT_URL: https://bookorbit.kantai.xyz
-              DATABASE_URL: "postgresql://bookorbit@pg18vc-rw.database.svc.cluster.local:5432/bookorbit?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              DATABASE_URL: "postgresql://bookorbit@pg19vc-rw.database.svc.cluster.local:5432/bookorbit?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               NODE_ENV: production
               NODE_MAX_OLD_SPACE_SIZE: 2048
               OIDC_ALLOW_LOCAL_ISSUERS: true

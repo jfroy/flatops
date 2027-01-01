@@ -6,7 +6,7 @@ metadata:
   name: readur
 spec:
   cluster:
-    name: pg18vc
+    name: pg19vc
   name: readur
   login: true
   inRoles:

@@ -6,7 +6,7 @@ metadata:
   name: toolhive-registry-server
 spec:
   cluster:
-    name: pg18vc
+    name: pg19vc
   name: toolhive_registry_server
 ---
 # yaml-language-server: $schema=https://crd.kantai.xyz/postgresql.cnpg.io/databaserole_v1.json
@@ -16,7 +16,7 @@ metadata:
   name: toolhive-registry
 spec:
   cluster:
-    name: pg18vc
+    name: pg19vc
   name: toolhive_registry
   login: true
   inRoles:

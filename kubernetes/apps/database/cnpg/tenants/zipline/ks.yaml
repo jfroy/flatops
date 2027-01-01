@@ -3,14 +3,14 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &name pg18vc-zipline
+  name: &name pg19vc-zipline
 spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: cnpg
       app.kubernetes.io/instance: *name
   dependsOn:
-    - name: pg18vc-tenants
+    - name: pg19vc-tenants
       namespace: database
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
@@ -35,6 +35,7 @@ spec:
         status.applied == true && status.observedGeneration == metadata.generation &&
         has(status.clientCertificate) && has(status.clientCertificate.expiration)
   path: ./kubernetes/apps/database/cnpg/tenants/zipline/app
+  force: true
   prune: true
   sourceRef:
     kind: ExternalArtifact

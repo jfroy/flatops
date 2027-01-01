@@ -47,7 +47,7 @@ spec:
               PAPERLESS_CONVERT_TMPDIR: /scratch
               PAPERLESS_DATA_DIR: /data
               PAPERLESS_DATE_PARSER_LANGUAGES: en
-              PAPERLESS_DBHOST: pg18vc-rw.database.svc.cluster.local
+              PAPERLESS_DBHOST: pg19vc-rw.database.svc.cluster.local
               PAPERLESS_DBNAME: paperless
               PAPERLESS_DBPORT: "5432"
               PAPERLESS_DBSSLCERT: /etc/postgresql/client/tls.crt

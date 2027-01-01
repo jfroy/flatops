@@ -22,7 +22,7 @@ spec:
               tag: 0.27.1@sha256:9d0b64776c694f018c0ca06faf52105a33ca376024f46bb58e6ab0e2b728bb61
             env:
               HBOX_DATABASE_DATABASE: homebox
-              HBOX_DATABASE_HOST: pg18vc-rw.database.svc.cluster.local
+              HBOX_DATABASE_HOST: pg19vc-rw.database.svc.cluster.local
               HBOX_DATABASE_PORT: "5432"
               HBOX_DATABASE_SSL_CERT: /etc/postgresql/client/tls.crt
               HBOX_DATABASE_SSL_KEY: /etc/postgresql/client/tls.key

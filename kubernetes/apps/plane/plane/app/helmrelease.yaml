@@ -56,7 +56,7 @@ spec:
       docstore_bucket: plane
       aws_region: us-west-1
       aws_s3_endpoint_url: https://s3.kantai.xyz
-      pgdb_remote_url: "postgresql://plane@pg18vc-rw.database.svc.cluster.local:5432/plane?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+      pgdb_remote_url: "postgresql://plane@pg19vc-rw.database.svc.cluster.local:5432/plane?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
   valuesFrom:
     - kind: Secret
       name: plane

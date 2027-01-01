@@ -6,7 +6,7 @@ metadata:
   name: &app dashbrr
 spec:
   dependsOn:
-    - name: pg18vc-dashbrr
+    - name: pg19vc-dashbrr
       namespace: database
   path: ./kubernetes/apps/default/dashbrr/app
   prune: true

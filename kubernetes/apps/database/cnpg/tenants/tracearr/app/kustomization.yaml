@@ -5,4 +5,5 @@ kind: Kustomization
 resources:
   - ./database.yaml
   - ./databaserole.yaml
+  - ./job.yaml
   - ./pushsecret.yaml

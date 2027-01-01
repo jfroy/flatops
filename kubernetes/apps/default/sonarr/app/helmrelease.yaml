@@ -28,7 +28,7 @@ spec:
               SONARR__APP__INSTANCENAME: Sonarr
               SONARR__APP__THEME: auto
               SONARR__LOG__DBENABLED: "False"
-              SONARR__POSTGRES__HOST: pg18vc-rw.database.svc.cluster.local
+              SONARR__POSTGRES__HOST: pg19vc-rw.database.svc.cluster.local
               SONARR__POSTGRES__MAINDB: sonarr-main
               SONARR__POSTGRES__PORT: "5432"
               SONARR__POSTGRES__USER: sonarr

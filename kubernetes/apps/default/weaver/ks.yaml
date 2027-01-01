@@ -8,7 +8,7 @@ spec:
   components:
     - ../../../../components/kopiur/backup
   dependsOn:
-    - name: pg18vc-weaver
+    - name: pg19vc-weaver
       namespace: database
   path: ./kubernetes/apps/default/weaver/app
   prune: true

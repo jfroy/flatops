@@ -6,7 +6,7 @@ metadata:
   name: plane
 spec:
   cluster:
-    name: pg18vc
+    name: pg19vc
   name: plane
   login: true
   inRoles:

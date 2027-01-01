@@ -23,7 +23,7 @@ spec:
             env:
               ALLOW_LOCAL_AUTH: false
               AUTO_CREATE_USERS: true
-              DATABASE_URL: "postgresql://readur@pg18vc-rw.database.svc.cluster.local:5432/readur?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
+              DATABASE_URL: "postgresql://readur@pg19vc-rw.database.svc.cluster.local:5432/readur?sslmode=verify-full&sslrootcert=/etc/postgresql/ca/ca.crt&sslcert=/etc/postgresql/client/tls.crt&sslkey=/etc/postgresql/client/tls.key"
               OCR_LANGUAGE: eng
               OIDC_AUTO_REGISTER: true
               OIDC_ENABLED: true
