@@ -67,6 +67,7 @@ resources:
   - ./zipline/ks.yaml
   - ./zot/ks.yaml
 components:
+  - ../../components/bucket-backup-push
   - ../../components/common
   - ../../components/litellm-key-push
   - ../../components/pg18vc-push

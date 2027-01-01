@@ -1,0 +1,41 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/kopiur.home-operations.com/snapshotpolicy_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: pocket-id
+spec:
+  compression:
+    compressor: zstd
+  repository:
+    kind: Repository
+    name: kopiur-r2-buckets
+  retention:
+    keepDaily: 7
+    keepHourly: 24
+    keepWeekly: 4
+    keepMonthly: 12
+  sources:
+    - stream:
+        fileName: pocket-id.tar
+        workloadExec:
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: rclone
+          container: rclone
+          command: ["rclone", "archive", "create", "--format", "tar", "pocketid:pocket-id"]
+  verification:
+    quick:
+      schedule:
+        cron: H 3 * * *
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/kopiur.home-operations.com/snapshotschedule_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: pocket-id
+spec:
+  policyRef:
+    name: pocket-id
+  schedule:
+    cron: H */4 * * *

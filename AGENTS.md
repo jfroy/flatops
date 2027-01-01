@@ -114,7 +114,7 @@ App-template apps follow the same four-file layout:
 **`ks.yaml` key points:**
 
 - `sourceRef` is `{kind: ExternalArtifact, name: <appdir>}`, the artifact in the app's own namespace, not the `flux-system` `GitRepository`; see Flux Sources. CNPG tenants use `cnpg-<tenant>`. Every `Kustomization` in one `ks.yaml` shares its directory's artifact.
-- Use `components/kopiur/backup` to wire up Kopia backups to Cloudflare R2.
+- Use `components/kopiur/backup` to wire up Kopia backups to Cloudflare R2. It covers PVCs only; bucket data is backed up from the `bucket-backup` namespace (see Object Storage).
   - Set `postBuild.substitute` with `APP: *app` at minimum when using this component.
   - Override `KOPIUR_UID` / `KOPIUR_GID` when the app's PVC is owned by something other than 1000, or the mover cannot read it. The uid must not be 0: the `kopiur-r2` `ClusterRepository` runs in `execution.mode: Central`, so backup and populator-restore movers run in `kopiur-system` (PSA `restricted`), not in the app's namespace. The app's namespace needs no repository secret.
 - Postgres apps add `dependsOn: {name: pg18vc-<app>, namespace: database}` — the app's tenant `Kustomization` in `database`, which only turns Ready once the role, the database and the pushed client certificate are.
@@ -201,6 +201,18 @@ A generated value that is genuinely rotatable still belongs in its own `External
 ## Object Storage
 
 Rook-Ceph provides S3-compatible object storage. It can be used with path-style or virtual-host-style (preferred) via `<bucket>.s3.kantai.xyz`. It is available from inside and outside the cluster (via Tailscale).
+
+Buckets live on the same Ceph cluster as everything else, so a bucket with nothing behind it has no off-cluster copy. The `bucket-backup` namespace backs buckets up to R2 through Kopiur, in a namespaced `Repository` (`kopiur-r2-buckets`) of its own:
+
+- **Why its own repository:** Kopiur refuses `stream` sources on a `ClusterRepository` in `execution.mode: Central`, which `kopiur-r2` is.
+- **How a backup runs:** an idle `rclone` Deployment holds the credentials for every backed-up bucket. Each bucket's `SnapshotPolicy` has a `stream` source that execs `rclone archive create --format tar <remote>:<bucket>` in that pod and stores the tar. Kopia chunks and deduplicates it, so unchanged objects cost nothing after the first run.
+- **The exec grant:** the namespace's `kopiur.home-operations.com/stream-exec-movers` annotation grants Kopiur's stream mover `pods/exec` there. Keep everything but the `rclone` pod out of it.
+- **Credentials:** the app that owns a bucket pushes that bucket's keys to `bucket-backup`, so nothing there can read the app's namespace. A `PushSecret` beside the `ObjectBucketClaim` copies `<app>-obc`, renaming the keys to the `RCLONE_CONFIG_<REMOTE>_*` variables rclone reads. The `push-bucket-backup` `SecretStore` and its ServiceAccount come from `components/bucket-backup-push` on the source namespace's `kustomization.yaml`.
+- **The push grant:** `bucket-backup/app/rbac.yaml` lists the Secrets each source namespace may read, update and delete by name. Keep it that way: an unnamed grant would expose the R2 credentials and kopia password in `kopiur-r2`.
+- **Adding a bucket:** in the app, add a `PushSecret` like `pocket-id`'s. In `bucket-backup`, add the Secret's name to the source namespace's `Role`, its `envFrom` entry and `RCLONE_CONFIG_<REMOTE>_TYPE` to the `rclone` Deployment, and a `SnapshotPolicy` and `SnapshotSchedule` as in `pocket-id.yaml`. A new source namespace also needs the component and its own `Role` and `RoleBinding`. Name the remote after the app without separators (`pocketid`), since rclone derives it from the variable name.
+- **Restoring:** restore the snapshot's tar with Kopiur or kopia, then `rclone archive extract` it into the bucket. `archive extract` cannot read stdin, so a `streamExec` restore must write the tar to a file first.
+
+`pg18vc`, which holds the CNPG base backups and WAL, is copied to R2 by its own `pg18vc-backup` `CronJob` instead.
 
 ## PostgreSQL Apps
 
