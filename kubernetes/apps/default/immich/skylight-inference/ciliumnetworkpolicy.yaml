@@ -1,0 +1,75 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: skylight-router
+  annotations:
+    future-me-why: only immich-skylight may use the router, which has no authentication; these are deny rules because cluster-ingress-allow already admits every pod
+spec:
+  endpointSelector:
+    matchLabels:
+      inference.llmkube.dev/model-router: skylight
+  ingressDeny:
+    - fromEndpoints:
+        - matchExpressions:
+            - key: app.kubernetes.io/name
+              operator: NotIn
+              values: [immich-skylight]
+        - matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: NotIn
+              values: [default]
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: skylight-vllm
+  annotations:
+    future-me-why: only the router, the LLMKube operator (idle probes) and vmagent may reach vLLM; egress is limited to weight downloads
+spec:
+  endpointSelector:
+    matchExpressions:
+      - key: inference.llmkube.dev/service
+        operator: In
+        values: [skylight-guard, skylight-vlm]
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+  ingressDeny:
+    - fromEndpoints:
+        - matchExpressions:
+            - key: inference.llmkube.dev/model-router
+              operator: NotIn
+              values: [skylight]
+        - matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: NotIn
+              values: [default, llmkube-system, observability]
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP

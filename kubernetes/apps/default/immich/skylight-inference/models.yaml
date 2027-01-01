@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/inference.llmkube.dev/model_v1alpha1.json
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: shieldstral-3b
+spec:
+  source: mistralai/Shieldstral-1.0-3B
+  format: safetensors
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      vendor: nvidia
+      count: 1
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: any-nvidia-gpu
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/inference.llmkube.dev/model_v1alpha1.json
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: qwen35-9b
+spec:
+  source: Qwen/Qwen3.5-9B
+  format: safetensors
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      vendor: nvidia
+      count: 1
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: any-nvidia-gpu

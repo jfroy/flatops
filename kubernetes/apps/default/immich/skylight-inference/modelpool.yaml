@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/inference.llmkube.dev/modelpool_v1alpha1.json
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: ModelPool
+metadata:
+  name: skylight-gpu
+spec:
+  gpu: 1
+  swapPolicy: reclaim-down
+  reclaimAfter: 5m
+  swapBudget: 300s
+  keepImagesPulled: true
+  members:
+    - inferenceServiceRef:
+        name: skylight-guard
+    - inferenceServiceRef:
+        name: skylight-vlm

@@ -1,0 +1,27 @@
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/inference.llmkube.dev/modelrouter_v1alpha1.json
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: ModelRouter
+metadata:
+  name: skylight
+spec:
+  backends:
+    - name: guard
+      tier: local
+      inferenceServiceRef:
+        name: skylight-guard
+    - name: vlm
+      tier: local
+      inferenceServiceRef:
+        name: skylight-vlm
+  rules:
+    - name: guard
+      match:
+        models: [shieldstral-003ec7e2]
+      route:
+        backends: [guard]
+    - name: vlm
+      match:
+        models: [qwen3.5-9b-c2022362]
+      route:
+        backends: [vlm]
