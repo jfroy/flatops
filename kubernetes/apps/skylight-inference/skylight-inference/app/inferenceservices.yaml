@@ -73,6 +73,8 @@ spec:
     - --kv-cache-memory-bytes=2147483648
     - --enforce-eager
     - '--limit-mm-per-prompt={"image":6,"video":0}'
+    # Without this, the model can pad its JSON with blanks until the token limit.
+    - '--structured-outputs-config={"backend":"xgrammar","disable_any_whitespace":true}'
   env:
     - name: DO_NOT_TRACK
       value: "1"

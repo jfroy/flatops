@@ -12,6 +12,9 @@ spec:
   values:
     modelCache:
       enabled: false
+    metrics:
+      # The chart's ServiceMonitor sends no token, so the secure endpoint answers 401.
+      secure: false
     prometheus:
       inferencePodMonitor:
         enabled: true
