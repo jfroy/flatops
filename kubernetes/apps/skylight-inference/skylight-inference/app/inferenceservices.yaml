@@ -8,7 +8,7 @@ spec:
   # The ModelPool owns `replicas`. Setting it here would load this model on every sync.
   modelRef: shieldstral-3b
   runtime: vllm
-  image: vllm/vllm-openai:v0.30.0@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90
+  image: vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2
   skipModelInit: true
   priority: batch
   vllmConfig:
@@ -58,7 +58,7 @@ metadata:
 spec:
   modelRef: qwen35-9b
   runtime: vllm
-  image: vllm/vllm-openai:v0.30.0@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90
+  image: vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2
   skipModelInit: true
   priority: batch
   vllmConfig:
