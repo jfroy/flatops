@@ -11,6 +11,11 @@ spec:
     name: app-template
     namespace: flux-system
   values:
+    defaultPodOptions:
+      tolerations:
+        - key: node.kantai.xyz/essential-only
+          operator: Exists
+          effect: NoSchedule
     controllers:
       scrutiny-collector:
         type: daemonset

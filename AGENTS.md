@@ -139,7 +139,7 @@ Both default to unset. Add either one only when there is a specific reason to, a
 
 **When kantai1 is down:**
 
-kantai1 has most of the CPU, the GPU, `reservoir` and every Ceph OSD, so apps that use any of those stop with it. kantai3 is capped with `maxPods: 80`, and set `priorityClassName: system-cluster-critical` only on services the cluster needs without kantai1: Flux, DNS, ingress, secrets, operators, `pg18vc` and pocket-id. They preempt other pods on a full kantai3; everything else stays Pending until kantai1 returns. Raise the cap when the essential set outgrows it.
+kantai1 has most of the CPU, the GPU, `reservoir` and every Ceph OSD, so apps that use any of those stop with it. kantai3 is reserved for the services the cluster needs without kantai1, by the taint `node.kantai.xyz/essential-only:NoSchedule`. Set `priorityClassName: system-cluster-critical` only on those: Flux, DNS, ingress, secrets, operators, `pg18vc` and pocket-id. `kubernetes/vap/essential-toleration.yaml` then adds the toleration to their pods. Everything else waits for kantai1. A DaemonSet that must run on kantai3 declares the toleration itself, because its controller checks the template before any pod exists. See [docs/kantai-placement.md](docs/kantai-placement.md).
 
 **`externalsecret.yaml` key points:**
 

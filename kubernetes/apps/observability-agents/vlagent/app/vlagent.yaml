@@ -11,5 +11,8 @@ spec:
     - key: node.kantai.xyz/low-memory
       operator: Exists
       effect: NoSchedule
+    - key: node.kantai.xyz/essential-only
+      operator: Exists
+      effect: NoSchedule
   remoteWrite:
     - url: http://vlsingle-kantai.observability.svc.cluster.local:9428/insert/native

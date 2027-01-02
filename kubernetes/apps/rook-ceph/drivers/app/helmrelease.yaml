@@ -34,12 +34,18 @@ spec:
             - key: node.kantai.xyz/low-memory
               operator: Exists
               effect: NoSchedule
+            - key: node.kantai.xyz/essential-only
+              operator: Exists
+              effect: NoSchedule
       cephfs:
         enabled: true
         name: rook-ceph.cephfs.csi.ceph.com
         nodePlugin:
           tolerations:
             - key: node.kantai.xyz/low-memory
+              operator: Exists
+              effect: NoSchedule
+            - key: node.kantai.xyz/essential-only
               operator: Exists
               effect: NoSchedule
       nfs:
@@ -51,5 +57,8 @@ spec:
         nodePlugin:
           tolerations:
             - key: node.kantai.xyz/low-memory
+              operator: Exists
+              effect: NoSchedule
+            - key: node.kantai.xyz/essential-only
               operator: Exists
               effect: NoSchedule
