@@ -26,3 +26,20 @@ spec:
   ingress:
   - fromEntities:
     - "world"
+---
+# yaml-language-server: $schema=https://crd.kantai.xyz/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: service-unreachable-allow
+  annotations:
+    future-me-why: a service without backends answers with an ICMP error from its own address, which cilium treats as world; without this, clients hang until they time out
+spec:
+  endpointSelector: {}
+  ingress:
+    - fromCIDR:
+        - 10.12.0.0/16
+      icmps:
+        - fields:
+            - family: IPv4
+              type: 3
