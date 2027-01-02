@@ -20,7 +20,7 @@ spec:
           immich-skylight:
             image:
               repository: ghcr.io/jfroy/immich-skylight
-              tag: 0.3.0@sha256:6c61cd40bfad899280329cf512bccfb2bbe6b7e6e9a8b011240c92a16cf57788
+              tag: 0.3.1@sha256:fbe2caa97544b8ace86789dc6b92bf64e14d5929a3126c2de091c012cccdd6e2
             args: [run]
             env:
               # The control API can change what the frames show, so it listens on
