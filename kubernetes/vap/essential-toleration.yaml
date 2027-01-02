@@ -1,0 +1,51 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: essential-toleration
+spec:
+  # Never block an essential pod because this policy fails.
+  failurePolicy: Ignore
+  reinvocationPolicy: Never
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  matchConditions:
+    - name: is-essential
+      expression: >-
+        object.spec.?priorityClassName.orValue('') in
+        ['system-cluster-critical', 'system-node-critical']
+    - name: is-not-mirror-pod
+      expression: >-
+        !('kubernetes.io/config.mirror' in object.metadata.?annotations.orValue({}))
+    - name: lacks-toleration
+      expression: >-
+        !object.spec.?tolerations.orValue([]).exists(t,
+          t.?key.orValue('') == 'node.kantai.xyz/essential-only')
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          (has(object.spec.tolerations) ? [] : [
+            JSONPatch{op: "add", path: "/spec/tolerations", value: []}
+          ]) + [
+            JSONPatch{
+              op: "add",
+              path: "/spec/tolerations/-",
+              value: Object.spec.tolerations{
+                key: "node.kantai.xyz/essential-only",
+                operator: "Exists",
+                effect: "NoSchedule"
+              }
+            }
+          ]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: essential-toleration
+spec:
+  policyName: essential-toleration

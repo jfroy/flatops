@@ -40,6 +40,9 @@ spec:
         - key: node.kantai.xyz/low-memory
           operator: Exists
           effect: NoSchedule
+        - key: node.kantai.xyz/essential-only
+          operator: Exists
+          effect: NoSchedule
     persistence:
       etc-cni-net-d:
         type: hostPath

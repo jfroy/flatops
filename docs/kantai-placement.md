@@ -136,6 +136,29 @@ The mon toleration is Flux-managed while the `node.kantai.xyz/low-memory` taint 
 Talos-managed, so the toleration has to land and be visible on the mon deployments before
 anything depends on it.
 
+## kantai3 is reserved for essential services
+
+When kantai1 goes down, everything that can move goes to kantai3, which has 8 threads. A
+pod cap with priorities is not enough. In the 2027-01-01 rehearsal, kubelet stopped
+ordinary pods first, so they filled kantai3 to its cap. Some mounted RBD volumes, then the
+OSDs stopped and those pods hung in uninterruptible I/O. A pod that cannot terminate still
+counts toward `maxPods`, so 41 essential pods stayed Pending until kantai1 returned.
+
+Ordinary pods are therefore kept off the node from the start:
+
+- `talos/node/kantai3/10-node.yaml` sets `node.kantai.xyz/essential-only:NoSchedule`.
+- `kubernetes/vap/essential-toleration.yaml` adds the matching toleration to every pod whose
+  priority class is `system-cluster-critical` or `system-node-critical`.
+- DaemonSets and the Ceph mons declare the toleration in their own manifests. The DaemonSet
+  controller checks the template against the taints before it creates a pod, so a pod-level
+  mutation is too late.
+- `maxPods: 110` is only a backstop.
+
+**The toleration has to be on the running pods before the taint is applied.** The
+descheduler's `RemovePodsViolatingNodeTaints` evicts pods that do not tolerate a
+`NoSchedule` taint, and its profile does not protect system-critical pods. The same plugin
+is what sends ordinary pods back to kantai1.
+
 ## The Postgres replica on kantai3
 
 `pg18vc` runs two instances, one on kantai1 and one on kantai3, so a kantai1 rebuild is a

@@ -13,12 +13,13 @@ labels:
     $patch: delete
 taints:
   node-role.kubernetes.io/control-plane: PreferNoSchedule
+  node.kantai.xyz/essential-only: NoSchedule
 ---
 apiVersion: v1alpha1
 kind: KubeletConfig
 config:
-  # Without kantai1, every pod would land here and starve the node. Lower-priority pods stay Pending instead.
-  maxPods: 80
+  # Backstop behind the essential-only taint, so a mistake cannot pile every pod onto this node.
+  maxPods: 110
 ---
 apiVersion: v1alpha1
 kind: SysctlConfig
